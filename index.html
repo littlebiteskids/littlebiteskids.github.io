@@ -171,6 +171,61 @@ body.grownview .banner,body.grownview .profile,body.grownview .featured,body.gro
 .grown-badge{position:absolute;top:9px;right:9px;background:var(--red);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
 @media (max-width:640px){ .grown-promo .go{margin-left:0;width:100%} .grown-nav-btn{padding:9px 12px;font-size:13.5px} }
 
+/* ---------- reviews page ---------- */
+.reviews-nav-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#3d3d3d;text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15.5px;white-space:nowrap}
+.reviews-nav-link:hover{color:var(--orange-d);background:#fff4dd}
+.reviews-nav-link .star{color:var(--orange);font-size:17px;line-height:1}
+#reviews{display:none;padding:44px 0 56px}
+body.reviewview #reviews{display:block}
+body.reviewview .banner,body.reviewview .profile,body.reviewview .featured,body.reviewview #recipes,body.reviewview #grownups,body.reviewview .why,body.reviewview .about,body.reviewview .grown-promo,body.reviewview .reviews-promo,body.reviewview .ad-slot,body.reviewview .contact{display:none}
+body.reviewview .grown-nav-btn.on{background:#262626}
+.reviews-head{background:#fff8ec;border:1.5px solid #f3e3c2;border-radius:16px;padding:26px;margin-bottom:24px}
+.reviews-head h2{font-family:"Baloo 2",cursive;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.reviews-head h2 em{font-style:normal;color:var(--orange)}
+.reviews-head p{margin:0;color:#5c5344;line-height:1.6;font-size:16px;max-width:700px}
+.reviews-summary{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-bottom:26px}
+.summary-card{flex:1 1 220px;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.summary-card .big{font-family:"Baloo 2",cursive;font-size:34px;line-height:1;font-weight:800}
+.summary-card .big small{font-size:17px;color:var(--muted);font-weight:700}
+.summary-card .sub{color:var(--muted);font-weight:700;font-size:14px;margin-top:5px;line-height:1.45}
+.stars{color:var(--orange);letter-spacing:2px;font-size:18px;line-height:1.2;white-space:nowrap}
+.stars .off{color:#ddd}
+.reviews-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.reviews-wall-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.reviews-wall-head h3{font-family:"Baloo 2",cursive;font-size:24px;margin:0;font-weight:700}
+.reviews-wall-head p{margin:0;color:var(--muted);font-weight:700;font-size:14px}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.review-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.review-card.yours{border-color:var(--orange);background:#fffaf0}
+.review-card .rc-top{display:flex;align-items:flex-start;gap:10px}
+.review-card .avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Baloo 2",cursive;font-weight:800;font-size:17px}
+.review-card .rc-name{font-weight:900;font-size:15.5px;line-height:1.25}
+.review-card .rc-recipe{font-size:13px;font-weight:800;color:var(--teal)}
+.sample-tag{flex:none;margin-left:auto;background:#eef6ff;color:#2563eb;border:1px solid #cfe4ff;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.yours-tag{flex:none;margin-left:auto;background:var(--orange);color:#fff;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.review-card .rc-text{margin:0;color:#444;line-height:1.6;font-size:15px}
+.review-card .rc-date{margin-top:auto;font-size:12.5px;color:var(--muted);font-weight:700}
+.review-form{border:1.5px solid var(--line);border-radius:18px;padding:24px;background:#fff8ec;position:sticky;top:96px}
+.review-form h3{font-family:"Baloo 2",cursive;font-size:22px;margin:0 0 4px}
+.review-form>p{margin:0 0 18px;color:#5c5344;font-size:14.5px;line-height:1.55}
+.star-input{display:flex;gap:4px;align-items:center}
+.star-input button{width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:#ddd;padding:0;border-radius:8px}
+.star-input button.on{color:var(--orange)}
+.star-input button:focus-visible{outline:3px solid #ffe9bd;outline-offset:1px}
+.star-input .rating-word{margin-left:8px;font-weight:800;font-size:14px;color:#7a6f5a}
+.review-submit{width:100%;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:900;font-size:15.5px;min-height:52px;margin-top:4px}
+.review-submit:hover{background:var(--orange-d)}
+.reviews-promo{background:#fff8ec;border-top:1px solid #f3e3c2;border-bottom:1px solid #f3e3c2}
+.reviews-promo .wrap{display:flex;align-items:center;gap:24px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
+.reviews-promo h2{font-family:"Baloo 2",cursive;font-size:clamp(24px,3.2vw,34px);margin:0 0 5px;font-weight:700}
+.reviews-promo h2 em{font-style:normal;color:var(--orange)}
+.reviews-promo p{margin:0;color:#5c5344;line-height:1.55;font-size:15.5px;max-width:620px}
+.reviews-promo .go{margin-left:auto;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center}
+.reviews-promo .go:hover{background:var(--orange-d)}
+body.catview .reviews-promo,body.grownview .reviews-promo{display:none}
+@media (max-width:900px){ .reviews-layout{grid-template-columns:1fr} .review-form{position:static} }
+@media (max-width:640px){ .review-grid{grid-template-columns:1fr} .reviews-nav-link{padding:9px 10px;font-size:14.5px} .reviews-promo .go{margin-left:0;width:100%;justify-content:center} #reviews{padding:30px 0 44px} }
+
 /* ---------- ads ---------- */
 .ad-slot{padding:22px 20px 8px;text-align:center;background:#fff}
 .ad-slot .ad-label{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin-bottom:10px}
@@ -365,6 +420,7 @@ dialog::backdrop{background:rgba(30,20,5,.55)}
     <a href="#recipes" data-cat-link="Snacks">healthy bites</a>
     <a href="#top" class="active">little bites <span style="color:#f6a609">kids</span></a>
     <span class="spacer"></span>
+    <a href="#reviews" data-reviews-link style="color:#ffd98a;font-weight:800">★ reviews</a>
     <a href="#grownups" data-grown-link style="color:#ffb3ae;font-weight:800">grown-ups Adult</a>
     <a class="parents" href="#why">FOR PARENTS</a>
   </div>
@@ -381,6 +437,7 @@ dialog::backdrop{background:rgba(30,20,5,.55)}
     </button>
     <nav class="navlinks" id="navlinks" aria-label="Recipe categories"></nav>
     <button type="button" class="grown-nav-btn" id="grownNavBtn">Grown-Ups Adult</button>
+    <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
       <span>Instagram</span>
@@ -513,6 +570,66 @@ dialog::backdrop{background:rgba(30,20,5,.55)}
   <div class="grid" id="grownGrid"></div>
 </main>
 
+<main class="wrap" id="reviews" aria-labelledby="reviewsTitle">
+  <div class="reviews-head">
+    <button type="button" class="back-btn" id="reviewsBack">← Back to Recipes</button>
+    <h2 id="reviewsTitle">Reviews &amp; <em>Ideas</em></h2>
+    <p>Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.</p>
+  </div>
+
+  <div class="reviews-summary" aria-label="Review summary">
+    <div class="summary-card">
+      <div class="big"><span id="avgRating">–</span> <small>/ 5</small></div>
+      <div class="stars" id="avgStars" aria-hidden="true"></div>
+      <div class="sub">Average rating from families</div>
+    </div>
+    <div class="summary-card">
+      <div class="big" id="totalReviews">0</div>
+      <div class="sub">Reviews on this page — yours will be added at the top of the wall below.</div>
+    </div>
+    <div class="summary-card">
+      <div class="big" style="font-size:24px;line-height:1.25">Got a recipe idea?</div>
+      <div class="sub">Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.</div>
+    </div>
+  </div>
+
+  <div class="reviews-layout">
+    <div>
+      <div class="reviews-wall-head">
+        <h3>What families are saying</h3>
+        <p id="wallNote">Sample reviews are labelled so you can spot them.</p>
+      </div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+
+    <form class="review-form" id="reviewForm" novalidate>
+      <h3>Leave a review</h3>
+      <p>It takes less than a minute — and it really helps other parents pick their next recipe.</p>
+      <div class="field">
+        <label for="rName">Your name</label>
+        <input id="rName" name="name" type="text" placeholder="e.g. Fatima Noor" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label id="starLabel">Your rating</label>
+        <div class="star-input" id="starInput" role="radiogroup" aria-labelledby="starLabel"></div>
+      </div>
+      <div class="field">
+        <label for="rRecipe">Which recipe? <span style="color:var(--muted);font-weight:700">(optional)</span></label>
+        <select id="rRecipe" name="recipe">
+          <option value="">General — the whole website</option>
+          <option value="__idea">Just an idea / suggestion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rText">Your review or idea</label>
+        <textarea id="rText" name="review" placeholder="We made the Banana Oat Pancakes on Sunday — my 5-year-old mashed the bananas herself and ate three!" required></textarea>
+      </div>
+      <button type="submit" class="review-submit">Post My Review ★</button>
+      <p class="form-note">Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.</p>
+    </form>
+  </div>
+</main>
+
 <section class="ad-slot ad-mid" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
   <div class="ad-center ad-box-300">
@@ -568,6 +685,16 @@ atOptions = {
   <div class="ad-native">
 <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/73b76cde1317f4674cbe844313bf1b2e"></script>
 <div id="container-73b76cde1317f4674cbe844313bf1b2e"></div>
+  </div>
+</section>
+
+<section class="reviews-promo" aria-labelledby="reviewsPromoTitle">
+  <div class="wrap">
+    <div>
+      <h2 id="reviewsPromoTitle">Loved a recipe? <em>Leave a review!</em></h2>
+      <p>Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.</p>
+    </div>
+    <a class="go" href="#reviews" data-reviews-link>Read &amp; Write Reviews →</a>
   </div>
 </section>
 
@@ -661,6 +788,7 @@ atOptions = {
           <li><a href="#grownups" data-grown-link>Grown-Ups Corner Adult</a></li>
           <li><a href="#why">For Parents</a></li>
           <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews" data-reviews-link>Reviews &amp; Ideas</a></li>
           <li><a href="#contact">Contact Us</a></li>
           <li><button type="button" id="footFavs">My Favourites</button></li>
         </ul>
@@ -1368,12 +1496,18 @@ function syncHash(){
 }
 function showCategory(cat){
   document.body.classList.remove("grownview");
+  document.body.classList.remove("reviewview");
   var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   setCat(cat); render(); syncHash();
   document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
 }
 function syncFromHash(){
   var h = location.hash.replace("#","");
+  if(h==="reviews"){
+    showReviews(true);
+    return;
+  }
+  if(document.body.classList.contains("reviewview")){ document.body.classList.remove("reviewview"); }
   if(h==="grownups" || GROWN_SLUG_CATS[h]){
     showGrown(h==="grownups" ? "All Grown-Ups" : GROWN_SLUG_CATS[h], true);
     return;
@@ -1456,6 +1590,7 @@ function renderGrown(){
 function showGrown(cat, fromHash){
   if(cat) grownState.cat = cat;
   document.body.classList.remove("catview");
+  document.body.classList.remove("reviewview");
   document.body.classList.add("grownview");
   document.getElementById("grownNavBtn").classList.add("on");
   renderGrown();
@@ -1486,6 +1621,122 @@ document.addEventListener("click",function(e){
   var gl = e.target.closest("[data-grown-link]");
   if(gl){ e.preventDefault(); showGrown("All Grown-Ups"); navEl.classList.remove("open"); }
 });
+
+/* ===== Reviews page ===== */
+var SAMPLE_REVIEWS = [
+  {name:"Ayesha K.", rating:5, recipe:"Banana Oat Pancakes", text:"Made these on Sunday morning and my daughter asked for them again on Monday! The banana mashing job kept her busy and happy. This is a sample review to show how the wall looks.", sample:true, when:"Sample review"},
+  {name:"Sarah M.", rating:5, recipe:"Cheesy Chicken Pasta", text:"Empty bowls every single time. I added sweetcorn like the tip suggested and it worked perfectly for my picky 6-year-old. (Sample review)", sample:true, when:"Sample review"},
+  {name:"Priya S.", rating:4, recipe:"Mango Yogurt Parfait", text:"So pretty in the glass and my son built his own layers. Next time I will add a little more granola for crunch. (Sample review)", sample:true, when:"Sample review"},
+  {name:"Fatima R.", rating:5, recipe:"Kids Chicken Biryani", text:"Finally a biryani my kids will eat — all the flavour, none of the tears! The mild spice level is just right. (Sample review)", sample:true, when:"Sample review"},
+  {name:"Emma T.", rating:5, recipe:"Chocolate Mug Cake", text:"Five minutes and one mug — this saved our Friday movie night. We added a scoop of vanilla ice cream on top. (Sample review)", sample:true, when:"Sample review"},
+  {name:"Hira A.", rating:4, recipe:"", text:"Idea: please add more lunchbox ideas with paratha rolls — my kids love taking them to school! (Sample review)", sample:true, when:"Sample review"}
+];
+var sessionReviews = [];
+var AVATAR_COLORS = ["#e63329","#1aa6b7","#58b368","#ef6aa5","#dd8f00","#7c5cd6"];
+var reviewGrid = document.getElementById("reviewGrid");
+var starInput = document.getElementById("starInput");
+var selectedRating = 0;
+var RATING_WORDS = ["Tap a star","Poor","Okay","Good","Great","Excellent!"];
+
+function starString(n){
+  var s = "";
+  for(var i=1;i<=5;i++){ s += '<span class="'+(i<=n?"":"off")+'">★</span>'; }
+  return s;
+}
+function allReviews(){ return sessionReviews.concat(SAMPLE_REVIEWS); }
+function renderReviews(){
+  var list = allReviews();
+  var total = list.reduce(function(a,r){ return a + r.rating; }, 0);
+  var avg = list.length ? total / list.length : 0;
+  document.getElementById("avgRating").textContent = list.length ? avg.toFixed(1) : "–";
+  document.getElementById("avgStars").innerHTML = starString(Math.round(avg));
+  document.getElementById("totalReviews").textContent = list.length;
+  document.getElementById("wallNote").textContent = sessionReviews.length
+    ? "Your newest review is at the top. Sample reviews are labelled so you can spot them."
+    : "Sample reviews are labelled so you can spot them — be the first to add a real one!";
+  reviewGrid.innerHTML = list.map(function(r, idx){
+    var color = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+    var initial = esc((r.name || "?").trim().charAt(0).toUpperCase() || "?");
+    var tag = r.sample ? '<span class="sample-tag">Sample</span>' : (r.yours ? '<span class="yours-tag">Your review</span>' : "");
+    return '<article class="review-card'+(r.yours?" yours":"")+'">'+
+      '<div class="rc-top"><span class="avatar" style="background:'+color+'" aria-hidden="true">'+initial+'</span>'+
+      '<span><span class="rc-name">'+esc(r.name)+'</span>'+(r.recipe?'<br><span class="rc-recipe">'+esc(r.recipe)+'</span>':"")+'</span>'+tag+'</div>'+
+      '<div class="stars" role="img" aria-label="Rated '+r.rating+' out of 5 stars">'+starString(r.rating)+'</div>'+
+      '<p class="rc-text">'+esc(r.text)+'</p>'+
+      '<span class="rc-date">'+esc(r.when || "")+'</span></article>';
+  }).join("");
+}
+function renderStarInput(){
+  var html = "";
+  for(var i=1;i<=5;i++){
+    html += '<button type="button" role="radio" aria-checked="'+(selectedRating===i)+'" aria-label="'+i+' star'+(i===1?"":"s")+'" data-star="'+i+'" class="'+(i<=selectedRating?"on":"")+'">★</button>';
+  }
+  html += '<span class="rating-word" id="ratingWord">'+(selectedRating? RATING_WORDS[selectedRating] : "Tap a star")+'</span>';
+  starInput.innerHTML = html;
+}
+starInput.addEventListener("click", function(e){
+  var b = e.target.closest("[data-star]");
+  if(!b) return;
+  selectedRating = parseInt(b.getAttribute("data-star"), 10);
+  renderStarInput();
+});
+function fillRecipeOptions(){
+  var sel = document.getElementById("rRecipe");
+  allRecipes().forEach(function(r){
+    var opt = document.createElement("option");
+    opt.value = r.title;
+    opt.textContent = r.title + (r.grown ? " (Adult)" : "");
+    sel.appendChild(opt);
+  });
+}
+function showReviews(fromHash){
+  document.body.classList.remove("grownview");
+  document.body.classList.remove("catview");
+  var gb = document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
+  document.body.classList.add("reviewview");
+  renderReviews();
+  document.title = "Reviews & Ideas — Little Bites Kids";
+  if(!fromHash && location.hash !== "#reviews"){
+    try{ history.pushState(null,"","#reviews"); }catch(e){ try{ location.hash = "reviews"; }catch(e2){} }
+  }
+  document.getElementById("reviews").scrollIntoView({behavior:"smooth"});
+}
+document.addEventListener("click", function(e){
+  var rl = e.target.closest("[data-reviews-link]");
+  if(rl){ e.preventDefault(); showReviews(false); navEl.classList.remove("open"); }
+});
+document.getElementById("reviewsBack").addEventListener("click", function(){ showCategory("All"); });
+
+var reviewForm = document.getElementById("reviewForm");
+if(reviewForm){
+  reviewForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("rName").value.trim();
+    var recipeVal = document.getElementById("rRecipe").value;
+    var text = document.getElementById("rText").value.trim();
+    if(!name){ toast("Please add your name"); document.getElementById("rName").focus(); return; }
+    if(!selectedRating){ toast("Please tap the stars to give a rating"); starInput.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+    if(!text){ toast("Please write a short review or idea"); document.getElementById("rText").focus(); return; }
+    var recipeLabel = recipeVal === "__idea" ? "Recipe idea" : recipeVal;
+    sessionReviews.unshift({name:name, rating:selectedRating, recipe:recipeLabel, text:text, yours:true, when:"Just now · this visit"});
+    renderReviews();
+    document.getElementById("reviews").scrollIntoView({behavior:"smooth"});
+    toast("Thank you, " + name.split(" ")[0] + "! Your review is on the page ★");
+    var subject = encodeURIComponent("Little Bites Kids — Review (" + selectedRating + "★) from " + name);
+    var body = encodeURIComponent("Hi Little Bites Kids,\n\nMy rating: " + selectedRating + " out of 5 stars\n" + (recipeLabel ? "Recipe: " + recipeLabel + "\n" : "About: The whole website\n") + "\n" + text + "\n\n— " + name);
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:zainabfatima95189@gmail.com?subject=" + subject + "&body=" + body;
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+    reviewForm.reset();
+    selectedRating = 0;
+    renderStarInput();
+  });
+}
+fillRecipeOptions();
+renderStarInput();
+renderReviews();
 
 var contactForm = document.getElementById("contactForm");
 if(contactForm){
@@ -1535,6 +1786,7 @@ if(featuredGrid){
 render();
 (function(){
   var h = location.hash.replace("#","");
+  if(h==="reviews"){ showReviews(true); return; }
   if(h==="grownups" || GROWN_SLUG_CATS[h]){ showGrown(h==="grownups" ? "All Grown-Ups" : GROWN_SLUG_CATS[h], true); return; }
   if(SLUG_CATS[h]){ setCat(SLUG_CATS[h]); render(); document.getElementById("recipes").scrollIntoView(); }
 })();
