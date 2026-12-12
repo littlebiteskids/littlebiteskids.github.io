@@ -1623,6 +1623,9 @@ document.addEventListener("click",function(e){
 });
 
 /* ===== Reviews page ===== */
+var REAL_REVIEWS = [
+  {name:"Zainab", rating:5, recipe:"The whole website", text:"Recipes are very good and the user interface is very good, every category has its own section, just loved it and my kids love the snacks I made using these recipes that's why I'm giving them 5 stars", when:"Visitor review"}
+];
 var SAMPLE_REVIEWS = [
   {name:"Ayesha K.", rating:5, recipe:"Banana Oat Pancakes", text:"Made these on Sunday morning and my daughter asked for them again on Monday! The banana mashing job kept her busy and happy. This is a sample review to show how the wall looks.", sample:true, when:"Sample review"},
   {name:"Sarah M.", rating:5, recipe:"Cheesy Chicken Pasta", text:"Empty bowls every single time. I added sweetcorn like the tip suggested and it worked perfectly for my picky 6-year-old. (Sample review)", sample:true, when:"Sample review"},
@@ -1643,7 +1646,7 @@ function starString(n){
   for(var i=1;i<=5;i++){ s += '<span class="'+(i<=n?"":"off")+'">★</span>'; }
   return s;
 }
-function allReviews(){ return sessionReviews.concat(SAMPLE_REVIEWS); }
+function allReviews(){ return sessionReviews.concat(REAL_REVIEWS, SAMPLE_REVIEWS); }
 function renderReviews(){
   var list = allReviews();
   var total = list.reduce(function(a,r){ return a + r.rating; }, 0);
@@ -1653,7 +1656,7 @@ function renderReviews(){
   document.getElementById("totalReviews").textContent = list.length;
   document.getElementById("wallNote").textContent = sessionReviews.length
     ? "Your newest review is at the top. Sample reviews are labelled so you can spot them."
-    : "Sample reviews are labelled so you can spot them — be the first to add a real one!";
+    : "Real visitor reviews appear first. Sample reviews are labelled so you can spot them.";
   reviewGrid.innerHTML = list.map(function(r, idx){
     var color = AVATAR_COLORS[idx % AVATAR_COLORS.length];
     var initial = esc((r.name || "?").trim().charAt(0).toUpperCase() || "?");
