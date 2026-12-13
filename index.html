@@ -103,8 +103,8 @@ body{overflow-x:clip}
   opacity:0;transform:translate(calc(-50% + 48vw),-50%) rotate(160deg) scale(.55);
   transition:transform 1.05s cubic-bezier(.22,.9,.26,1) .05s,opacity .45s ease .05s}
 .hero-slide.is-active .hero-plate{opacity:1;transform:translate(-50%,-50%) rotate(0deg) scale(1)}
-.plate-spin{width:100%;height:100%;animation:heroSpin 32s linear infinite}
-.plate-spin img{width:142%;height:142%;max-width:none;object-fit:cover;margin:-21% 0 0 -21%}
+.plate-spin{position:absolute;inset:-22%;animation:heroSpin 32s linear infinite}
+.plate-spin img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .hero-copy{position:absolute;left:max(24px,4vw);bottom:118px;z-index:5;max-width:390px;
   text-shadow:0 2px 16px rgba(0,0,0,.65);
   opacity:0;transform:translateY(26px);transition:opacity .55s ease .3s,transform .55s ease .3s}
