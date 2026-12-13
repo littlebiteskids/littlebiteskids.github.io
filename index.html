@@ -1162,6 +1162,53 @@ body.grownview #fastfood,body.reviewview #fastfood,body.catview #fastfood{displa
 .fast-badge{position:absolute;top:9px;right:9px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
 @media (max-width:640px){ .fast-promo .go{margin-left:0;width:100%} .fast-nav-btn{padding:9px 12px;font-size:13.5px} }
 
+
+/* ---------- language switcher ---------- */
+.lang-switcher{flex:none;display:flex;align-items:center;gap:7px}
+.lang-switcher .globe{font-size:17px;line-height:1}
+.lang-switcher select{appearance:none;-webkit-appearance:none;background:#060605;color:var(--gold-hi);
+  border:1.5px solid var(--line-gold);border-radius:999px;padding:9px 30px 9px 14px;font:inherit;
+  font-weight:800;font-size:14px;min-height:42px;max-width:172px;cursor:pointer;color-scheme:dark;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f6dc7a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center}
+.lang-switcher select:hover{border-color:var(--gold-bright)}
+.lang-switcher select:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+.lang-switcher select option{background:#111;color:#f4ecd9}
+@media (max-width:640px){
+  .lang-switcher{order:5}
+  .lang-switcher select{max-width:138px;font-size:13px;padding:8px 26px 8px 11px;min-height:38px}
+}
+/* ---------- RTL (Arabic & Persian) ---------- */
+html[dir="rtl"] .hero-copy{left:auto;right:max(24px,4vw);text-align:right}
+html[dir="rtl"] .hero-side.hero-prev{left:auto;right:22px}
+html[dir="rtl"] .hero-side.hero-next{right:auto;left:22px}
+html[dir="rtl"] .hero-controls{right:auto;left:28px}
+html[dir="rtl"] .hero-num{left:auto;right:26px}
+html[dir="rtl"] .searchbox input{padding:0 20px 0 52px}
+html[dir="rtl"] .searchbox svg{right:auto;left:17px}
+html[dir="rtl"] .card .body,html[dir="rtl"] .modal-body,html[dir="rtl"] .cat-head,
+html[dir="rtl"] .grown-head,html[dir="rtl"] .fast-head,html[dir="rtl"] .reviews-head,
+html[dir="rtl"] .review-form,html[dir="rtl"] .contact-form,html[dir="rtl"] .contact-card,
+html[dir="rtl"] .summary-card{text-align:right}
+html[dir="rtl"] .navlinks button{text-align:right}
+html[dir="rtl"] .foot-links button,html[dir="rtl"] .foot-links a{text-align:right}
+html[dir="rtl"] .badge{left:auto;right:9px}
+html[dir="rtl"] .fav{right:auto;left:9px}
+html[dir="rtl"] .grown-badge,html[dir="rtl"] .fast-badge,html[dir="rtl"] .pop-tag{right:auto;left:9px}
+html[dir="rtl"] .modal-close{right:auto;left:14px}
+html[dir="rtl"] .modal-fav{left:auto;right:14px}
+html[dir="rtl"] .sample-tag,html[dir="rtl"] .yours-tag{margin-left:0;margin-right:auto}
+html[dir="rtl"] .star-input .rating-word{margin-left:0;margin-right:8px}
+html[dir="rtl"] .grown-promo .go,html[dir="rtl"] .fast-promo .go,html[dir="rtl"] .reviews-promo .go{margin-left:0;margin-right:auto}
+html[dir="rtl"] .searchbox{margin-left:0;margin-right:auto}
+@media (max-width:820px){
+  html[dir="rtl"] .hero-copy{text-align:center}
+  html[dir="rtl"] .hero-num{right:16px}
+  html[dir="rtl"] .hero-side.hero-prev{right:8px}
+  html[dir="rtl"] .hero-side.hero-next{left:8px}
+  html[dir="rtl"] .hero-controls{left:0;right:0}
+}
+
 </style>
 </head>
 <body>
@@ -1184,6 +1231,22 @@ body.grownview #fastfood,body.reviewview #fastfood,body.catview #fastfood{displa
       <span>Instagram</span>
     </a>
     <a class="contact-link" href="#contact">Contact Us</a>
+    <div class="lang-switcher">
+      <span class="globe" aria-hidden="true">🌐</span>
+      <select id="langSelect" aria-label="Choose language / Apni zuban chunein">
+        <option value="en">English</option>
+        <option value="ur">Urdu (Roman)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="fa">فارسی</option>
+        <option value="hi">हिन्दी</option>
+        <option value="zh">中文</option>
+        <option value="tr">Türkçe</option>
+        <option value="bn">বাংলা</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
     <button class="icon-btn search-icon" id="searchJump" aria-label="Jump to recipe search">
       <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </button>
@@ -3122,5 +3185,912 @@ initHeroCarousel(document.getElementById("grownHero"));
   }
 })();
 </script>
+<script>
+/* ===== Multi-language UI (recipe names stay English) ===== */
+var LBK_LANGS = ["en","ur","es","fr","ar","fa","hi","zh","tr","bn","pt"];
+var LBK_RTL = { ar:true, fa:true };
+var L = {};
+L.ur = {
+"Kids Recipes":"Bachon ki Recipes","Grown-Ups Adult":"Baron ke liye — Adult","Fast Food":"Fast Food","Reviews":"Reviews","Contact Us":"Rabta Karein",
+"View Recipe →":"Recipe Dekhein →","All Recipes":"Saari Recipes","Grown-Ups Corner":"Baron ka Corner","All Adult Recipes":"Saari Adult Recipes",
+"Lunch & Dinner · Kids favourite":"Dopahar aur Raat ka Khana · Bachon ki pasandeeda","Fast Food · Pizzas":"Fast Food · Pizzas",
+"Grown-Ups Corner · Ramen & Noodles":"Baron ka Corner · Ramen aur Noodles","Breakfast · Kids favourite":"Nashta · Bachon ki pasandeeda",
+"Breakfast · Weekend treat":"Nashta · Weekend ki treat","Grown-Ups Corner · Desi":"Baron ka Corner · Desi","Grown-Ups Corner · Continental":"Baron ka Corner · Continental",
+"Grown-Ups Corner · Chinese":"Baron ka Corner · Chinese",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"Ye woh masalay hain jo is site ki har cheez ko zaiqa dete hain — choton ke liye sirf aik chutki, Baron ke Corner mein poora hisaab.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"Bachon ke liye mazaydaar, aasan recipes — choti ungliyon aur khush paiton ke liye: sehatmand nashtay, lunchbox ideas, snacks, meethi treats aur halki Indian aur Pakistani pasandeeda dishes, sath baron ke liye Grown-Ups Corner.",
+"recipes":"recipes","categories":"categories","minutes":"minutes","favourites":"pasandeeda","Share with other parents:":"Doosray parents ke saath share karein:",
+"Adult":"Adult","ONLY":"SIRF","kids":"bachay","Fast":"Fast",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"Sirf baron ke liye — 55 full-zaiqa recipes: Continental, Chinese aur Desi main dishes asal masalon ke saath aur garma-garam Ramen aur Noodles bowls, sath café-style drinks, loaded snacks aur proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa aur bohot kuch.",
+"View Adult Recipes →":"Adult Recipes Dekhein →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"Aap ki saari takeaway pasandeeda dishes, ghar par bani hui aur 100% halal — crispy burgers aur zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos aur sticky wings. Restaurant wala zaiqa, ghar ki kitchen, koi compromise nahi.",
+"View Fast Food →":"Fast Food Dekhein →","Advertisement":"Ishtihar",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"Un recipes se shuru karein jin par families baar baar wapas aati hain — ingredients aur steps ke liye kisi bhi card par tap karein.",
+"All":"Sab","Breakfast":"Nashta","Lunch & Dinner":"Dopahar aur Raat ka Khana","Snacks":"Snacks","Desserts":"Meetha","Drinks":"Drinks","Favourites":"Pasandeeda",
+"All Grown-Ups":"Saaray Grown-Ups","Continental":"Continental","Chinese":"Chinese","Desi":"Desi","Ramen & Noodles":"Ramen aur Noodles",
+"All Fast Food":"Saara Fast Food","Pizzas":"Pizzas","Burgers":"Burgers","Wraps & Sandwiches":"Wraps aur Sandwiches","Fried Chicken":"Fried Chicken","Fries & Sides":"Fries aur Sides",
+"LOAD MORE":"AUR DEKHEIN","← All Recipes":"← Saari Recipes","← Kids Recipes":"← Bachon ki Recipes","← Back to Recipes":"← Recipes par Wapas",
+"No recipes found":"Koi recipe nahi mili","No favourites yet":"Abhi koi pasandeeda nahi","No fast food found":"Koi fast food nahi mila",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"Koi aur lafz try karein — jaise “pancakes”, “mango” ya “chocolate”.",
+"Tap the heart on any recipe and it will wait for you here.":"Kisi bhi recipe par dil (heart) tap karein, wo yahan aap ka intezaar kare gi.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"Koi aur lafz try karein — jaise “biryani”, “ramen”, “karahi”, “mojito” ya “kunafa”.",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"Koi aur lafz try karein — jaise “pizza”, “burger”, “shawarma”, “nuggets” ya “fries”.",
+"See all recipes":"Saari recipes dekhein",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"Din ki sahi shuruaat ke liye aasan subah ki pasandeeda dishes — naram pancakes, parathay, anday aur oats, sab school ke dinon ke liye jaldi ban jati hain.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"Family khana, halka aur bachon ki pasand — pasta, biryani, sliders aur bohot kuch, un zaiqon ke saath jo choti taste buds ko pasand hain.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"Beech beech ke waqt ke liye choti bites — lunchbox heroes, school ke baad ke nibbles aur mazaydaar finger foods jinhein bananay mein bachay madad kar sakte hain.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"Mil kar bananay wali meethi treats — cakes, cupcakes aur halki desi pasandeeda dishes, khushion bhare ikhtitaam ke liye.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"Choton ke liye taaza drinks — creamy lassis, shakes, smoothies aur fresh juices, sab aasani se ban jate hain.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"Aap ki save ki hui recipes yahan rehti hain — kisi bhi recipe par dil tap karein, wo is page par aap ka intezaar kare gi.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"Recipes sirf baron ke liye. Baray zaiqay, asal mirch ki teekhaas aur restaurant-style dishes — Continental grills aur pastas, Chinese wok ki pasandeeda dishes, full-masala Desi classics aur garma-garam Ramen aur Noodles bowls, sath café drinks, loaded snacks aur lazeez desserts. Saari meat recipes halal ingredients se banti hain, aur yahan har drink alcohol-free hai.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"Takeaway pasandeeda dishes ghar par — aur har recipe 100% halal hai. Crispy burgers aur zingers, cheesy pizzas, sunehray chicken nuggets aur strips, shawarma aur peri wraps, club sandwiches, hot dogs, loaded fries, nachos aur sticky wings. Ingredients, steps aur serving scaler ke liye kisi bhi card par tap karein.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"Koi recipe try ki? Hamein batayein kaisi rahi! Stars se rating dein, batayein aap ke chotay chef ko kya pasand aaya, ya hamein woh recipe idea bhejein jo aap agay dekhna chahte hain. Aap ka review foran is page par aa jata hai, aur aik copy aap ki email app mein khulti hai taaki wo hamare inbox tak bhi pohanch jaye.",
+"Average rating from families":"Families ki taraf se average rating","Reviews on this page — yours will be added at the top of the wall below.":"Is page par reviews — aap ka review neechay wali wall ke sab se oopar add ho ga.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"Form use karein aur “Just an idea” chunein — hum har suggestion parhtay hain aur sab se pasandeeda site par add karte hain.",
+"What families are saying":"Families kya keh rahi hain",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"Asli visitor reviews pehle aate hain. Sample reviews par label laga hai taaki aap unhein pehchan sakein.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"Aap ka sab se naya review sab se oopar hai. Sample reviews par label laga hai taaki aap unhein pehchan sakein.",
+"Sample":"Sample","Your review":"Aap ka review","Visitor review":"Visitor review","Sample review":"Sample review","Just now · this visit":"Abhi · is visit mein",
+"Leave a review":"Review dein","It takes less than a minute — and it really helps other parents pick their next recipe.":"Aik minute se bhi kam lagta hai — aur ye doosray parents ko un ki agli recipe chunne mein bohot madad karta hai.",
+"Your name":"Aap ka naam","Your rating":"Aap ki rating","Which recipe?":"Kaunsi recipe?","(optional)":"(ikhtiyari)","Your review or idea":"Aap ka review ya idea",
+"Post My Review ★":"Mera Review Post Karein ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"Aap ka review foran is page par nazar aata hai. Post tap karne se aap ki email app mein review hamare naam khul jata hai — wahan send dabayein taaki hamein bhi mil jaye.",
+"General — the whole website":"General — poori website","Just an idea / suggestion":"Sirf aik idea / suggestion",
+"Tap a star":"Aik star tap karein","Poor":"Kharab","Okay":"Theek thaak","Good":"Acha","Great":"Bohot acha","Excellent!":"Zabardast!",
+"Quick for busy days":"Masroof dinon ke liye jaldi","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"Ziyada tar recipes 25 minute ya us se kam mein banti hain, aasan ingredients ke saath jo shayad pehle se aap ke ghar mein hain.",
+"Made for little helpers":"Chotay helpers ke liye bani","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"Har recipe mein bachon ke liye mehfooz kaam hain — mash karna, mix karna, chirakna aur sajana.",
+"Easy to follow":"Samajhna aasan","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"Choti ingredient lists, wazeh steps aur serving scaler — taaki aap do ke liye pakayein ya poori gang ke liye.",
+"Follow & share:":"Follow aur share karein:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"Koi recipe pasand aayi? Apni pasandeeda recipes ko stars dein, doosray parents ko batayein aap ki kitchen mein kya kamaal hua, ya hamein recipe idea bhejein — aap ke alfaaz Little Bites Kids ko barhne mein madad karte hain.",
+"Read & Write Reviews →":"Reviews Parhein aur Likhein →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"Koi sawal hai, recipe idea hai, ya aap ke chotay chef ki banayi hui cheez ki photo? Hamein aap se sun kar khushi ho gi — neechay message bhejein.",
+"Email us":"Hamein email karein","Write to us anytime at":"Kisi bhi waqt hamein likhein:","We usually reply within 1–2 days.":"Hum aam tor par 1–2 din mein jawab dete hain.",
+"Share a recipe idea":"Recipe idea share karein","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"Koi family pasandeeda dish hai jo aap ke bachon ko bohot pasand hai? Form mein hamein batayein — hum use agli recipe collection mein shamil kar sakte hain.",
+"For parents & partners":"Parents aur partners ke liye","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"Ingredients, allergies, ya Little Bites Kids ke saath kaam ke baray mein sawal? Form mein “For Parents” ya “Partnership” chunein, hum aap ko jawab dein ge.",
+"Send us a message":"Hamein message bhejein","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"Ye fill karein aur send tap karein — ye aap ki email app mein khul jaye ga, hamare inbox ke liye tayyar.",
+"Your email":"Aap ki email","What is it about?":"Ye kis baray mein hai?","Your message":"Aap ka message",
+"General question":"Aam sawal","Recipe idea":"Recipe idea","For Parents — ingredients & allergies":"Parents ke liye — ingredients aur allergies","Partnership":"Partnership","Feedback":"Feedback","Something else":"Kuch aur",
+"Send Message":"Message Bhejein",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"Ye aap ki email app kholta hai jismein message zainabfatima95189@gmail.com ko address hota hai — jab tak aap wahan send nahi dabate, kuch send nahi hota.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids ka maqsad hai bachon ke liye cooking ko mazaydaar aur parents ke liye aasan banana. Rangeen, lazeez recipes aasan steps ke saath — taaki khana ka waqt sab ke liye intezaar wala ban jaye.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"Jaldi banne walay nashton se lunchbox heroes aur weekend baking tak, mil kar try karne ke liye hamesha kuch naya hota hai.",
+"Categories":"Categories","Explore":"Explore karein","Home":"Home","For Parents":"Parents ke liye","About Us":"Hamare Baray Mein","Reviews & Ideas":"Reviews aur Ideas","My Favourites":"Meri Pasandeeda",
+"Grown-Ups Corner Adult":"Grown-Ups Corner Adult","Share on WhatsApp":"WhatsApp par share karein","Share on Facebook":"Facebook par share karein",
+"© Copyright 2026":"© Copyright 2026",". Made with love for happy little eaters.":". Khush chotay khane walon ke liye mohabbat se banaya gaya.",
+"Favourite":"Pasandeeda","Favourited":"Pasandeeda hai","Total time":"Kul waqt","Servings":"Servings","Difficulty":"Mushkil kitni","Good for":"Kin ke liye acha","Heat · Adult":"Mirch · Adult","Heat · Fast Food":"Mirch · Fast Food",
+"Copy ingredients":"Ingredients copy karein","Back to recipes":"Recipes par wapas",
+"Little Bites tip:":"Little Bites tip:","Grown-Ups tip:":"Grown-Ups tip:","Fast Food tip:":"Fast Food tip:",
+"Easy":"Aasan","Super easy":"Bohot aasan","Medium":"Darmiyana","Hard":"Mushkil","Mild":"Halki","Hot":"Teekhi","NEW":"NAYA","★ POPULAR":"★ POPULAR",
+"Turmeric":"Haldi","Cumin":"Zeera","Coriander":"Dhania","Garam Masala":"Garam Masala","Black Pepper":"Kaali Mirch","Cinnamon":"Daar Cheeni","Cardamom":"Ilaichi","Ginger":"Adrak","Paprika":"Paprika","Chaat Masala":"Chaat Masala","Fenugreek":"Methi",
+"Ingredients":"Ingredients","Let's cook!":"Chalein pakate hain!",
+"Showing":"Dikha rahe hain","of":"mein se","recipe":"recipe","recipesWord":"recipes","grownWord":"grown-up recipes","fastWord":"fast food recipes","inWord":"mein","servesWord":"Serves","ageWord":"Umar","heatWord":"Mirch","servingWord":"serving","servingsWord":"servings"
+};
+L.es = {
+"Kids Recipes":"Recetas para niños","Grown-Ups Adult":"Adultos","Fast Food":"Comida rápida","Reviews":"Reseñas","Contact Us":"Contáctanos",
+"View Recipe →":"Ver receta →","All Recipes":"Todas las recetas","Grown-Ups Corner":"Rincón de adultos","All Adult Recipes":"Todas las recetas para adultos",
+"Lunch & Dinner · Kids favourite":"Almuerzo y cena · Favorito de los niños","Fast Food · Pizzas":"Comida rápida · Pizzas",
+"Grown-Ups Corner · Ramen & Noodles":"Rincón de adultos · Ramen y fideos","Breakfast · Kids favourite":"Desayuno · Favorito de los niños",
+"Breakfast · Weekend treat":"Desayuno · Capricho de fin de semana","Grown-Ups Corner · Desi":"Rincón de adultos · Desi","Grown-Ups Corner · Continental":"Rincón de adultos · Continental",
+"Grown-Ups Corner · Chinese":"Rincón de adultos · Chino",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"Estas son las especias que dan sabor a todo en este sitio: solo una pizca para los pequeños y la medida completa en el Rincón de Adultos.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"Recetas divertidas y fáciles para niños, hechas para manitas y barriguitas felices: desayunos saludables, ideas para la lonchera, snacks, dulces y favoritos suaves de la India y Pakistán, además de un Rincón de Adultos.",
+"recipes":"recetas","categories":"categorías","minutes":"minutos","favourites":"favoritos","Share with other parents:":"Comparte con otros padres:",
+"Adult":"Adulto","ONLY":"SOLO","kids":"niños","Fast":"Rápida",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"Solo para adultos: 55 recetas llenas de sabor: platos continentales, chinos y desi con especias de verdad y cuencos humeantes de ramen y fideos, además de bebidas estilo café, snacks cargados y postres como debe ser: filete de pollo, lasaña, ramen picante de pollo, fideos Hakka, biryani Sindhi, mojitos, chai rosa, nachos, alitas búfalo, pastel de lava, kunafa y más.",
+"View Adult Recipes →":"Ver recetas para adultos →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"Todos tus favoritos de comida para llevar, caseros y 100% halal: hamburguesas crujientes y zingers, pizzas con queso, nuggets de pollo, wraps de shawarma, papas cargadas, tiras de pollo, hot dogs, nachos y alitas pegajosas. Sabor de restaurante, cocina casera, sin compromisos.",
+"View Fast Food →":"Ver comida rápida →","Advertisement":"Publicidad",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"Empieza con las recetas a las que las familias vuelven una y otra vez: toca cualquier tarjeta para ver ingredientes y pasos.",
+"All":"Todo","Breakfast":"Desayuno","Lunch & Dinner":"Almuerzo y cena","Snacks":"Snacks","Desserts":"Postres","Drinks":"Bebidas","Favourites":"Favoritos",
+"All Grown-Ups":"Todos los adultos","Continental":"Continental","Chinese":"Chino","Desi":"Desi","Ramen & Noodles":"Ramen y fideos",
+"All Fast Food":"Toda la comida rápida","Pizzas":"Pizzas","Burgers":"Hamburguesas","Wraps & Sandwiches":"Wraps y sándwiches","Fried Chicken":"Pollo frito","Fries & Sides":"Papas y acompañamientos",
+"LOAD MORE":"CARGAR MÁS","← All Recipes":"← Todas las recetas","← Kids Recipes":"← Recetas para niños","← Back to Recipes":"← Volver a las recetas",
+"No recipes found":"No se encontraron recetas","No favourites yet":"Aún no hay favoritos","No fast food found":"No se encontró comida rápida",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"Prueba con otra palabra, como “pancakes”, “mango” o “chocolate”.",
+"Tap the heart on any recipe and it will wait for you here.":"Toca el corazón en cualquier receta y te esperará aquí.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"Prueba con otra palabra, como “biryani”, “ramen”, “karahi”, “mojito” o “kunafa”.",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"Prueba con otra palabra, como “pizza”, “burger”, “shawarma”, “nuggets” o “fries”.",
+"See all recipes":"Ver todas las recetas",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"Favoritos fáciles de la mañana para empezar bien el día: pancakes esponjosos, parathas, huevos y avena, todo lo bastante rápido para los días de escuela.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"Comidas familiares suaves y aprobadas por los niños: pasta, biryani, mini hamburguesas y más, con sabores que encantan a los paladares pequeños.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"Bocaditos para entre horas: héroes de la lonchera, meriendas después de la escuela y comidas divertidas para comer con los dedos que los niños pueden ayudar a preparar.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"Dulces para preparar juntos: pasteles, cupcakes y favoritos desi suaves para un final feliz.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"Bebidas refrescantes para los pequeños: lassis cremosos, batidos, smoothies y jugos frescos, todo fácil de licuar.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"Tus recetas guardadas viven aquí: toca el corazón en cualquier receta y te esperará en esta página.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"Recetas solo para adultos. Sabores más intensos, picante de verdad y platos estilo restaurante: parrillas y pastas continentales, favoritos chinos al wok, clásicos desi con todas las especias y cuencos humeantes de ramen y fideos, además de bebidas de café, snacks cargados y postres irresistibles. Todas las recetas de carne usan ingredientes halal y cada bebida aquí es sin alcohol.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"Favoritos de comida para llevar hechos en casa, y cada receta es 100% halal. Hamburguesas crujientes y zingers, pizzas con queso, nuggets y tiras de pollo dorados, wraps de shawarma y peri, sándwiches club, hot dogs, papas cargadas, nachos y alitas pegajosas. Toca cualquier tarjeta para ver ingredientes, pasos y el ajustador de porciones.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"¿Probaste una receta? ¡Cuéntanos cómo te fue! Califícala con estrellas, comparte lo que más le gustó a tu pequeño chef o envíanos una idea de receta que te gustaría ver. Tu reseña aparece en esta página al instante y una copia se abre en tu app de correo para que también llegue a nuestra bandeja.",
+"Average rating from families":"Calificación promedio de las familias","Reviews on this page — yours will be added at the top of the wall below.":"Reseñas en esta página: la tuya se añadirá arriba del muro de abajo.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"Usa el formulario y elige “Solo una idea”: leemos cada sugerencia y añadimos las más queridas al sitio.",
+"What families are saying":"Lo que dicen las familias",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"Las reseñas reales de visitantes aparecen primero. Las reseñas de ejemplo están etiquetadas para que puedas reconocerlas.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"Tu reseña más nueva está arriba. Las reseñas de ejemplo están etiquetadas para que puedas reconocerlas.",
+"Sample":"Ejemplo","Your review":"Tu reseña","Visitor review":"Reseña de visitante","Sample review":"Reseña de ejemplo","Just now · this visit":"Ahora mismo · esta visita",
+"Leave a review":"Deja una reseña","It takes less than a minute — and it really helps other parents pick their next recipe.":"Toma menos de un minuto y ayuda mucho a otros padres a elegir su próxima receta.",
+"Your name":"Tu nombre","Your rating":"Tu calificación","Which recipe?":"¿Qué receta?","(optional)":"(opcional)","Your review or idea":"Tu reseña o idea",
+"Post My Review ★":"Publicar mi reseña ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"Tu reseña se muestra en esta página al instante. Al publicarla también se abre tu app de correo con la reseña dirigida a nosotros: pulsa enviar allí para que también la recibamos.",
+"General — the whole website":"General: todo el sitio web","Just an idea / suggestion":"Solo una idea / sugerencia",
+"Tap a star":"Toca una estrella","Poor":"Malo","Okay":"Regular","Good":"Bueno","Great":"Muy bueno","Excellent!":"¡Excelente!",
+"Quick for busy days":"Rápido para días ocupados","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"La mayoría de las recetas toman 25 minutos o menos, con ingredientes sencillos que probablemente ya tienes en casa.",
+"Made for little helpers":"Hecho para pequeños ayudantes","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"Cada receta tiene tareas que los niños pueden hacer con seguridad: aplastar, mezclar, espolvorear y decorar.",
+"Easy to follow":"Fácil de seguir","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"Listas cortas de ingredientes, pasos claros y un ajustador de porciones para cocinar para dos o para todo el grupo.",
+"Follow & share:":"Sigue y comparte:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"¿Te encantó una receta? Califica tus favoritas con estrellas, cuenta a otros padres qué funcionó en tu cocina o envíanos una idea de receta: tus palabras ayudan a Little Bites Kids a crecer.",
+"Read & Write Reviews →":"Leer y escribir reseñas →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"¿Tienes una pregunta, una idea de receta o una foto de la creación de tu pequeño chef? Nos encantaría saber de ti: envíanos un mensaje abajo.",
+"Email us":"Escríbenos","Write to us anytime at":"Escríbenos cuando quieras a:","We usually reply within 1–2 days.":"Normalmente respondemos en 1 o 2 días.",
+"Share a recipe idea":"Comparte una idea de receta","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"¿Tienes un favorito familiar que a tus hijos les encanta? Cuéntanoslo en el formulario: podríamos incluirlo en una futura colección de recetas.",
+"For parents & partners":"Para padres y socios","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"¿Preguntas sobre ingredientes, alergias o colaborar con Little Bites Kids? Elige “Para padres” o “Alianzas” en el formulario y te responderemos.",
+"Send us a message":"Envíanos un mensaje","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"Completa esto y toca enviar: se abrirá en tu app de correo, listo para llegar a nuestra bandeja.",
+"Your email":"Tu correo","What is it about?":"¿De qué se trata?","Your message":"Tu mensaje",
+"General question":"Pregunta general","Recipe idea":"Idea de receta","For Parents — ingredients & allergies":"Para padres: ingredientes y alergias","Partnership":"Alianzas","Feedback":"Comentarios","Something else":"Otra cosa",
+"Send Message":"Enviar mensaje",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"Esto abre tu app de correo con tu mensaje dirigido a zainabfatima95189@gmail.com: nada se envía hasta que pulses enviar allí.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids busca hacer que cocinar sea divertido para los niños y fácil para los padres. Recetas coloridas y sabrosas con pasos sencillos, para que la hora de comer sea algo que todos esperen con ganas.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"Desde desayunos rápidos hasta héroes de la lonchera y repostería de fin de semana, siempre hay algo nuevo para probar juntos.",
+"Categories":"Categorías","Explore":"Explorar","Home":"Inicio","For Parents":"Para padres","About Us":"Sobre nosotros","Reviews & Ideas":"Reseñas e ideas","My Favourites":"Mis favoritos",
+"Grown-Ups Corner Adult":"Rincón de adultos","Share on WhatsApp":"Compartir en WhatsApp","Share on Facebook":"Compartir en Facebook",
+"© Copyright 2026":"© Copyright 2026",". Made with love for happy little eaters.":". Hecho con amor para pequeños comensales felices.",
+"Favourite":"Favorito","Favourited":"En favoritos","Total time":"Tiempo total","Servings":"Porciones","Difficulty":"Dificultad","Good for":"Ideal para","Heat · Adult":"Picante · Adulto","Heat · Fast Food":"Picante · Comida rápida",
+"Copy ingredients":"Copiar ingredientes","Back to recipes":"Volver a las recetas",
+"Little Bites tip:":"Consejo Little Bites:","Grown-Ups tip:":"Consejo para adultos:","Fast Food tip:":"Consejo de comida rápida:",
+"Easy":"Fácil","Super easy":"Muy fácil","Medium":"Medio","Hard":"Difícil","Mild":"Suave","Hot":"Picante","NEW":"NUEVO","★ POPULAR":"★ POPULAR",
+"Turmeric":"Cúrcuma","Cumin":"Comino","Coriander":"Cilantro","Garam Masala":"Garam masala","Black Pepper":"Pimienta negra","Cinnamon":"Canela","Cardamom":"Cardamomo","Ginger":"Jengibre","Paprika":"Pimentón","Chaat Masala":"Chaat masala","Fenugreek":"Fenogreco",
+"Ingredients":"Ingredientes","Let's cook!":"¡A cocinar!",
+"Showing":"Mostrando","of":"de","recipe":"receta","recipesWord":"recetas","grownWord":"recetas para adultos","fastWord":"recetas de comida rápida","inWord":"en","servesWord":"Para","ageWord":"Edad","heatWord":"Picante","servingWord":"porción","servingsWord":"porciones"
+};
+L.fr = {
+"Kids Recipes":"Recettes pour enfants","Grown-Ups Adult":"Adultes","Fast Food":"Fast-food","Reviews":"Avis","Contact Us":"Contactez-nous",
+"View Recipe →":"Voir la recette →","All Recipes":"Toutes les recettes","Grown-Ups Corner":"Coin des adultes","All Adult Recipes":"Toutes les recettes adultes",
+"Lunch & Dinner · Kids favourite":"Déjeuner et dîner · Préféré des enfants","Fast Food · Pizzas":"Fast-food · Pizzas",
+"Grown-Ups Corner · Ramen & Noodles":"Coin des adultes · Ramen et nouilles","Breakfast · Kids favourite":"Petit-déjeuner · Préféré des enfants",
+"Breakfast · Weekend treat":"Petit-déjeuner · Douceur du week-end","Grown-Ups Corner · Desi":"Coin des adultes · Desi","Grown-Ups Corner · Continental":"Coin des adultes · Continental",
+"Grown-Ups Corner · Chinese":"Coin des adultes · Chinois",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"Voici les épices qui parfument tout sur ce site : juste une pincée pour les petits, et la pleine mesure dans le Coin des Adultes.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"Des recettes amusantes et faciles pour les enfants, pensées pour les petites mains et les ventres heureux : petits-déjeuners sains, idées de boîte repas, collations, douceurs et favoris doux indiens et pakistanais, plus un Coin des Adultes.",
+"recipes":"recettes","categories":"catégories","minutes":"minutes","favourites":"favoris","Share with other parents:":"Partagez avec d’autres parents :",
+"Adult":"Adulte","ONLY":"UNIQUEMENT","kids":"enfants","Fast":"Rapide",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"Réservé aux adultes : 55 recettes pleines de saveurs : plats continentaux, chinois et desi avec de vraies épices et des bols fumants de ramen et nouilles, plus des boissons façon café, des snacks généreux et de vrais desserts : steak de poulet, lasagnes, ramen épicé au poulet, nouilles Hakka, biryani sindhi, mojitos, chai rose, nachos, ailes buffalo, fondant au chocolat, kunafa et plus encore.",
+"View Adult Recipes →":"Voir les recettes adultes →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"Tous vos plats à emporter préférés, faits maison et 100 % halal : burgers croustillants et zingers, pizzas au fromage, nuggets de poulet, wraps shawarma, frites garnies, aiguillettes de poulet, hot-dogs, nachos et ailes caramélisées. Le goût du restaurant, la cuisine de la maison, sans compromis.",
+"View Fast Food →":"Voir le fast-food →","Advertisement":"Publicité",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"Commencez par les recettes auxquelles les familles reviennent sans cesse : touchez une carte pour voir les ingrédients et les étapes.",
+"All":"Tout","Breakfast":"Petit-déjeuner","Lunch & Dinner":"Déjeuner et dîner","Snacks":"Collations","Desserts":"Desserts","Drinks":"Boissons","Favourites":"Favoris",
+"All Grown-Ups":"Tous les adultes","Continental":"Continental","Chinese":"Chinois","Desi":"Desi","Ramen & Noodles":"Ramen et nouilles",
+"All Fast Food":"Tout le fast-food","Pizzas":"Pizzas","Burgers":"Burgers","Wraps & Sandwiches":"Wraps et sandwichs","Fried Chicken":"Poulet frit","Fries & Sides":"Frites et accompagnements",
+"LOAD MORE":"VOIR PLUS","← All Recipes":"← Toutes les recettes","← Kids Recipes":"← Recettes enfants","← Back to Recipes":"← Retour aux recettes",
+"No recipes found":"Aucune recette trouvée","No favourites yet":"Pas encore de favoris","No fast food found":"Aucun fast-food trouvé",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"Essayez un autre mot, comme « pancakes », « mangue » ou « chocolat ».",
+"Tap the heart on any recipe and it will wait for you here.":"Touchez le cœur sur une recette et elle vous attendra ici.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"Essayez un autre mot, comme « biryani », « ramen », « karahi », « mojito » ou « kunafa ».",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"Essayez un autre mot, comme « pizza », « burger », « shawarma », « nuggets » ou « frites ».",
+"See all recipes":"Voir toutes les recettes",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"Des favoris du matin faciles pour bien commencer la journée : pancakes moelleux, parathas, œufs et avoine, assez rapides pour les jours d’école.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"Des repas familiaux doux et approuvés par les enfants : pâtes, biryani, mini-burgers et plus, avec des saveurs que les petites papilles adorent.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"Des petites bouchées pour les creux : héros de la boîte repas, grignotages après l’école et amuse-bouches amusants que les enfants peuvent aider à préparer.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"Des douceurs à préparer ensemble : gâteaux, cupcakes et favoris desi doux pour une fin heureuse.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"Des boissons rafraîchissantes pour les petits : lassis crémeux, milk-shakes, smoothies et jus frais, faciles à mixer.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"Vos recettes enregistrées vivent ici : touchez le cœur sur une recette et elle vous attendra sur cette page.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"Recettes réservées aux adultes. Des saveurs plus fortes, un vrai piquant et des plats façon restaurant : grillades et pâtes continentales, favoris chinois au wok, classiques desi bien épicés et bols fumants de ramen et nouilles, plus boissons de café, snacks généreux et desserts gourmands. Toutes les recettes de viande utilisent des ingrédients halal et chaque boisson ici est sans alcool.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"Les plats à emporter préférés faits maison, et chaque recette est 100 % halal. Burgers croustillants et zingers, pizzas au fromage, nuggets et aiguillettes de poulet dorés, wraps shawarma et peri, club sandwichs, hot-dogs, frites garnies, nachos et ailes caramélisées. Touchez une carte pour les ingrédients, les étapes et l’ajusteur de portions.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"Vous avez essayé une recette ? Racontez-nous ! Notez-la avec des étoiles, partagez ce que votre petit chef a adoré, ou envoyez-nous une idée de recette. Votre avis apparaît tout de suite sur cette page, et une copie s’ouvre dans votre application e-mail pour arriver aussi dans notre boîte.",
+"Average rating from families":"Note moyenne des familles","Reviews on this page — yours will be added at the top of the wall below.":"Avis sur cette page : le vôtre sera ajouté en haut du mur ci-dessous.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"Utilisez le formulaire et choisissez « Juste une idée » : nous lisons chaque suggestion et ajoutons les plus aimées au site.",
+"What families are saying":"Ce que disent les familles",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"Les vrais avis de visiteurs apparaissent en premier. Les avis d’exemple sont étiquetés pour que vous puissiez les repérer.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"Votre avis le plus récent est en haut. Les avis d’exemple sont étiquetés pour que vous puissiez les repérer.",
+"Sample":"Exemple","Your review":"Votre avis","Visitor review":"Avis de visiteur","Sample review":"Avis d’exemple","Just now · this visit":"À l’instant · cette visite",
+"Leave a review":"Laisser un avis","It takes less than a minute — and it really helps other parents pick their next recipe.":"Cela prend moins d’une minute et aide vraiment les autres parents à choisir leur prochaine recette.",
+"Your name":"Votre nom","Your rating":"Votre note","Which recipe?":"Quelle recette ?","(optional)":"(facultatif)","Your review or idea":"Votre avis ou idée",
+"Post My Review ★":"Publier mon avis ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"Votre avis s’affiche instantanément sur cette page. En le publiant, votre application e-mail s’ouvre aussi avec l’avis qui nous est adressé : appuyez sur envoyer là-bas pour que nous le recevions aussi.",
+"General — the whole website":"Général : tout le site","Just an idea / suggestion":"Juste une idée / suggestion",
+"Tap a star":"Touchez une étoile","Poor":"Mauvais","Okay":"Correct","Good":"Bon","Great":"Très bon","Excellent!":"Excellent !",
+"Quick for busy days":"Rapide pour les journées chargées","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"La plupart des recettes prennent 25 minutes ou moins, avec des ingrédients simples que vous avez probablement déjà à la maison.",
+"Made for little helpers":"Pensé pour les petits aides","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"Chaque recette a des tâches que les enfants peuvent faire en sécurité : écraser, mélanger, saupoudrer et décorer.",
+"Easy to follow":"Facile à suivre","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"Des listes d’ingrédients courtes, des étapes claires et un ajusteur de portions pour cuisiner pour deux ou pour tout le groupe.",
+"Follow & share:":"Suivez et partagez :",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"Vous avez adoré une recette ? Notez vos favorites avec des étoiles, dites aux autres parents ce qui a marché dans votre cuisine, ou envoyez-nous une idée de recette : vos mots aident Little Bites Kids à grandir.",
+"Read & Write Reviews →":"Lire et écrire des avis →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"Une question, une idée de recette ou une photo de la création de votre petit chef ? Nous serions ravis de vous lire : envoyez-nous un message ci-dessous.",
+"Email us":"Écrivez-nous","Write to us anytime at":"Écrivez-nous à tout moment à :","We usually reply within 1–2 days.":"Nous répondons habituellement sous 1 à 2 jours.",
+"Share a recipe idea":"Partager une idée de recette","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"Un plat familial que vos enfants adorent ? Parlez-nous-en dans le formulaire : nous pourrons le présenter dans une future collection.",
+"For parents & partners":"Pour les parents et partenaires","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"Des questions sur les ingrédients, les allergies ou une collaboration avec Little Bites Kids ? Choisissez « Pour les parents » ou « Partenariat » dans le formulaire et nous reviendrons vers vous.",
+"Send us a message":"Envoyez-nous un message","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"Remplissez ceci et touchez envoyer : cela s’ouvrira dans votre application e-mail, prêt pour notre boîte de réception.",
+"Your email":"Votre e-mail","What is it about?":"De quoi s’agit-il ?","Your message":"Votre message",
+"General question":"Question générale","Recipe idea":"Idée de recette","For Parents — ingredients & allergies":"Pour les parents : ingrédients et allergies","Partnership":"Partenariat","Feedback":"Retour","Something else":"Autre chose",
+"Send Message":"Envoyer le message",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"Cela ouvre votre application e-mail avec votre message adressé à zainabfatima95189@gmail.com : rien n’est envoyé tant que vous n’appuyez pas sur envoyer là-bas.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids rend la cuisine amusante pour les enfants et facile pour les parents. Des recettes colorées et savoureuses aux étapes simples, pour que les repas deviennent un moment attendu par tous.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"Des petits-déjeuners rapides aux héros de la boîte repas et à la pâtisserie du week-end, il y a toujours quelque chose de nouveau à essayer ensemble.",
+"Categories":"Catégories","Explore":"Explorer","Home":"Accueil","For Parents":"Pour les parents","About Us":"À propos","Reviews & Ideas":"Avis et idées","My Favourites":"Mes favoris",
+"Grown-Ups Corner Adult":"Coin des adultes","Share on WhatsApp":"Partager sur WhatsApp","Share on Facebook":"Partager sur Facebook",
+"© Copyright 2026":"© Copyright 2026",". Made with love for happy little eaters.":". Fait avec amour pour les petits gourmands heureux.",
+"Favourite":"Favori","Favourited":"En favoris","Total time":"Temps total","Servings":"Portions","Difficulty":"Difficulté","Good for":"Pour","Heat · Adult":"Piquant · Adulte","Heat · Fast Food":"Piquant · Fast-food",
+"Copy ingredients":"Copier les ingrédients","Back to recipes":"Retour aux recettes",
+"Little Bites tip:":"Astuce Little Bites :","Grown-Ups tip:":"Astuce adultes :","Fast Food tip:":"Astuce fast-food :",
+"Easy":"Facile","Super easy":"Très facile","Medium":"Moyen","Hard":"Difficile","Mild":"Doux","Hot":"Épicé","NEW":"NOUVEAU","★ POPULAR":"★ POPULAIRE",
+"Turmeric":"Curcuma","Cumin":"Cumin","Coriander":"Coriandre","Garam Masala":"Garam masala","Black Pepper":"Poivre noir","Cinnamon":"Cannelle","Cardamom":"Cardamome","Ginger":"Gingembre","Paprika":"Paprika","Chaat Masala":"Chaat masala","Fenugreek":"Fenugrec",
+"Ingredients":"Ingrédients","Let's cook!":"Cuisinons !",
+"Showing":"Affichage de","of":"sur","recipe":"recette","recipesWord":"recettes","grownWord":"recettes adultes","fastWord":"recettes fast-food","inWord":"dans","servesWord":"Pour","ageWord":"Âge","heatWord":"Piquant","servingWord":"portion","servingsWord":"portions"
+};
+L.ar = {
+"Kids Recipes":"وصفات الأطفال","Grown-Ups Adult":"للكبار فقط","Fast Food":"وجبات سريعة","Reviews":"التقييمات","Contact Us":"اتصل بنا",
+"View Recipe →":"عرض الوصفة ←","All Recipes":"كل الوصفات","Grown-Ups Corner":"ركن الكبار","All Adult Recipes":"كل وصفات الكبار",
+"Lunch & Dinner · Kids favourite":"الغداء والعشاء · مفضل لدى الأطفال","Fast Food · Pizzas":"وجبات سريعة · بيتزا",
+"Grown-Ups Corner · Ramen & Noodles":"ركن الكبار · رامن ونودلز","Breakfast · Kids favourite":"الفطور · مفضل لدى الأطفال",
+"Breakfast · Weekend treat":"الفطور · متعة نهاية الأسبوع","Grown-Ups Corner · Desi":"ركن الكبار · ديسي","Grown-Ups Corner · Continental":"ركن الكبار · كونتيننتال",
+"Grown-Ups Corner · Chinese":"ركن الكبار · صيني",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"هذه هي التوابل التي تمنح كل شيء في هذا الموقع نكهته — رشة صغيرة فقط للصغار، والمقدار الكامل في ركن الكبار.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"وصفات ممتعة وسهلة للأطفال، مصممة للأيادي الصغيرة والبطون السعيدة — فطور صحي، أفكار لعلب الغداء، وجبات خفيفة، حلويات، ومفضلات هندية وباكستانية خفيفة، بالإضافة إلى ركن الكبار.",
+"recipes":"وصفة","categories":"فئات","minutes":"دقيقة","favourites":"مفضلة","Share with other parents:":"شارك مع آباء آخرين:",
+"Adult":"للكبار","ONLY":"فقط","kids":"أطفال","Fast":"سريعة",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"للكبار فقط — 55 وصفة غنية بالنكهة: أطباق رئيسية كونتيننتال وصينية وديسي بتوابل حقيقية وأطباق رامن ونودلز ساخنة، بالإضافة إلى مشروبات على طريقة المقاهي ووجبات خفيفة محملة وحلويات أصيلة — ستيك دجاج، لازانيا، رامن دجاج حار، نودلز هاكا، برياني سندي، موهيتو، شاي وردي، ناتشوز، أجنحة بافلو، كيك الحمم، كنافة والمزيد.",
+"View Adult Recipes →":"عرض وصفات الكبار ←",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"كل مفضلاتك الجاهزة، منزلية الصنع وحلال 100٪ — برغر مقرمش وزنجر، بيتزا بالجبن، ناغتس دجاج، لفائف شاورما، بطاطس محملة، شرائح دجاج، هوت دوغ، ناتشوز وأجنحة لزجة. طعم المطعم، مطبخ المنزل، دون أي تنازل.",
+"View Fast Food →":"عرض الوجبات السريعة ←","Advertisement":"إعلان",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"ابدأ بالوصفات التي تعود إليها العائلات مرارًا وتكرارًا — انقر أي بطاقة لعرض المكونات والخطوات.",
+"All":"الكل","Breakfast":"الفطور","Lunch & Dinner":"الغداء والعشاء","Snacks":"وجبات خفيفة","Desserts":"الحلويات","Drinks":"المشروبات","Favourites":"المفضلة",
+"All Grown-Ups":"كل الكبار","Continental":"كونتيننتال","Chinese":"صيني","Desi":"ديسي","Ramen & Noodles":"رامن ونودلز",
+"All Fast Food":"كل الوجبات السريعة","Pizzas":"بيتزا","Burgers":"برغر","Wraps & Sandwiches":"لفائف وسندويشات","Fried Chicken":"دجاج مقلي","Fries & Sides":"بطاطس وأطباق جانبية",
+"LOAD MORE":"عرض المزيد","← All Recipes":"كل الوصفات →","← Kids Recipes":"وصفات الأطفال →","← Back to Recipes":"العودة إلى الوصفات →",
+"No recipes found":"لم يتم العثور على وصفات","No favourites yet":"لا توجد مفضلات بعد","No fast food found":"لم يتم العثور على وجبات سريعة",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"جرّب كلمة مختلفة — مثل «بان كيك» أو «مانجو» أو «شوكولاتة».",
+"Tap the heart on any recipe and it will wait for you here.":"انقر القلب على أي وصفة وستنتظرك هنا.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"جرّب كلمة مختلفة — مثل «برياني» أو «رامن» أو «كراهي» أو «موهيتو» أو «كنافة».",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"جرّب كلمة مختلفة — مثل «بيتزا» أو «برغر» أو «شاورما» أو «ناغتس» أو «بطاطس».",
+"See all recipes":"عرض كل الوصفات",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"مفضلات صباحية سهلة لبدء اليوم بشكل صحيح — بان كيك هش، باراثا، بيض وشوفان، وكلها سريعة بما يكفي لأيام المدرسة.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"وجبات عائلية خفيفة ومعتمدة من الأطفال — باستا، برياني، سلايدرز والمزيد، بنكهات تحبها براعم التذوق الصغيرة.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"قضمات صغيرة لأوقات ما بين الوجبات — أبطال علب الغداء، وجبات خفيفة بعد المدرسة وأطعمة ممتعة بالأصابع يمكن للأطفال المساعدة في صنعها.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"حلويات حلوة لصنعها معًا — كيك، كب كيك ومفضلات ديسي خفيفة لنهايات سعيدة.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"مشروبات منعشة للصغار — لاسي كريمي، ميلك شيك، سموذي وعصائر طازجة، كلها سهلة الخلط.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"وصفاتك المحفوظة تعيش هنا — انقر القلب على أي وصفة وستنتظرك في هذه الصفحة.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"وصفات للكبار فقط. نكهات أكبر، حرارة فلفل حقيقية وأطباق على طريقة المطاعم — مشويات وباستا كونتيننتال، مفضلات صينية بالووك، كلاسيكيات ديسي كاملة التوابل وأطباق رامن ونودلز ساخنة، بالإضافة إلى مشروبات مقاهي ووجبات خفيفة محملة وحلويات فاخرة للختام. جميع وصفات اللحوم تستخدم مكونات حلال، وكل مشروب هنا خالٍ من الكحول.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"مفضلات جاهزة تُصنع في المنزل — وكل وصفة حلال 100٪. برغر مقرمش وزنجر، بيتزا بالجبن، ناغتس وشرائح دجاج ذهبية، لفائف شاورما وبيري، سندويشات كلوب، هوت دوغ، بطاطس محملة، ناتشوز وأجنحة لزجة. انقر أي بطاقة للمكونات والخطوات ومقياس الحصص.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"جرّبت وصفة؟ أخبرنا كيف كانت! قيّمها بالنجوم، شارك ما أحبه طاهيك الصغير، أو أرسل لنا فكرة وصفة تود رؤيتها لاحقًا. يظهر تقييمك في هذه الصفحة فورًا، وتفتح نسخة في تطبيق بريدك لتصل إلى صندوقنا أيضًا.",
+"Average rating from families":"متوسط التقييم من العائلات","Reviews on this page — yours will be added at the top of the wall below.":"التقييمات في هذه الصفحة — سيُضاف تقييمك في أعلى الجدار أدناه.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"استخدم النموذج واختر «مجرد فكرة» — نقرأ كل اقتراح ونضيف الأكثر محبة إلى الموقع.",
+"What families are saying":"ماذا تقول العائلات",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"تظهر تقييمات الزوار الحقيقية أولًا. التقييمات التجريبية مُعلّمة لتتمكن من تمييزها.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"تقييمك الأحدث في الأعلى. التقييمات التجريبية مُعلّمة لتتمكن من تمييزها.",
+"Sample":"تجريبي","Your review":"تقييمك","Visitor review":"تقييم زائر","Sample review":"تقييم تجريبي","Just now · this visit":"الآن · هذه الزيارة",
+"Leave a review":"اترك تقييمًا","It takes less than a minute — and it really helps other parents pick their next recipe.":"يستغرق أقل من دقيقة — ويساعد حقًا آباء آخرين على اختيار وصفتهم التالية.",
+"Your name":"اسمك","Your rating":"تقييمك","Which recipe?":"أي وصفة؟","(optional)":"(اختياري)","Your review or idea":"تقييمك أو فكرتك",
+"Post My Review ★":"انشر تقييمي ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"يظهر تقييمك في هذه الصفحة فورًا. النقر على النشر يفتح أيضًا تطبيق بريدك مع التقييم الموجّه إلينا — اضغط إرسال هناك لنستلمه أيضًا.",
+"General — the whole website":"عام — الموقع بأكمله","Just an idea / suggestion":"مجرد فكرة / اقتراح",
+"Tap a star":"انقر نجمة","Poor":"ضعيف","Okay":"لا بأس","Good":"جيد","Great":"رائع","Excellent!":"ممتاز!",
+"Quick for busy days":"سريع للأيام المزدحمة","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"تستغرق معظم الوصفات 25 دقيقة أو أقل، بمكونات بسيطة لديك غالبًا في المنزل.",
+"Made for little helpers":"مصنوع للمساعدين الصغار","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"كل وصفة فيها مهام يمكن للأطفال القيام بها بأمان — الهرس والخلط والرش والتزيين.",
+"Easy to follow":"سهل المتابعة","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"قوائم مكونات قصيرة وخطوات واضحة ومقياس حصص لتطبخ لشخصين أو للمجموعة كلها.",
+"Follow & share:":"تابع وشارك:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"أحببت وصفة؟ قيّم مفضلاتك بالنجوم، أخبر آباء آخرين بما نجح في مطبخك، أو أرسل لنا فكرة وصفة — كلماتك تساعد Little Bites Kids على النمو.",
+"Read & Write Reviews →":"اقرأ واكتب التقييمات ←",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"لديك سؤال أو فكرة وصفة أو صورة لإبداع طاهيك الصغير؟ يسعدنا سماعك — أرسل لنا رسالة أدناه.",
+"Email us":"راسلنا بالبريد","Write to us anytime at":"اكتب لنا في أي وقت على:","We usually reply within 1–2 days.":"نرد عادة خلال يوم أو يومين.",
+"Share a recipe idea":"شارك فكرة وصفة","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"لديك مفضل عائلي يحبه أطفالك؟ أخبرنا عنه في النموذج — قد نعرضه في مجموعة وصفات قادمة.",
+"For parents & partners":"للآباء والشركاء","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"أسئلة حول المكونات أو الحساسية أو العمل مع Little Bites Kids؟ اختر «للآباء» أو «شراكة» في النموذج وسنرد عليك.",
+"Send us a message":"أرسل لنا رسالة","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"املأ هذا وانقر إرسال — سيفتح في تطبيق بريدك، جاهزًا للوصول إلى صندوقنا.",
+"Your email":"بريدك الإلكتروني","What is it about?":"ما هو الموضوع؟","Your message":"رسالتك",
+"General question":"سؤال عام","Recipe idea":"فكرة وصفة","For Parents — ingredients & allergies":"للآباء — المكونات والحساسية","Partnership":"شراكة","Feedback":"ملاحظات","Something else":"شيء آخر",
+"Send Message":"إرسال الرسالة",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"هذا يفتح تطبيق بريدك مع رسالتك الموجّهة إلى zainabfatima95189@gmail.com — لا يُرسل شيء حتى تضغط إرسال هناك.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids يجعل الطبخ ممتعًا للأطفال وسهلًا للآباء. وصفات ملونة ولذيذة بخطوات بسيطة — لتصبح أوقات الطعام شيئًا يتطلع إليه الجميع.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"من الفطور السريع إلى أبطال علب الغداء وخبز نهاية الأسبوع، هناك دائمًا شيء جديد لتجربته معًا.",
+"Categories":"الفئات","Explore":"استكشف","Home":"الرئيسية","For Parents":"للآباء","About Us":"من نحن","Reviews & Ideas":"التقييمات والأفكار","My Favourites":"مفضلاتي",
+"Grown-Ups Corner Adult":"ركن الكبار","Share on WhatsApp":"شارك على واتساب","Share on Facebook":"شارك على فيسبوك",
+"© Copyright 2026":"© حقوق النشر 2026",". Made with love for happy little eaters.":". صُنع بحب للآكلين الصغار السعداء.",
+"Favourite":"مفضل","Favourited":"في المفضلة","Total time":"الوقت الكلي","Servings":"الحصص","Difficulty":"الصعوبة","Good for":"مناسب لـ","Heat · Adult":"الحرارة · للكبار","Heat · Fast Food":"الحرارة · وجبات سريعة",
+"Copy ingredients":"نسخ المكونات","Back to recipes":"العودة إلى الوصفات",
+"Little Bites tip:":"نصيحة Little Bites:","Grown-Ups tip:":"نصيحة الكبار:","Fast Food tip:":"نصيحة الوجبات السريعة:",
+"Easy":"سهل","Super easy":"سهل جدًا","Medium":"متوسط","Hard":"صعب","Mild":"خفيف","Hot":"حار","NEW":"جديد","★ POPULAR":"★ شائع",
+"Turmeric":"كركم","Cumin":"كمون","Coriander":"كزبرة","Garam Masala":"غارام ماسالا","Black Pepper":"فلفل أسود","Cinnamon":"قرفة","Cardamom":"هيل","Ginger":"زنجبيل","Paprika":"بابريكا","Chaat Masala":"تشات ماسالا","Fenugreek":"حلبة",
+"Ingredients":"المكونات","Let's cook!":"لنطبخ!",
+"Showing":"عرض","of":"من","recipe":"وصفة","recipesWord":"وصفة","grownWord":"وصفة للكبار","fastWord":"وصفة وجبات سريعة","inWord":"في","servesWord":"يكفي","ageWord":"العمر","heatWord":"الحرارة","servingWord":"حصة","servingsWord":"حصص"
+};
+L.fa = {
+"Kids Recipes":"دستور پخت کودکان","Grown-Ups Adult":"بزرگسالان","Fast Food":"فست فود","Reviews":"نظرات","Contact Us":"تماس با ما",
+"View Recipe →":"مشاهده دستور پخت ←","All Recipes":"همه دستورها","Grown-Ups Corner":"گوشه بزرگسالان","All Adult Recipes":"همه دستورهای بزرگسالان",
+"Lunch & Dinner · Kids favourite":"ناهار و شام · مورد علاقه کودکان","Fast Food · Pizzas":"فست فود · پیتزا",
+"Grown-Ups Corner · Ramen & Noodles":"گوشه بزرگسالان · رامن و نودل","Breakfast · Kids favourite":"صبحانه · مورد علاقه کودکان",
+"Breakfast · Weekend treat":"صبحانه · خوراکی آخر هفته","Grown-Ups Corner · Desi":"گوشه بزرگسالان · دسی","Grown-Ups Corner · Continental":"گوشه بزرگسالان · قاره‌ای",
+"Grown-Ups Corner · Chinese":"گوشه بزرگسالان · چینی",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"این‌ها ادویه‌هایی هستند که به همه چیز در این سایت طعم می‌دهند — فقط یک نوک قاشق برای کوچولوها، و مقدار کامل در گوشه بزرگسالان.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"دستورهای سرگرم‌کننده و آسان برای کودکان، ساخته‌شده برای دست‌های کوچک و شکم‌های خوشحال — صبحانه‌های سالم، ایده‌های جعبه ناهار، میان‌وعده‌ها، خوراکی‌های شیرین و غذاهای ملایم هندی و پاکستانی مورد علاقه، به‌علاوه گوشه بزرگسالان.",
+"recipes":"دستور پخت","categories":"دسته‌بندی‌ها","minutes":"دقیقه","favourites":"علاقه‌مندی‌ها","Share with other parents:":"با والدین دیگر به اشتراک بگذارید:",
+"Adult":"بزرگسال","ONLY":"فقط","kids":"کودکان","Fast":"سریع",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"فقط برای بزرگسالان — 55 دستور پرطعم: غذاهای اصلی قاره‌ای، چینی و دسی با ادویه واقعی و کاسه‌های بخارکننده رامن و نودل، به‌علاوه نوشیدنی‌های کافه‌ای، میان‌وعده‌های پرملات و دسرهای واقعی — استیک مرغ، لازانیا، رامن تند مرغ، نودل هاکا، بریانی سندی، موهیتو، چای صورتی، ناچوز، بال بوفالو، کیک گدازه‌ای، کنافه و موارد دیگر.",
+"View Adult Recipes →":"مشاهده دستورهای بزرگسالان ←",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"همه غذاهای بیرون‌بر مورد علاقه شما، خانگی و 100٪ حلال — برگرهای ترد و زینگر، پیتزاهای پنیری، ناگت مرغ، رپ شاورما، سیب‌زمینی پرملات، نوارهای مرغ، هات‌داگ، ناچوز و بال‌های چسبناک. طعم رستوران، آشپزخانه خانه، بدون مصالحه.",
+"View Fast Food →":"مشاهده فست فود ←","Advertisement":"تبلیغات",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"با دستورهایی شروع کنید که خانواده‌ها بارها و بارها به آن‌ها برمی‌گردند — برای مواد و مراحل روی هر کارت ضربه بزنید.",
+"All":"همه","Breakfast":"صبحانه","Lunch & Dinner":"ناهار و شام","Snacks":"میان‌وعده‌ها","Desserts":"دسرها","Drinks":"نوشیدنی‌ها","Favourites":"علاقه‌مندی‌ها",
+"All Grown-Ups":"همه بزرگسالان","Continental":"قاره‌ای","Chinese":"چینی","Desi":"دسی","Ramen & Noodles":"رامن و نودل",
+"All Fast Food":"همه فست فودها","Pizzas":"پیتزاها","Burgers":"برگرها","Wraps & Sandwiches":"رپ و ساندویچ","Fried Chicken":"مرغ سوخاری","Fries & Sides":"سیب‌زمینی و مخلفات",
+"LOAD MORE":"بیشتر ببینید","← All Recipes":"همه دستورها →","← Kids Recipes":"دستورهای کودکان →","← Back to Recipes":"بازگشت به دستورها →",
+"No recipes found":"دستوری پیدا نشد","No favourites yet":"هنوز علاقه‌مندی‌ای نیست","No fast food found":"فست فودی پیدا نشد",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"کلمه دیگری امتحان کنید — مثل «pancakes» یا «mango» یا «chocolate».",
+"Tap the heart on any recipe and it will wait for you here.":"روی قلب هر دستوری ضربه بزنید تا اینجا منتظر شما بماند.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"کلمه دیگری امتحان کنید — مثل «biryani» یا «ramen» یا «karahi» یا «mojito» یا «kunafa».",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"کلمه دیگری امتحان کنید — مثل «pizza» یا «burger» یا «shawarma» یا «nuggets» یا «fries».",
+"See all recipes":"مشاهده همه دستورها",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"صبحانه‌های آسان صبحگاهی برای شروع درست روز — پنکیک‌های پف‌دار، پاراتا، تخم‌مرغ و جو دوسر، همه به‌اندازه کافی سریع برای روزهای مدرسه.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"غذاهای خانوادگی ملایم و مورد تأیید کودکان — پاستا، بریانی، اسلایدر و موارد دیگر، با طعم‌هایی که جوانه‌های چشایی کوچک دوست دارند.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"لقمه‌های کوچک برای زمان‌های بین وعده‌ها — قهرمانان جعبه ناهار، خوراکی‌های بعد از مدرسه و غذاهای انگشتی سرگرم‌کننده که کودکان می‌توانند در ساخت آن‌ها کمک کنند.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"خوراکی‌های شیرین برای ساختن با هم — کیک، کاپ‌کیک و غذاهای ملایم دسی مورد علاقه برای پایانی خوش.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"نوشیدنی‌های گوارا برای کوچولوها — لاسی‌های خامه‌ای، شیک‌ها، اسموتی‌ها و آبمیوه‌های تازه، همه آسان برای مخلوط کردن.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"دستورهای ذخیره‌شده شما اینجا زندگی می‌کنند — روی قلب هر دستوری ضربه بزنید تا در این صفحه منتظر شما بماند.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"دستورها فقط برای بزرگسالان. طعم‌های بزرگ‌تر، تندی واقعی فلفل و غذاهای به سبک رستوران — گریل و پاستای قاره‌ای، غذاهای محبوب چینی در ووک، کلاسیک‌های دسی پرادویه و کاسه‌های بخارکننده رامن و نودل، به‌علاوه نوشیدنی‌های کافه‌ای، میان‌وعده‌های پرملات و دسرهای لذیذ برای پایان. همه دستورهای گوشتی از مواد حلال استفاده می‌کنند و هر نوشیدنی اینجا بدون الکل است.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"غذاهای بیرون‌بر مورد علاقه در خانه — و هر دستور 100٪ حلال است. برگرهای ترد و زینگر، پیتزاهای پنیری، ناگت و نوارهای طلایی مرغ، رپ شاورما و پری، ساندویچ کلاب، هات‌داگ، سیب‌زمینی پرملات، ناچوز و بال‌های چسبناک. برای مواد، مراحل و مقیاس سرو روی هر کارت ضربه بزنید.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"دستوری را امتحان کردید؟ به ما بگویید چطور شد! با ستاره امتیاز دهید، آنچه سرآشپز کوچولوی شما دوست داشت را به اشتراک بگذارید، یا ایده دستوری را که دوست دارید بعدی ببینید برای ما بفرستید. نظر شما فوراً در این صفحه ظاهر می‌شود و یک نسخه در برنامه ایمیل شما باز می‌شود تا به صندوق ما هم برسد.",
+"Average rating from families":"میانگین امتیاز خانواده‌ها","Reviews on this page — yours will be added at the top of the wall below.":"نظرات این صفحه — نظر شما در بالای دیوار زیر اضافه خواهد شد.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"از فرم استفاده کنید و «فقط یک ایده» را انتخاب کنید — ما هر پیشنهادی را می‌خوانیم و محبوب‌ترین‌ها را به سایت اضافه می‌کنیم.",
+"What families are saying":"خانواده‌ها چه می‌گویند",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"نظرات واقعی بازدیدکنندگان اول ظاهر می‌شوند. نظرات نمونه برچسب دارند تا بتوانید آن‌ها را تشخیص دهید.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"جدیدترین نظر شما در بالا است. نظرات نمونه برچسب دارند تا بتوانید آن‌ها را تشخیص دهید.",
+"Sample":"نمونه","Your review":"نظر شما","Visitor review":"نظر بازدیدکننده","Sample review":"نظر نمونه","Just now · this visit":"همین حالا · این بازدید",
+"Leave a review":"نظر بگذارید","It takes less than a minute — and it really helps other parents pick their next recipe.":"کمتر از یک دقیقه طول می‌کشد — و واقعاً به والدین دیگر کمک می‌کند دستور بعدی خود را انتخاب کنند.",
+"Your name":"نام شما","Your rating":"امتیاز شما","Which recipe?":"کدام دستور؟","(optional)":"(اختیاری)","Your review or idea":"نظر یا ایده شما",
+"Post My Review ★":"ثبت نظر من ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"نظر شما فوراً در این صفحه نمایش داده می‌شود. ضربه زدن روی ثبت، برنامه ایمیل شما را نیز با نظری خطاب به ما باز می‌کند — آنجا ارسال را فشار دهید تا ما هم آن را دریافت کنیم.",
+"General — the whole website":"عمومی — کل وب‌سایت","Just an idea / suggestion":"فقط یک ایده / پیشنهاد",
+"Tap a star":"یک ستاره را لمس کنید","Poor":"ضعیف","Okay":"بد نیست","Good":"خوب","Great":"عالی","Excellent!":"فوق‌العاده!",
+"Quick for busy days":"سریع برای روزهای شلوغ","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"بیشتر دستورها 25 دقیقه یا کمتر طول می‌کشند، با مواد ساده‌ای که احتمالاً از قبل در خانه دارید.",
+"Made for little helpers":"ساخته‌شده برای کمک‌کارهای کوچک","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"هر دستور کارهایی دارد که کودکان می‌توانند با خیال راحت انجام دهند — له کردن، مخلوط کردن، پاشیدن و تزئین.",
+"Easy to follow":"آسان برای دنبال کردن","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"فهرست‌های کوتاه مواد، مراحل واضح و مقیاس سرو تا بتوانید برای دو نفر یا برای کل گروه بپزید.",
+"Follow & share:":"دنبال کنید و به اشتراک بگذارید:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"دستوری را دوست داشتید؟ به علاقه‌مندی‌های خود ستاره بدهید، به والدین دیگر بگویید چه چیزی در آشپزخانه شما جواب داد، یا برای ما ایده دستور بفرستید — حرف‌های شما به رشد Little Bites Kids کمک می‌کند.",
+"Read & Write Reviews →":"خواندن و نوشتن نظرات ←",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"سؤالی، ایده دستوری یا عکسی از خلاقیت سرآشپز کوچولوی خود دارید؟ دوست داریم از شما بشنویم — در زیر برای ما پیام بفرستید.",
+"Email us":"به ما ایمیل بزنید","Write to us anytime at":"هر وقت خواستید به ما بنویسید:","We usually reply within 1–2 days.":"ما معمولاً ظرف 1–2 روز پاسخ می‌دهیم.",
+"Share a recipe idea":"ایده دستور را به اشتراک بگذارید","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"غذای خانوادگی مورد علاقه‌ای دارید که بچه‌هایتان دوست دارند؟ در فرم به ما بگویید — ممکن است آن را در مجموعه دستورهای آینده معرفی کنیم.",
+"For parents & partners":"برای والدین و شرکا","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"سؤالی درباره مواد، آلرژی یا همکاری با Little Bites Kids دارید؟ در فرم «برای والدین» یا «مشارکت» را انتخاب کنید و ما به شما پاسخ خواهیم داد.",
+"Send us a message":"برای ما پیام بفرستید","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"این را پر کنید و ارسال را بزنید — در برنامه ایمیل شما باز می‌شود، آماده رفتن به صندوق ما.",
+"Your email":"ایمیل شما","What is it about?":"درباره چیست؟","Your message":"پیام شما",
+"General question":"سؤال عمومی","Recipe idea":"ایده دستور","For Parents — ingredients & allergies":"برای والدین — مواد و آلرژی","Partnership":"مشارکت","Feedback":"بازخورد","Something else":"چیز دیگری",
+"Send Message":"ارسال پیام",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"این برنامه ایمیل شما را با پیامی خطاب به zainabfatima95189@gmail.com باز می‌کند — تا وقتی آنجا ارسال را فشار ندهید چیزی ارسال نمی‌شود.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids درباره سرگرم‌کننده کردن آشپزی برای کودکان و آسان کردن آن برای والدین است. دستورهای رنگارنگ و خوشمزه با مراحل ساده — تا زمان غذا چیزی شود که همه منتظرش هستند.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"از صبحانه‌های سریع تا قهرمانان جعبه ناهار و پخت آخر هفته، همیشه چیز جدیدی برای امتحان کردن با هم وجود دارد.",
+"Categories":"دسته‌بندی‌ها","Explore":"کاوش","Home":"خانه","For Parents":"برای والدین","About Us":"درباره ما","Reviews & Ideas":"نظرات و ایده‌ها","My Favourites":"علاقه‌مندی‌های من",
+"Grown-Ups Corner Adult":"گوشه بزرگسالان","Share on WhatsApp":"اشتراک در واتس‌اپ","Share on Facebook":"اشتراک در فیسبوک",
+"© Copyright 2026":"© حق نشر 2026",". Made with love for happy little eaters.":". با عشق برای خورندگان کوچک خوشحال ساخته شده است.",
+"Favourite":"علاقه‌مندی","Favourited":"به علاقه‌مندی‌ها اضافه شد","Total time":"زمان کل","Servings":"تعداد سرو","Difficulty":"سختی","Good for":"مناسب برای","Heat · Adult":"تندی · بزرگسال","Heat · Fast Food":"تندی · فست فود",
+"Copy ingredients":"کپی مواد","Back to recipes":"بازگشت به دستورها",
+"Little Bites tip:":"نکته Little Bites:","Grown-Ups tip:":"نکته بزرگسالان:","Fast Food tip:":"نکته فست فود:",
+"Easy":"آسان","Super easy":"خیلی آسان","Medium":"متوسط","Hard":"سخت","Mild":"ملایم","Hot":"تند","NEW":"جدید","★ POPULAR":"★ محبوب",
+"Turmeric":"زردچوبه","Cumin":"زیره","Coriander":"گشنیز","Garam Masala":"گرم مصالحه","Black Pepper":"فلفل سیاه","Cinnamon":"دارچین","Cardamom":"هل","Ginger":"زنجبیل","Paprika":"پاپریکا","Chaat Masala":"چات مصالحه","Fenugreek":"شنبلیله",
+"Ingredients":"مواد لازم","Let's cook!":"بیایید بپزیم!",
+"Showing":"نمایش","of":"از","recipe":"دستور","recipesWord":"دستور","grownWord":"دستور بزرگسالان","fastWord":"دستور فست فود","inWord":"در","servesWord":"برای","ageWord":"سن","heatWord":"تندی","servingWord":"سرو","servingsWord":"سرو"
+};
+L.hi = {
+"Kids Recipes":"बच्चों की रेसिपी","Grown-Ups Adult":"बड़ों के लिए","Fast Food":"फ़ास्ट फ़ूड","Reviews":"समीक्षाएँ","Contact Us":"संपर्क करें",
+"View Recipe →":"रेसिपी देखें →","All Recipes":"सभी रेसिपी","Grown-Ups Corner":"बड़ों का कॉर्नर","All Adult Recipes":"सभी वयस्क रेसिपी",
+"Lunch & Dinner · Kids favourite":"दोपहर और रात का खाना · बच्चों की पसंदीदा","Fast Food · Pizzas":"फ़ास्ट फ़ूड · पिज़्ज़ा",
+"Grown-Ups Corner · Ramen & Noodles":"बड़ों का कॉर्नर · रामेन और नूडल्स","Breakfast · Kids favourite":"नाश्ता · बच्चों की पसंदीदा",
+"Breakfast · Weekend treat":"नाश्ता · सप्ताहांत की ट्रीट","Grown-Ups Corner · Desi":"बड़ों का कॉर्नर · देसी","Grown-Ups Corner · Continental":"बड़ों का कॉर्नर · कॉन्टिनेंटल",
+"Grown-Ups Corner · Chinese":"बड़ों का कॉर्नर · चाइनीज़",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"ये वे मसाले हैं जो इस साइट की हर चीज़ को स्वाद देते हैं — छोटों के लिए बस एक चुटकी, बड़ों के कॉर्नर में पूरा हिसाब।",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"बच्चों के लिए मज़ेदार, आसान रेसिपी — छोटे हाथों और खुश पेटों के लिए: सेहतमंद नाश्ते, लंचबॉक्स आइडिया, स्नैक्स, मीठी ट्रीट और हल्की भारतीय व पाकिस्तानी पसंदीदा डिश, साथ में बड़ों के लिए कॉर्नर।",
+"recipes":"रेसिपी","categories":"श्रेणियाँ","minutes":"मिनट","favourites":"पसंदीदा","Share with other parents:":"दूसरे माता-पिता के साथ साझा करें:",
+"Adult":"वयस्क","ONLY":"केवल","kids":"बच्चे","Fast":"फ़ास्ट",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"केवल बड़ों के लिए — 55 भरपूर स्वाद वाली रेसिपी: कॉन्टिनेंटल, चाइनीज़ और देसी मुख्य व्यंजन असली मसालों के साथ और गरम रामेन व नूडल्स बाउल, साथ में कैफ़े-स्टाइल ड्रिंक, लोडेड स्नैक्स और असली मिठाइयाँ — चिकन स्टेक, लज़ान्या, मसालेदार चिकन रामेन, हक्का नूडल्स, सिंधी बिरयानी, मोहितो, गुलाबी चाय, नाचोज़, बफ़ेलो विंग्स, लावा केक, कुनाफ़ा और बहुत कुछ।",
+"View Adult Recipes →":"वयस्क रेसिपी देखें →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"आपकी सभी टेकअवे पसंदीदा डिश, घर पर बनी और 100% हलाल — क्रिस्पी बर्गर और ज़िंगर, चीज़ी पिज़्ज़ा, चिकन नगेट्स, शावरमा रैप, लोडेड फ्राइज़, चिकन स्ट्रिप्स, हॉट डॉग, नाचोज़ और स्टिकी विंग्स। रेस्टोरेंट का स्वाद, घर की रसोई, कोई समझौता नहीं।",
+"View Fast Food →":"फ़ास्ट फ़ूड देखें →","Advertisement":"विज्ञापन",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"उन रेसिपी से शुरू करें जिन पर परिवार बार-बार लौटते हैं — सामग्री और चरणों के लिए किसी भी कार्ड पर टैप करें।",
+"All":"सभी","Breakfast":"नाश्ता","Lunch & Dinner":"दोपहर और रात का खाना","Snacks":"स्नैक्स","Desserts":"मिठाइयाँ","Drinks":"पेय","Favourites":"पसंदीदा",
+"All Grown-Ups":"सभी बड़े","Continental":"कॉन्टिनेंटल","Chinese":"चाइनीज़","Desi":"देसी","Ramen & Noodles":"रामेन और नूडल्स",
+"All Fast Food":"सभी फ़ास्ट फ़ूड","Pizzas":"पिज़्ज़ा","Burgers":"बर्गर","Wraps & Sandwiches":"रैप और सैंडविच","Fried Chicken":"तला चिकन","Fries & Sides":"फ्राइज़ और साइड्स",
+"LOAD MORE":"और देखें","← All Recipes":"← सभी रेसिपी","← Kids Recipes":"← बच्चों की रेसिपी","← Back to Recipes":"← रेसिपी पर वापस",
+"No recipes found":"कोई रेसिपी नहीं मिली","No favourites yet":"अभी कोई पसंदीदा नहीं","No fast food found":"कोई फ़ास्ट फ़ूड नहीं मिला",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"कोई दूसरा शब्द आज़माएँ — जैसे “pancakes”, “mango” या “chocolate”।",
+"Tap the heart on any recipe and it will wait for you here.":"किसी भी रेसिपी पर दिल पर टैप करें, वह यहाँ आपका इंतज़ार करेगी।",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"कोई दूसरा शब्द आज़माएँ — जैसे “biryani”, “ramen”, “karahi”, “mojito” या “kunafa”।",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"कोई दूसरा शब्द आज़माएँ — जैसे “pizza”, “burger”, “shawarma”, “nuggets” या “fries”।",
+"See all recipes":"सभी रेसिपी देखें",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"दिन की सही शुरुआत के लिए आसान सुबह की पसंदीदा डिश — फूले हुए पैनकेक, पराठे, अंडे और ओट्स, सब स्कूल के दिनों के लिए काफी जल्दी बनती हैं।",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"पारिवारिक खाना, हल्का और बच्चों की पसंद — पास्ता, बिरयानी, स्लाइडर और बहुत कुछ, उन स्वादों के साथ जो छोटे स्वाद-कलियों को पसंद हैं।",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"बीच-बीच के समय के लिए छोटी बाइट — लंचबॉक्स हीरो, स्कूल के बाद के निबल और मज़ेदार फिंगर फूड जिन्हें बनाने में बच्चे मदद कर सकते हैं।",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"मिलकर बनाने वाली मीठी ट्रीट — केक, कपकेक और हल्की देसी पसंदीदा डिश, खुशियों भरे अंत के लिए।",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"छोटों के लिए ताज़ा पेय — क्रीमी लस्सी, शेक, स्मूदी और ताज़ा जूस, सब आसानी से बनते हैं।",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"आपकी सेव की हुई रेसिपी यहाँ रहती हैं — किसी भी रेसिपी पर दिल पर टैप करें, वह इस पेज पर आपका इंतज़ार करेगी।",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"रेसिपी केवल बड़ों के लिए। बड़े स्वाद, असली मिर्च की तीखापन और रेस्टोरेंट-स्टाइल डिश — कॉन्टिनेंटल ग्रिल और पास्ता, चाइनीज़ वोक पसंदीदा, पूरे मसाले वाली देसी क्लासिक और गरम रामेन व नूडल्स बाउल, साथ में कैफ़े ड्रिंक, लोडेड स्नैक्स और शानदार मिठाइयाँ। सभी मीट रेसिपी हलाल सामग्री से बनती हैं, और यहाँ हर ड्रिंक अल्कोहल-मुक्त है।",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"टेकअवे पसंदीदा घर पर — और हर रेसिपी 100% हलाल है। क्रिस्पी बर्गर और ज़िंगर, चीज़ी पिज़्ज़ा, सुनहरे चिकन नगेट्स और स्ट्रिप्स, शावरमा और पेरी रैप, क्लब सैंडविच, हॉट डॉग, लोडेड फ्राइज़, नाचोज़ और स्टिकी विंग्स। सामग्री, चरणों और सर्विंग स्केलर के लिए किसी भी कार्ड पर टैप करें।",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"कोई रेसिपी आज़माई? हमें बताएँ कैसी रही! सितारों से रेटिंग दें, बताएँ आपके छोटे शेफ़ को क्या पसंद आया, या हमें वह रेसिपी आइडिया भेजें जो आप आगे देखना चाहते हैं। आपकी समीक्षा तुरंत इस पेज पर आ जाती है, और एक कॉपी आपके ईमेल ऐप में खुलती है ताकि वह हमारे इनबॉक्स तक भी पहुँचे।",
+"Average rating from families":"परिवारों की औसत रेटिंग","Reviews on this page — yours will be added at the top of the wall below.":"इस पेज पर समीक्षाएँ — आपकी समीक्षा नीचे वाली वॉल के सबसे ऊपर जोड़ी जाएगी।",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"फ़ॉर्म का उपयोग करें और “Just an idea” चुनें — हम हर सुझाव पढ़ते हैं और सबसे पसंदीदा को साइट पर जोड़ते हैं।",
+"What families are saying":"परिवार क्या कह रहे हैं",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"असली आगंतुक समीक्षाएँ पहले आती हैं। नमूना समीक्षाओं पर लेबल है ताकि आप उन्हें पहचान सकें।",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"आपकी सबसे नई समीक्षा सबसे ऊपर है। नमूना समीक्षाओं पर लेबल है ताकि आप उन्हें पहचान सकें।",
+"Sample":"नमूना","Your review":"आपकी समीक्षा","Visitor review":"आगंतुक समीक्षा","Sample review":"नमूना समीक्षा","Just now · this visit":"अभी · इस विज़िट में",
+"Leave a review":"समीक्षा दें","It takes less than a minute — and it really helps other parents pick their next recipe.":"एक मिनट से भी कम लगता है — और यह दूसरे माता-पिता को उनकी अगली रेसिपी चुनने में बहुत मदद करता है।",
+"Your name":"आपका नाम","Your rating":"आपकी रेटिंग","Which recipe?":"कौन सी रेसिपी?","(optional)":"(वैकल्पिक)","Your review or idea":"आपकी समीक्षा या आइडिया",
+"Post My Review ★":"मेरी समीक्षा पोस्ट करें ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"आपकी समीक्षा तुरंत इस पेज पर दिखती है। पोस्ट पर टैप करने से आपके ईमेल ऐप में समीक्षा हमारे नाम से खुलती है — वहाँ भेजें दबाएँ ताकि हमें भी मिले।",
+"General — the whole website":"सामान्य — पूरी वेबसाइट","Just an idea / suggestion":"सिर्फ़ एक आइडिया / सुझाव",
+"Tap a star":"एक सितारा टैप करें","Poor":"खराब","Okay":"ठीक-ठाक","Good":"अच्छा","Great":"बहुत अच्छा","Excellent!":"शानदार!",
+"Quick for busy days":"व्यस्त दिनों के लिए जल्दी","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"ज़्यादातर रेसिपी 25 मिनट या उससे कम में बनती हैं, आसान सामग्री के साथ जो शायद पहले से आपके घर में हैं।",
+"Made for little helpers":"छोटे सहायकों के लिए बनी","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"हर रेसिपी में बच्चों के लिए सुरक्षित काम हैं — मैश करना, मिलाना, छिड़कना और सजाना।",
+"Easy to follow":"समझना आसान","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"छोटी सामग्री सूचियाँ, स्पष्ट चरण और सर्विंग स्केलर — ताकि आप दो के लिए पकाएँ या पूरे समूह के लिए।",
+"Follow & share:":"फ़ॉलो और साझा करें:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"कोई रेसिपी पसंद आई? अपनी पसंदीदा को सितारे दें, दूसरे माता-पिता को बताएँ आपकी रसोई में क्या कमाल हुआ, या हमें रेसिपी आइडिया भेजें — आपके शब्द Little Bites Kids को बढ़ने में मदद करते हैं।",
+"Read & Write Reviews →":"समीक्षाएँ पढ़ें और लिखें →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"कोई सवाल है, रेसिपी आइडिया है, या आपके छोटे शेफ़ की बनाई चीज़ की फ़ोटो? हमें आपसे सुनकर खुशी होगी — नीचे संदेश भेजें।",
+"Email us":"हमें ईमेल करें","Write to us anytime at":"किसी भी समय हमें लिखें:","We usually reply within 1–2 days.":"हम आमतौर पर 1–2 दिन में जवाब देते हैं।",
+"Share a recipe idea":"रेसिपी आइडिया साझा करें","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"कोई पारिवारिक पसंदीदा डिश है जो आपके बच्चों को बहुत पसंद है? फ़ॉर्म में हमें बताएँ — हम उसे आने वाले रेसिपी संग्रह में शामिल कर सकते हैं।",
+"For parents & partners":"माता-पिता और साझेदारों के लिए","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"सामग्री, एलर्जी, या Little Bites Kids के साथ काम के बारे में सवाल? फ़ॉर्म में “For Parents” या “Partnership” चुनें, हम आपको जवाब देंगे।",
+"Send us a message":"हमें संदेश भेजें","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"यह भरें और भेजें पर टैप करें — यह आपके ईमेल ऐप में खुलेगा, हमारे इनबॉक्स के लिए तैयार।",
+"Your email":"आपका ईमेल","What is it about?":"यह किस बारे में है?","Your message":"आपका संदेश",
+"General question":"सामान्य सवाल","Recipe idea":"रेसिपी आइडिया","For Parents — ingredients & allergies":"माता-पिता के लिए — सामग्री और एलर्जी","Partnership":"साझेदारी","Feedback":"प्रतिक्रिया","Something else":"कुछ और",
+"Send Message":"संदेश भेजें",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"यह आपका ईमेल ऐप खोलता है जिसमें संदेश zainabfatima95189@gmail.com को संबोधित होता है — जब तक आप वहाँ भेजें नहीं दबाते, कुछ नहीं भेजा जाता।",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids का मकसद है बच्चों के लिए खाना बनाना मज़ेदार और माता-पिता के लिए आसान बनाना। रंगीन, स्वादिष्ट रेसिपी आसान चरणों के साथ — ताकि खाने का समय सबके लिए इंतज़ार वाला बन जाए।",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"जल्दी बनने वाले नाश्तों से लंचबॉक्स हीरो और सप्ताहांत की बेकिंग तक, मिलकर आज़माने के लिए हमेशा कुछ नया होता है।",
+"Categories":"श्रेणियाँ","Explore":"देखें","Home":"होम","For Parents":"माता-पिता के लिए","About Us":"हमारे बारे में","Reviews & Ideas":"समीक्षाएँ और आइडिया","My Favourites":"मेरी पसंदीदा",
+"Grown-Ups Corner Adult":"बड़ों का कॉर्नर","Share on WhatsApp":"WhatsApp पर साझा करें","Share on Facebook":"Facebook पर साझा करें",
+"© Copyright 2026":"© कॉपीराइट 2026",". Made with love for happy little eaters.":". खुश छोटे खाने वालों के लिए प्यार से बनाया गया।",
+"Favourite":"पसंदीदा","Favourited":"पसंदीदा है","Total time":"कुल समय","Servings":"सर्विंग","Difficulty":"कठिनाई","Good for":"किनके लिए अच्छा","Heat · Adult":"तीखापन · वयस्क","Heat · Fast Food":"तीखापन · फ़ास्ट फ़ूड",
+"Copy ingredients":"सामग्री कॉपी करें","Back to recipes":"रेसिपी पर वापस",
+"Little Bites tip:":"Little Bites टिप:","Grown-Ups tip:":"बड़ों की टिप:","Fast Food tip:":"फ़ास्ट फ़ूड टिप:",
+"Easy":"आसान","Super easy":"बहुत आसान","Medium":"मध्यम","Hard":"कठिन","Mild":"हल्का","Hot":"तीखा","NEW":"नया","★ POPULAR":"★ लोकप्रिय",
+"Turmeric":"हल्दी","Cumin":"जीरा","Coriander":"धनिया","Garam Masala":"गरम मसाला","Black Pepper":"काली मिर्च","Cinnamon":"दालचीनी","Cardamom":"इलायची","Ginger":"अदरक","Paprika":"पपरिका","Chaat Masala":"चाट मसाला","Fenugreek":"मेथी",
+"Ingredients":"सामग्री","Let's cook!":"चलो पकाते हैं!",
+"Showing":"दिखा रहे हैं","of":"में से","recipe":"रेसिपी","recipesWord":"रेसिपी","grownWord":"वयस्क रेसिपी","fastWord":"फ़ास्ट फ़ूड रेसिपी","inWord":"में","servesWord":"काफी है","ageWord":"उम्र","heatWord":"तीखापन","servingWord":"सर्विंग","servingsWord":"सर्विंग"
+};
+L.zh = {
+"Kids Recipes":"儿童食谱","Grown-Ups Adult":"成人专区","Fast Food":"快餐","Reviews":"评价","Contact Us":"联系我们",
+"View Recipe →":"查看食谱 →","All Recipes":"全部食谱","Grown-Ups Corner":"成人角","All Adult Recipes":"全部成人食谱",
+"Lunch & Dinner · Kids favourite":"午餐和晚餐 · 孩子最爱","Fast Food · Pizzas":"快餐 · 披萨",
+"Grown-Ups Corner · Ramen & Noodles":"成人角 · 拉面和面条","Breakfast · Kids favourite":"早餐 · 孩子最爱",
+"Breakfast · Weekend treat":"早餐 · 周末美味","Grown-Ups Corner · Desi":"成人角 · 南亚风味","Grown-Ups Corner · Continental":"成人角 · 欧陆风味",
+"Grown-Ups Corner · Chinese":"成人角 · 中式",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"这些香料为本站所有菜肴增添风味——给小朋友只需一小撮，成人角则用足量。",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"为孩子打造的有趣简单食谱，适合小手和开心的小肚子——健康早餐、午餐盒灵感、小吃、甜点和温和的印度及巴基斯坦风味，还有成人角。",
+"recipes":"食谱","categories":"分类","minutes":"分钟","favourites":"收藏","Share with other parents:":"与其他家长分享：",
+"Adult":"成人","ONLY":"专属","kids":"儿童","Fast":"快餐",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"仅限成人——55道风味十足的食谱：欧陆、中式和南亚主菜，配真正的香料和热气腾腾的拉面与面条，还有咖啡馆风格饮品、丰盛小吃和正宗甜点——鸡排、千层面、辣味鸡肉拉面、客家面、信德手抓饭、莫吉托、粉红茶、玉米片、水牛城鸡翅、熔岩蛋糕、库纳法等。",
+"View Adult Recipes →":"查看成人食谱 →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"所有你喜爱的外卖美食，在家制作且100%清真——酥脆汉堡和香辣鸡腿堡、芝士披萨、鸡块、沙威玛卷、满载薯条、鸡柳、热狗、玉米片和蜜汁鸡翅。餐厅的味道，家庭的厨房，毫不妥协。",
+"View Fast Food →":"查看快餐 →","Advertisement":"广告",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"从家庭一次次回做的食谱开始——点击任意卡片查看配料和步骤。",
+"All":"全部","Breakfast":"早餐","Lunch & Dinner":"午餐和晚餐","Snacks":"小吃","Desserts":"甜点","Drinks":"饮品","Favourites":"收藏",
+"All Grown-Ups":"全部成人","Continental":"欧陆风味","Chinese":"中式","Desi":"南亚风味","Ramen & Noodles":"拉面和面条",
+"All Fast Food":"全部快餐","Pizzas":"披萨","Burgers":"汉堡","Wraps & Sandwiches":"卷饼和三明治","Fried Chicken":"炸鸡","Fries & Sides":"薯条和配菜",
+"LOAD MORE":"加载更多","← All Recipes":"← 全部食谱","← Kids Recipes":"← 儿童食谱","← Back to Recipes":"← 返回食谱",
+"No recipes found":"未找到食谱","No favourites yet":"暂无收藏","No fast food found":"未找到快餐",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"试试其他词——比如“pancakes”、“mango”或“chocolate”。",
+"Tap the heart on any recipe and it will wait for you here.":"点击任意食谱上的爱心，它会在这里等你。",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"试试其他词——比如“biryani”、“ramen”、“karahi”、“mojito”或“kunafa”。",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"试试其他词——比如“pizza”、“burger”、“shawarma”、“nuggets”或“fries”。",
+"See all recipes":"查看全部食谱",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"简单的晨间最爱，开启美好一天——松软煎饼、帕拉塔、鸡蛋和燕麦，都足够快，适合上学日。",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"温和且受孩子欢迎的家庭餐——意面、手抓饭、迷你汉堡等，口味深受小味蕾喜爱。",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"间隙时光的小点心——午餐盒明星、放学后的小吃和孩子可以帮忙制作的有趣手指食物。",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"一起制作的甜点——蛋糕、纸杯蛋糕和温和的南亚风味，为快乐收尾。",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"给小朋友的清爽饮品——奶香拉西、奶昔、冰沙和鲜榨果汁，都很容易搅拌而成。",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"你保存的食谱都在这里——点击任意食谱上的爱心，它会在本页等你。",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"仅限成人的食谱。更浓的风味、真正的辣椒辣度和餐厅风格菜肴——欧陆烧烤和意面、中式炒锅最爱、全香料南亚经典和热气腾腾的拉面与面条，还有咖啡饮品、丰盛小吃和 indulgent 甜点收尾。所有肉类食谱都使用清真食材，这里每款饮品都不含酒精。",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"在家制作的外卖最爱——每道食谱都是100%清真。酥脆汉堡和香辣鸡腿堡、芝士披萨、金黄鸡块和鸡柳、沙威玛和霹雳卷、俱乐部三明治、热狗、满载薯条、玉米片和蜜汁鸡翅。点击任意卡片查看配料、步骤和份量调节器。",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"试过某道食谱？告诉我们效果如何！用星星评分，分享你的小厨师最喜欢什么，或发送你想接下来看到的食谱想法。你的评价会立即出现在本页，副本会在你的邮件应用中打开，以便也到达我们的收件箱。",
+"Average rating from families":"家庭平均评分","Reviews on this page — yours will be added at the top of the wall below.":"本页评价——你的评价将添加到下方墙面的顶部。",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"使用表单并选择“只是一个想法”——我们会阅读每条建议，并将最受欢迎的添加到网站。",
+"What families are saying":"家庭们怎么说",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"真实访客评价排在前面。示例评价有标签，方便你识别。",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"你的最新评价在顶部。示例评价有标签，方便你识别。",
+"Sample":"示例","Your review":"你的评价","Visitor review":"访客评价","Sample review":"示例评价","Just now · this visit":"刚刚 · 本次访问",
+"Leave a review":"留下评价","It takes less than a minute — and it really helps other parents pick their next recipe.":"不到一分钟——而且真的能帮助其他家长挑选下一道食谱。",
+"Your name":"你的名字","Your rating":"你的评分","Which recipe?":"哪道食谱？","(optional)":"（可选）","Your review or idea":"你的评价或想法",
+"Post My Review ★":"发布我的评价 ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"你的评价会立即显示在本页。点击发布还会在你的邮件应用中打开写给我们的评价——在那里按发送，我们也能收到。",
+"General — the whole website":"一般——整个网站","Just an idea / suggestion":"只是一个想法/建议",
+"Tap a star":"点击一颗星","Poor":"差","Okay":"还行","Good":"好","Great":"很好","Excellent!":"太棒了！",
+"Quick for busy days":"忙碌日子的快速之选","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"大多数食谱只需25分钟或更少，配料简单，你家里可能已经有了。",
+"Made for little helpers":"为小帮手打造","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"每道食谱都有孩子可以安全完成的工作——捣碎、搅拌、撒料和装饰。",
+"Easy to follow":"易于跟随","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"配料清单短、步骤清晰，还有份量调节器，可以为两个人或一大家子烹饪。",
+"Follow & share:":"关注并分享：",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"喜欢某道食谱？用星星为你的最爱评分，告诉其他家长你在厨房的成功经验，或发送食谱想法——你的话语帮助 Little Bites Kids 成长。",
+"Read & Write Reviews →":"阅读并撰写评价 →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"有问题、食谱想法，或小厨师作品的照片？我们很乐意听你说——在下方给我们留言。",
+"Email us":"给我们发邮件","Write to us anytime at":"随时写信给我们：","We usually reply within 1–2 days.":"我们通常在1–2天内回复。",
+"Share a recipe idea":"分享食谱想法","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"有孩子喜欢的家庭最爱？在表单中告诉我们——我们可能会在未来的食谱合集中推荐它。",
+"For parents & partners":"致家长与合作伙伴","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"关于配料、过敏或与 Little Bites Kids 合作的问题？在表单中选择“致家长”或“合作”，我们会回复你。",
+"Send us a message":"给我们留言","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"填写后点击发送——它会在你的邮件应用中打开，准备发送到我们的收件箱。",
+"Your email":"你的邮箱","What is it about?":"关于什么？","Your message":"你的留言",
+"General question":"一般问题","Recipe idea":"食谱想法","For Parents — ingredients & allergies":"致家长——配料与过敏","Partnership":"合作","Feedback":"反馈","Something else":"其他",
+"Send Message":"发送留言",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"这会打开你的邮件应用，留言收件人为 zainabfatima95189@gmail.com——在你那里按发送之前，不会发送任何内容。",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids 致力于让孩子烹饪有趣、让家长轻松。色彩缤纷、美味的食谱配简单步骤——让用餐时光成为大家期待的时刻。",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"从快速早餐到午餐盒明星和周末烘焙，总有新东西可以一起尝试。",
+"Categories":"分类","Explore":"探索","Home":"首页","For Parents":"致家长","About Us":"关于我们","Reviews & Ideas":"评价与想法","My Favourites":"我的收藏",
+"Grown-Ups Corner Adult":"成人角","Share on WhatsApp":"在 WhatsApp 分享","Share on Facebook":"在 Facebook 分享",
+"© Copyright 2026":"© 版权 2026",". Made with love for happy little eaters.":"。为快乐的小食客用爱制作。",
+"Favourite":"收藏","Favourited":"已收藏","Total time":"总时间","Servings":"份量","Difficulty":"难度","Good for":"适合","Heat · Adult":"辣度 · 成人","Heat · Fast Food":"辣度 · 快餐",
+"Copy ingredients":"复制配料","Back to recipes":"返回食谱",
+"Little Bites tip:":"小贴士：","Grown-Ups tip:":"成人小贴士：","Fast Food tip:":"快餐小贴士：",
+"Easy":"简单","Super easy":"非常简单","Medium":"中等","Hard":"困难","Mild":"微辣","Hot":"辣","NEW":"新品","★ POPULAR":"★ 热门",
+"Turmeric":"姜黄","Cumin":"孜然","Coriander":"香菜","Garam Masala":"加拉姆马萨拉","Black Pepper":"黑胡椒","Cinnamon":"肉桂","Cardamom":"豆蔻","Ginger":"生姜","Paprika":"辣椒粉","Chaat Masala":"恰特马萨拉","Fenugreek":"葫芦巴",
+"Ingredients":"配料","Let's cook!":"开始烹饪吧！",
+"Showing":"显示","of":"/","recipe":"食谱","recipesWord":"食谱","grownWord":"成人食谱","fastWord":"快餐食谱","inWord":"在","servesWord":"供","ageWord":"年龄","heatWord":"辣度","servingWord":"人份","servingsWord":"人份"
+};
+L.tr = {
+"Kids Recipes":"Çocuk Tarifleri","Grown-Ups Adult":"Yetişkinler","Fast Food":"Fast Food","Reviews":"Yorumlar","Contact Us":"Bize Ulaşın",
+"View Recipe →":"Tarifi Gör →","All Recipes":"Tüm Tarifler","Grown-Ups Corner":"Yetişkin Köşesi","All Adult Recipes":"Tüm Yetişkin Tarifleri",
+"Lunch & Dinner · Kids favourite":"Öğle ve Akşam Yemeği · Çocukların favorisi","Fast Food · Pizzas":"Fast Food · Pizzalar",
+"Grown-Ups Corner · Ramen & Noodles":"Yetişkin Köşesi · Ramen ve Noodle","Breakfast · Kids favourite":"Kahvaltı · Çocukların favorisi",
+"Breakfast · Weekend treat":"Kahvaltı · Hafta sonu keyfi","Grown-Ups Corner · Desi":"Yetişkin Köşesi · Desi","Grown-Ups Corner · Continental":"Yetişkin Köşesi · Kontinental",
+"Grown-Ups Corner · Chinese":"Yetişkin Köşesi · Çin",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"Bu sitedeki her şeye lezzet veren baharatlar bunlardır — küçükler için sadece bir tutam, Yetişkin Köşesi'nde tam ölçü.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"Küçük eller ve mutlu karınlar için çocuklara eğlenceli, kolay tarifler — sağlıklı kahvaltılar, beslenme çantası fikirleri, atıştırmalıklar, tatlılar ve hafif Hint ve Pakistan favorileri, ayrıca yetişkinler için Yetişkin Köşesi.",
+"recipes":"tarif","categories":"kategori","minutes":"dakika","favourites":"favori","Share with other parents:":"Diğer ebeveynlerle paylaşın:",
+"Adult":"Yetişkin","ONLY":"ÖZEL","kids":"çocuklar","Fast":"Hızlı",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"Sadece yetişkinler için — 55 lezzet dolu tarif: gerçek baharatlı Kontinental, Çin ve Desi ana yemekleri ve buharı tüten Ramen ve Noodle kaseleri, ayrıca kafe tarzı içecekler, bol malzemeli atıştırmalıklar ve gerçek tatlılar — tavuk biftek, lazanya, acılı tavuk ramen, Hakka noodle, Sindhi biryani, mojito, pembe çay, nachos, buffalo kanat, lav keki, künefe ve daha fazlası.",
+"View Adult Recipes →":"Yetişkin Tariflerini Gör →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"Tüm paket servis favorileriniz, ev yapımı ve %100 helal — çıtır burgerler ve zingerlar, peynirli pizzalar, tavuk nuggetlar, şavarma dürümler, bol malzemeli patatesler, tavuk şeritleri, sosisli sandviçler, nachos ve yapışkan kanatlar. Restoran lezzeti, ev mutfağı, taviz yok.",
+"View Fast Food →":"Fast Food'u Gör →","Advertisement":"Reklam",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"Ailelerin tekrar tekrar döndüğü tariflerle başlayın — malzemeler ve adımlar için herhangi bir karta dokunun.",
+"All":"Tümü","Breakfast":"Kahvaltı","Lunch & Dinner":"Öğle ve Akşam Yemeği","Snacks":"Atıştırmalıklar","Desserts":"Tatlılar","Drinks":"İçecekler","Favourites":"Favoriler",
+"All Grown-Ups":"Tüm Yetişkinler","Continental":"Kontinental","Chinese":"Çin","Desi":"Desi","Ramen & Noodles":"Ramen ve Noodle",
+"All Fast Food":"Tüm Fast Food","Pizzas":"Pizzalar","Burgers":"Burgerler","Wraps & Sandwiches":"Dürümler ve Sandviçler","Fried Chicken":"Kızarmış Tavuk","Fries & Sides":"Patates ve Yan Ürünler",
+"LOAD MORE":"DAHA FAZLA YÜKLE","← All Recipes":"← Tüm Tarifler","← Kids Recipes":"← Çocuk Tarifleri","← Back to Recipes":"← Tariflere Dön",
+"No recipes found":"Tarif bulunamadı","No favourites yet":"Henüz favori yok","No fast food found":"Fast food bulunamadı",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"Farklı bir kelime deneyin — “pancakes”, “mango” veya “chocolate” gibi.",
+"Tap the heart on any recipe and it will wait for you here.":"Herhangi bir tarifte kalbe dokunun, burada sizi bekleyecektir.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"Farklı bir kelime deneyin — “biryani”, “ramen”, “karahi”, “mojito” veya “kunafa” gibi.",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"Farklı bir kelime deneyin — “pizza”, “burger”, “shawarma”, “nuggets” veya “fries” gibi.",
+"See all recipes":"Tüm tarifleri gör",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"Güne doğru başlamak için kolay sabah favorileri — kabarık pankekler, parathalar, yumurtalar ve yulaf, hepsi okul günleri için yeterince hızlı.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"Hafif ve çocuk onaylı aile yemekleri — makarna, biryani, sliderlar ve daha fazlası, küçük damakların sevdiği lezzetlerle.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"Ara öğünler için küçük lokmalar — beslenme çantası kahramanları, okul sonrası atıştırmalıklar ve çocukların yapımına yardım edebileceği eğlenceli parmak yiyecekler.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"Birlikte yapılacak tatlı ikramlar — kekler, cupcakeler ve mutlu sonlar için hafif Desi favorileri.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"Küçükler için ferahlatıcı yudumlar — kremalı lassiler, shakeler, smoothieler ve taze meyve suları, hepsi kolayca karıştırılır.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"Kaydedilen tarifleriniz burada yaşar — herhangi bir tarifte kalbe dokunun, bu sayfada sizi bekleyecektir.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"Sadece yetişkinler için tarifler. Daha büyük lezzetler, gerçek acı ve restoran tarzı yemekler — Kontinental ızgaralar ve makarnalar, Çin wok favorileri, tam baharatlı Desi klasikleri ve buharı tüten Ramen ve Noodle kaseleri, ayrıca kafe içecekleri, bol malzemeli atıştırmalıklar ve bitiriş için şımartıcı tatlılar. Tüm et tarifleri helal malzemeler kullanır ve buradaki her içecek alkolsüzdür.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"Evde yapılan paket servis favorileri — ve her tarif %100 helaldir. Çıtır burgerler ve zingerlar, peynirli pizzalar, altın tavuk nuggetlar ve şeritler, şavarma ve peri dürümler, kulüp sandviçler, sosisli sandviçler, bol malzemeli patatesler, nachos ve yapışkan kanatlar. Malzemeler, adımlar ve porsiyon ölçekleyici için herhangi bir karta dokunun.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"Bir tarif denediniz mi? Nasıl gittiğini bize anlatın! Yıldızlarla puanlayın, küçük şefinizin neyi sevdiğini paylaşın veya görmek istediğiniz bir tarif fikri gönderin. Yorumunuz bu sayfada hemen görünür ve bir kopyası e-posta uygulamanızda açılır, böylece gelen kutumuza da ulaşır.",
+"Average rating from families":"Ailelerden ortalama puan","Reviews on this page — yours will be added at the top of the wall below.":"Bu sayfadaki yorumlar — sizinki aşağıdaki duvarın en üstüne eklenecektir.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"Formu kullanın ve “Sadece bir fikir” seçin — her öneriyi okuyoruz ve en sevilenleri siteye ekliyoruz.",
+"What families are saying":"Aileler ne diyor",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"Gerçek ziyaretçi yorumları önce görünür. Örnek yorumlar, fark edebilmeniz için etiketlenmiştir.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"En yeni yorumunuz en üstte. Örnek yorumlar, fark edebilmeniz için etiketlenmiştir.",
+"Sample":"Örnek","Your review":"Yorumunuz","Visitor review":"Ziyaretçi yorumu","Sample review":"Örnek yorum","Just now · this visit":"Şimdi · bu ziyaret",
+"Leave a review":"Yorum bırakın","It takes less than a minute — and it really helps other parents pick their next recipe.":"Bir dakikadan az sürer — ve diğer ebeveynlerin bir sonraki tariflerini seçmelerine gerçekten yardımcı olur.",
+"Your name":"Adınız","Your rating":"Puanınız","Which recipe?":"Hangi tarif?","(optional)":"(isteğe bağlı)","Your review or idea":"Yorumunuz veya fikriniz",
+"Post My Review ★":"Yorumumu Gönder ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"Yorumunuz bu sayfada anında görünür. Gönder'e dokunmak, yorumun bize adreslendiği e-posta uygulamanızı da açar — bizim de almamız için orada gönder'e basın.",
+"General — the whole website":"Genel — tüm web sitesi","Just an idea / suggestion":"Sadece bir fikir / öneri",
+"Tap a star":"Bir yıldıza dokunun","Poor":"Kötü","Okay":"İdare eder","Good":"İyi","Great":"Harika","Excellent!":"Mükemmel!",
+"Quick for busy days":"Yoğun günler için hızlı","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"Çoğu tarif 25 dakika veya daha az sürer, muhtemelen evde zaten bulunan basit malzemelerle.",
+"Made for little helpers":"Küçük yardımcılar için yapıldı","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"Her tarifte çocukların güvenle yapabileceği işler vardır — ezme, karıştırma, serpme ve süsleme.",
+"Easy to follow":"Takip etmesi kolay","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"Kısa malzeme listeleri, net adımlar ve iki kişilik veya tüm grup için pişirebilmeniz için porsiyon ölçekleyici.",
+"Follow & share:":"Takip edin ve paylaşın:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"Bir tarifi sevdiniz mi? Favorilerinizi yıldızlarla puanlayın, diğer ebeveynlere mutfağınızda neyin işe yaradığını anlatın veya bize bir tarif fikri gönderin — sözleriniz Little Bites Kids'in büyümesine yardımcı olur.",
+"Read & Write Reviews →":"Yorumları Oku ve Yaz →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"Bir sorunuz, tarif fikriniz veya küçük şefinizin eserinin fotoğrafı var mı? Sizden haber almak isteriz — aşağıdan bize mesaj gönderin.",
+"Email us":"Bize e-posta gönderin","Write to us anytime at":"Bize istediğiniz zaman yazın:","We usually reply within 1–2 days.":"Genellikle 1–2 gün içinde yanıt veririz.",
+"Share a recipe idea":"Bir tarif fikri paylaşın","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"Çocuklarınızın sevdiği bir aile favorisi var mı? Formda bize anlatın — gelecekteki bir tarif koleksiyonunda yer verebiliriz.",
+"For parents & partners":"Ebeveynler ve ortaklar için","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"Malzemeler, alerjiler veya Little Bites Kids ile çalışma hakkında sorularınız mı var? Formda “Ebeveynler İçin” veya “Ortaklık” seçin, size dönüş yapalım.",
+"Send us a message":"Bize mesaj gönderin","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"Bunu doldurun ve gönder'e dokunun — e-posta uygulamanızda, gelen kutumuza gitmeye hazır şekilde açılacaktır.",
+"Your email":"E-postanız","What is it about?":"Konu nedir?","Your message":"Mesajınız",
+"General question":"Genel soru","Recipe idea":"Tarif fikri","For Parents — ingredients & allergies":"Ebeveynler İçin — malzemeler ve alerjiler","Partnership":"Ortaklık","Feedback":"Geri bildirim","Something else":"Başka bir şey",
+"Send Message":"Mesaj Gönder",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"Bu, mesajınızın zainabfatima95189@gmail.com adresine gönderildiği e-posta uygulamanızı açar — orada gönder'e basana kadar hiçbir şey gönderilmez.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids, yemek pişirmeyi çocuklar için eğlenceli ve ebeveynler için kolay hale getirmekle ilgilidir. Basit adımlarla renkli, lezzetli tarifler — böylece yemek saatleri herkesin dört gözle beklediği bir şey haline gelir.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"Hızlı kahvaltılardan beslenme çantası kahramanlarına ve hafta sonu pişirmelerine kadar, birlikte denenecek her zaman yeni bir şey vardır.",
+"Categories":"Kategoriler","Explore":"Keşfet","Home":"Ana Sayfa","For Parents":"Ebeveynler İçin","About Us":"Hakkımızda","Reviews & Ideas":"Yorumlar ve Fikirler","My Favourites":"Favorilerim",
+"Grown-Ups Corner Adult":"Yetişkin Köşesi","Share on WhatsApp":"WhatsApp'ta Paylaş","Share on Facebook":"Facebook'ta Paylaş",
+"© Copyright 2026":"© Telif Hakkı 2026",". Made with love for happy little eaters.":". Mutlu küçük yiyiciler için sevgiyle yapıldı.",
+"Favourite":"Favori","Favourited":"Favorilerde","Total time":"Toplam süre","Servings":"Porsiyon","Difficulty":"Zorluk","Good for":"Uygun olduğu","Heat · Adult":"Acı · Yetişkin","Heat · Fast Food":"Acı · Fast Food",
+"Copy ingredients":"Malzemeleri kopyala","Back to recipes":"Tariflere dön",
+"Little Bites tip:":"Little Bites ipucu:","Grown-Ups tip:":"Yetişkin ipucu:","Fast Food tip:":"Fast Food ipucu:",
+"Easy":"Kolay","Super easy":"Çok kolay","Medium":"Orta","Hard":"Zor","Mild":"Hafif","Hot":"Acı","NEW":"YENİ","★ POPULAR":"★ POPÜLER",
+"Turmeric":"Zerdeçal","Cumin":"Kimyon","Coriander":"Kişniş","Garam Masala":"Garam masala","Black Pepper":"Karabiber","Cinnamon":"Tarçın","Cardamom":"Kakule","Ginger":"Zencefil","Paprika":"Paprika","Chaat Masala":"Chaat masala","Fenugreek":"Çemen otu",
+"Ingredients":"Malzemeler","Let's cook!":"Hadi pişirelim!",
+"Showing":"Gösteriliyor","of":"/","recipe":"tarif","recipesWord":"tarif","grownWord":"yetişkin tarifi","fastWord":"fast food tarifi","inWord":"içinde","servesWord":"Kişilik","ageWord":"Yaş","heatWord":"Acı","servingWord":"porsiyon","servingsWord":"porsiyon"
+};
+L.bn = {
+"Kids Recipes":"শিশুদের রেসিপি","Grown-Ups Adult":"বড়দের জন্য","Fast Food":"ফাস্ট ফুড","Reviews":"রিভিউ","Contact Us":"যোগাযোগ করুন",
+"View Recipe →":"রেসিপি দেখুন →","All Recipes":"সব রেসিপি","Grown-Ups Corner":"বড়দের কর্নার","All Adult Recipes":"সব প্রাপ্তবয়স্ক রেসিপি",
+"Lunch & Dinner · Kids favourite":"দুপুর ও রাতের খাবার · শিশুদের প্রিয়","Fast Food · Pizzas":"ফাস্ট ফুড · পিজ্জা",
+"Grown-Ups Corner · Ramen & Noodles":"বড়দের কর্নার · রামেন ও নুডলস","Breakfast · Kids favourite":"সকালের নাশতা · শিশুদের প্রিয়",
+"Breakfast · Weekend treat":"সকালের নাশতা · সপ্তাহান্তের ট্রিট","Grown-Ups Corner · Desi":"বড়দের কর্নার · দেশি","Grown-Ups Corner · Continental":"বড়দের কর্নার · কন্টিনেন্টাল",
+"Grown-Ups Corner · Chinese":"বড়দের কর্নার · চাইনিজ",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"এই মসলাগুলোই এই সাইটের সবকিছুতে স্বাদ দেয় — ছোটদের জন্য মাত্র এক চিমটি, বড়দের কর্নারে পুরো পরিমাণ।",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"শিশুদের জন্য মজার, সহজ রেসিপি — ছোট হাত ও খুশি পেটের জন্য: স্বাস্থ্যকর নাশতা, লাঞ্চবক্স আইডিয়া, স্ন্যাকস, মিষ্টি ট্রিট এবং হালকা ভারতীয় ও পাকিস্তানি প্রিয় খাবার, সাথে বড়দের কর্নার।",
+"recipes":"রেসিপি","categories":"বিভাগ","minutes":"মিনিট","favourites":"পছন্দের","Share with other parents:":"অন্য অভিভাবকদের সাথে শেয়ার করুন:",
+"Adult":"প্রাপ্তবয়স্ক","ONLY":"শুধু","kids":"শিশু","Fast":"ফাস্ট",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"শুধু বড়দের জন্য — 55টি স্বাদে ভরপুর রেসিপি: কন্টিনেন্টাল, চাইনিজ ও দেশি প্রধান খাবার আসল মসলা সহ এবং গরম রামেন ও নুডলস বোল, সাথে ক্যাফে-স্টাইল পানীয়, লোডেড স্ন্যাকস ও আসল মিষ্টান্ন — চিকেন স্টেক, লাজানিয়া, ঝাল চিকেন রামেন, হাক্কা নুডলস, সিন্ধি বিরিয়ানি, মোহিতো, গোলাপি চা, নাচোস, বাফেলো উইংস, লাভা কেক, কুনাফা আরও অনেক কিছু।",
+"View Adult Recipes →":"প্রাপ্তবয়স্ক রেসিপি দেখুন →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"আপনার সব টেকঅ্যাওয়ে প্রিয় খাবার, ঘরে তৈরি ও 100% হালাল — ক্রিস্পি বার্গার ও জিঙ্গার, চিজি পিজ্জা, চিকেন নাগেটস, শাওয়ারমা র‍্যাপ, লোডেড ফ্রাই, চিকেন স্ট্রিপস, হট ডগ, নাচোস ও স্টিকি উইংস। রেস্টুরেন্টের স্বাদ, ঘরের রান্নাঘর, কোনো আপস নয়।",
+"View Fast Food →":"ফাস্ট ফুড দেখুন →","Advertisement":"বিজ্ঞাপন",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"যেসব রেসিপিতে পরিবার বারবার ফিরে আসে সেগুলো দিয়ে শুরু করুন — উপকরণ ও ধাপের জন্য যেকোনো কার্ডে ট্যাপ করুন।",
+"All":"সব","Breakfast":"সকালের নাশতা","Lunch & Dinner":"দুপুর ও রাতের খাবার","Snacks":"স্ন্যাকস","Desserts":"মিষ্টান্ন","Drinks":"পানীয়","Favourites":"পছন্দের",
+"All Grown-Ups":"সব বড়রা","Continental":"কন্টিনেন্টাল","Chinese":"চাইনিজ","Desi":"দেশি","Ramen & Noodles":"রামেন ও নুডলস",
+"All Fast Food":"সব ফাস্ট ফুড","Pizzas":"পিজ্জা","Burgers":"বার্গার","Wraps & Sandwiches":"র‍্যাপ ও স্যান্ডউইচ","Fried Chicken":"ভাজা মুরগি","Fries & Sides":"ফ্রাই ও সাইডস",
+"LOAD MORE":"আরও দেখুন","← All Recipes":"← সব রেসিপি","← Kids Recipes":"← শিশুদের রেসিপি","← Back to Recipes":"← রেসিপিতে ফিরুন",
+"No recipes found":"কোনো রেসিপি পাওয়া যায়নি","No favourites yet":"এখনো কোনো পছন্দ নেই","No fast food found":"কোনো ফাস্ট ফুড পাওয়া যায়নি",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"অন্য শব্দ চেষ্টা করুন — যেমন “pancakes”, “mango” বা “chocolate”।",
+"Tap the heart on any recipe and it will wait for you here.":"যেকোনো রেসিপিতে হার্টে ট্যাপ করুন, সেটি এখানে আপনার জন্য অপেক্ষা করবে।",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"অন্য শব্দ চেষ্টা করুন — যেমন “biryani”, “ramen”, “karahi”, “mojito” বা “kunafa”।",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"অন্য শব্দ চেষ্টা করুন — যেমন “pizza”, “burger”, “shawarma”, “nuggets” বা “fries”।",
+"See all recipes":"সব রেসিপি দেখুন",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"দিন ঠিকভাবে শুরু করার জন্য সহজ সকালের প্রিয় খাবার — নরম প্যানকেক, পরোটা, ডিম ও ওটস, সবই স্কুলের দিনের জন্য যথেষ্ট দ্রুত।",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"হালকা ও শিশু-অনুমোদিত পারিবারিক খাবার — পাস্তা, বিরিয়ানি, স্লাইডার আরও অনেক কিছু, ছোট স্বাদকুঁড়ির পছন্দের স্বাদে।",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"মাঝের সময়ের জন্য ছোট বাইট — লাঞ্চবক্স হিরো, স্কুলের পরের নিবল এবং মজার ফিঙ্গার ফুড যা বানাতে শিশুরা সাহায্য করতে পারে।",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"একসাথে বানানোর মিষ্টি ট্রিট — কেক, কাপকেক এবং সুখী সমাপ্তির জন্য হালকা দেশি প্রিয় খাবার।",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"ছোটদের জন্য সতেজ পানীয় — ক্রিমি লাচ্ছি, শেক, স্মুদি ও তাজা জুস, সবই সহজে বানানো যায়।",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"আপনার সেভ করা রেসিপি এখানে থাকে — যেকোনো রেসিপিতে হার্টে ট্যাপ করুন, সেটি এই পেজে আপনার জন্য অপেক্ষা করবে।",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"শুধু বড়দের জন্য রেসিপি। বড় স্বাদ, আসল মরিচের ঝাল এবং রেস্টুরেন্ট-স্টাইল খাবার — কন্টিনেন্টাল গ্রিল ও পাস্তা, চাইনিজ ওক প্রিয় খাবার, পুরো মসলার দেশি ক্লাসিক এবং গরম রামেন ও নুডলস বোল, সাথে ক্যাফে পানীয়, লোডেড স্ন্যাকস ও শেষে বিলাসী মিষ্টান্ন। সব মাংসের রেসিপিতে হালাল উপকরণ ব্যবহার হয়, এবং এখানে প্রতিটি পানীয় অ্যালকোহল-মুক্ত।",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"ঘরে তৈরি টেকঅ্যাওয়ে প্রিয় খাবার — এবং প্রতিটি রেসিপি 100% হালাল। ক্রিস্পি বার্গার ও জিঙ্গার, চিজি পিজ্জা, সোনালি চিকেন নাগেটস ও স্ট্রিপস, শাওয়ারমা ও পেরি র‍্যাপ, ক্লাব স্যান্ডউইচ, হট ডগ, লোডেড ফ্রাই, নাচোস ও স্টিকি উইংস। উপকরণ, ধাপ ও সার্ভিং স্কেলারের জন্য যেকোনো কার্ডে ট্যাপ করুন।",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"কোনো রেসিপি চেষ্টা করেছেন? আমাদের বলুন কেমন হলো! তারা দিয়ে রেটিং দিন, আপনার ছোট শেফের কী পছন্দ হলো শেয়ার করুন, অথবা পরবর্তীতে দেখতে চান এমন রেসিপি আইডিয়া পাঠান। আপনার রিভিউ সাথে সাথে এই পেজে আসে, এবং একটি কপি আপনার ইমেল অ্যাপে খোলে যাতে আমাদের ইনবক্সেও পৌঁছায়।",
+"Average rating from families":"পরিবারদের গড় রেটিং","Reviews on this page — yours will be added at the top of the wall below.":"এই পেজে রিভিউ — আপনারটি নিচের ওয়ালের একদম উপরে যোগ হবে।",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"ফর্মটি ব্যবহার করুন এবং “Just an idea” বেছে নিন — আমরা প্রতিটি পরামর্শ পড়ি এবং সবচেয়ে পছন্দেরগুলো সাইটে যোগ করি।",
+"What families are saying":"পরিবাররা যা বলছে",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"আসল ভিজিটর রিভিউ আগে আসে। নমুনা রিভিউতে লেবেল আছে যাতে আপনি চিনতে পারেন।",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"আপনার সবচেয়ে নতুন রিভিউ একদম উপরে। নমুনা রিভিউতে লেবেল আছে যাতে আপনি চিনতে পারেন।",
+"Sample":"নমুনা","Your review":"আপনার রিভিউ","Visitor review":"ভিজিটর রিভিউ","Sample review":"নমুনা রিভিউ","Just now · this visit":"এখনই · এই ভিজিটে",
+"Leave a review":"রিভিউ দিন","It takes less than a minute — and it really helps other parents pick their next recipe.":"এক মিনিটেরও কম সময় লাগে — এবং এটি সত্যিই অন্য অভিভাবকদের তাদের পরবর্তী রেসিপি বেছে নিতে সাহায্য করে।",
+"Your name":"আপনার নাম","Your rating":"আপনার রেটিং","Which recipe?":"কোন রেসিপি?","(optional)":"(ঐচ্ছিক)","Your review or idea":"আপনার রিভিউ বা আইডিয়া",
+"Post My Review ★":"আমার রিভিউ পোস্ট করুন ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"আপনার রিভিউ সাথে সাথে এই পেজে দেখা যায়। পোস্টে ট্যাপ করলে আপনার ইমেল অ্যাপে আমাদের উদ্দেশ্যে রিভিউ খোলে — সেখানে পাঠান চাপুন যাতে আমরাও পাই।",
+"General — the whole website":"সাধারণ — পুরো ওয়েবসাইট","Just an idea / suggestion":"শুধু একটি আইডিয়া / পরামর্শ",
+"Tap a star":"একটি তারা ট্যাপ করুন","Poor":"খারাপ","Okay":"মোটামুটি","Good":"ভালো","Great":"দারুণ","Excellent!":"চমৎকার!",
+"Quick for busy days":"ব্যস্ত দিনের জন্য দ্রুত","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"বেশিরভাগ রেসিপি 25 মিনিট বা তার কম সময়ে হয়, সহজ উপকরণে যা সম্ভবত আপনার ঘরেই আছে।",
+"Made for little helpers":"ছোট সাহায্যকারীদের জন্য তৈরি","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"প্রতিটি রেসিপিতে শিশুদের নিরাপদে করার কাজ আছে — ম্যাশ করা, মেশানো, ছিটানো ও সাজানো।",
+"Easy to follow":"অনুসরণ করা সহজ","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"ছোট উপকরণ তালিকা, স্পষ্ট ধাপ এবং সার্ভিং স্কেলার যাতে দুজনের জন্য বা পুরো দলের জন্য রান্না করতে পারেন।",
+"Follow & share:":"ফলো ও শেয়ার করুন:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"কোনো রেসিপি পছন্দ হয়েছে? আপনার পছন্দেরগুলোকে তারা দিয়ে রেট করুন, অন্য অভিভাবকদের বলুন আপনার রান্নাঘরে কী কাজ করেছে, অথবা আমাদের রেসিপি আইডিয়া পাঠান — আপনার কথা Little Bites Kids-কে বাড়তে সাহায্য করে।",
+"Read & Write Reviews →":"রিভিউ পড়ুন ও লিখুন →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"কোনো প্রশ্ন, রেসিপি আইডিয়া, বা আপনার ছোট শেফের সৃষ্টির ছবি আছে? আমরা আপনার কাছ থেকে শুনতে চাই — নিচে আমাদের বার্তা পাঠান।",
+"Email us":"আমাদের ইমেল করুন","Write to us anytime at":"যেকোনো সময় আমাদের লিখুন:","We usually reply within 1–2 days.":"আমরা সাধারণত 1–2 দিনের মধ্যে উত্তর দিই।",
+"Share a recipe idea":"রেসিপি আইডিয়া শেয়ার করুন","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"আপনার বাচ্চাদের পছন্দের পারিবারিক খাবার আছে? ফর্মে আমাদের বলুন — আমরা ভবিষ্যতের রেসিপি সংগ্রহে এটি রাখতে পারি।",
+"For parents & partners":"অভিভাবক ও অংশীদারদের জন্য","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"উপকরণ, অ্যালার্জি, বা Little Bites Kids-এর সাথে কাজ নিয়ে প্রশ্ন? ফর্মে “For Parents” বা “Partnership” বেছে নিন, আমরা উত্তর দেব।",
+"Send us a message":"আমাদের বার্তা পাঠান","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"এটি পূরণ করুন এবং পাঠান ট্যাপ করুন — এটি আপনার ইমেল অ্যাপে খুলবে, আমাদের ইনবক্সে যাওয়ার জন্য প্রস্তুত।",
+"Your email":"আপনার ইমেল","What is it about?":"এটি কী সম্পর্কে?","Your message":"আপনার বার্তা",
+"General question":"সাধারণ প্রশ্ন","Recipe idea":"রেসিপি আইডিয়া","For Parents — ingredients & allergies":"অভিভাবকদের জন্য — উপকরণ ও অ্যালার্জি","Partnership":"অংশীদারিত্ব","Feedback":"মতামত","Something else":"অন্য কিছু",
+"Send Message":"বার্তা পাঠান",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"এটি আপনার ইমেল অ্যাপ খোলে যেখানে বার্তাটি zainabfatima95189@gmail.com-কে ঠিকানা করা থাকে — সেখানে পাঠান না চাপা পর্যন্ত কিছুই পাঠানো হয় না।",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"Little Bites Kids শিশুদের জন্য রান্নাকে মজার এবং অভিভাবকদের জন্য সহজ করা নিয়ে। সহজ ধাপে রঙিন, সুস্বাদু রেসিপি — যাতে খাবারের সময় সবার অপেক্ষার বিষয় হয়ে ওঠে।",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"দ্রুত নাশতা থেকে লাঞ্চবক্স হিরো ও সপ্তাহান্তের বেকিং পর্যন্ত, একসাথে চেষ্টা করার জন্য সবসময় নতুন কিছু থাকে।",
+"Categories":"বিভাগসমূহ","Explore":"ঘুরে দেখুন","Home":"হোম","For Parents":"অভিভাবকদের জন্য","About Us":"আমাদের সম্পর্কে","Reviews & Ideas":"রিভিউ ও আইডিয়া","My Favourites":"আমার পছন্দের",
+"Grown-Ups Corner Adult":"বড়দের কর্নার","Share on WhatsApp":"WhatsApp-এ শেয়ার করুন","Share on Facebook":"Facebook-এ শেয়ার করুন",
+"© Copyright 2026":"© কপিরাইট 2026",". Made with love for happy little eaters.":"। খুশি ছোট খাদকদের জন্য ভালোবাসা দিয়ে তৈরি।",
+"Favourite":"পছন্দের","Favourited":"পছন্দ করা হয়েছে","Total time":"মোট সময়","Servings":"পরিবেশন","Difficulty":"কঠিনতা","Good for":"যাদের জন্য ভালো","Heat · Adult":"ঝাল · প্রাপ্তবয়স্ক","Heat · Fast Food":"ঝাল · ফাস্ট ফুড",
+"Copy ingredients":"উপকরণ কপি করুন","Back to recipes":"রেসিপিতে ফিরুন",
+"Little Bites tip:":"Little Bites টিপ:","Grown-Ups tip:":"বড়দের টিপ:","Fast Food tip:":"ফাস্ট ফুড টিপ:",
+"Easy":"সহজ","Super easy":"খুব সহজ","Medium":"মাঝারি","Hard":"কঠিন","Mild":"হালকা","Hot":"ঝাল","NEW":"নতুন","★ POPULAR":"★ জনপ্রিয়",
+"Turmeric":"হলুদ","Cumin":"জিরা","Coriander":"ধনিয়া","Garam Masala":"গরম মসলা","Black Pepper":"গোলমরিচ","Cinnamon":"দারুচিনি","Cardamom":"এলাচ","Ginger":"আদা","Paprika":"পাপরিকা","Chaat Masala":"চাট মসলা","Fenugreek":"মেথি",
+"Ingredients":"উপকরণ","Let's cook!":"চলুন রান্না করি!",
+"Showing":"দেখানো হচ্ছে","of":"এর মধ্যে","recipe":"রেসিপি","recipesWord":"রেসিপি","grownWord":"প্রাপ্তবয়স্ক রেসিপি","fastWord":"ফাস্ট ফুড রেসিপি","inWord":"-এ","servesWord":"পরিবেশন","ageWord":"বয়স","heatWord":"ঝাল","servingWord":"পরিবেশন","servingsWord":"পরিবেশন"
+};
+L.pt = {
+"Kids Recipes":"Receitas para crianças","Grown-Ups Adult":"Adultos","Fast Food":"Fast food","Reviews":"Avaliações","Contact Us":"Fale conosco",
+"View Recipe →":"Ver receita →","All Recipes":"Todas as receitas","Grown-Ups Corner":"Cantinho dos adultos","All Adult Recipes":"Todas as receitas para adultos",
+"Lunch & Dinner · Kids favourite":"Almoço e jantar · Favorito das crianças","Fast Food · Pizzas":"Fast food · Pizzas",
+"Grown-Ups Corner · Ramen & Noodles":"Cantinho dos adultos · Ramen e noodles","Breakfast · Kids favourite":"Café da manhã · Favorito das crianças",
+"Breakfast · Weekend treat":"Café da manhã · Delícia de fim de semana","Grown-Ups Corner · Desi":"Cantinho dos adultos · Desi","Grown-Ups Corner · Continental":"Cantinho dos adultos · Continental",
+"Grown-Ups Corner · Chinese":"Cantinho dos adultos · Chinês",
+"These are the spices that flavour everything on this site — just a pinch for the little ones, the full measure in the Grown-Ups Corner.":"Estas são as especiarias que dão sabor a tudo neste site — só uma pitada para os pequenos e a medida completa no Cantinho dos Adultos.",
+"Fun, easy recipes for kids made for little hands and happy tummies — healthy breakfasts, lunchbox ideas, snacks, sweet treats and mild Indian & Pakistani favourites, plus a Grown-Ups Corner for adults.":"Receitas divertidas e fáceis para crianças, feitas para mãozinhas e barriguinhas felizes — cafés da manhã saudáveis, ideias para lancheira, lanches, doces e favoritos suaves indianos e paquistaneses, além de um Cantinho dos Adultos.",
+"recipes":"receitas","categories":"categorias","minutes":"minutos","favourites":"favoritos","Share with other parents:":"Compartilhe com outros pais:",
+"Adult":"Adulto","ONLY":"SOMENTE","kids":"crianças","Fast":"Rápido",
+"For adults only — 55 full-flavour recipes: Continental, Chinese and Desi mains with real spice and steaming Ramen & Noodles bowls, plus café-style drinks, loaded snacks and proper desserts — chicken steak, lasagna, spicy chicken ramen, Hakka noodles, Sindhi biryani, mojitos, pink chai, nachos, buffalo wings, lava cake, kunafa and more.":"Somente para adultos — 55 receitas cheias de sabor: pratos principais continentais, chineses e desi com especiarias de verdade e tigelas fumegantes de ramen e noodles, além de bebidas estilo café, lanches caprichados e sobremesas de verdade — bife de frango, lasanha, ramen apimentado de frango, noodles Hakka, biryani Sindhi, mojitos, chai rosa, nachos, asinhas buffalo, bolo vulcão, kunafa e mais.",
+"View Adult Recipes →":"Ver receitas para adultos →",
+"All your takeaway favourites, homemade and 100% halal — crispy burgers and zingers, cheesy pizzas, chicken nuggets, shawarma wraps, loaded fries, chicken strips, hot dogs, nachos and sticky wings. Restaurant taste, home kitchen, no compromise.":"Todos os seus favoritos para viagem, caseiros e 100% halal — hambúrgueres crocantes e zingers, pizzas com queijo, nuggets de frango, wraps de shawarma, batatas carregadas, tiras de frango, cachorros-quentes, nachos e asinhas caramelizadas. Sabor de restaurante, cozinha de casa, sem concessões.",
+"View Fast Food →":"Ver fast food →","Advertisement":"Publicidade",
+"Start with the recipes families come back to again and again — tap any card for ingredients and steps.":"Comece pelas receitas às quais as famílias sempre voltam — toque em qualquer cartão para ver ingredientes e passos.",
+"All":"Tudo","Breakfast":"Café da manhã","Lunch & Dinner":"Almoço e jantar","Snacks":"Lanches","Desserts":"Sobremesas","Drinks":"Bebidas","Favourites":"Favoritos",
+"All Grown-Ups":"Todos os adultos","Continental":"Continental","Chinese":"Chinês","Desi":"Desi","Ramen & Noodles":"Ramen e noodles",
+"All Fast Food":"Todo o fast food","Pizzas":"Pizzas","Burgers":"Hambúrgueres","Wraps & Sandwiches":"Wraps e sanduíches","Fried Chicken":"Frango frito","Fries & Sides":"Batatas e acompanhamentos",
+"LOAD MORE":"CARREGAR MAIS","← All Recipes":"← Todas as receitas","← Kids Recipes":"← Receitas para crianças","← Back to Recipes":"← Voltar às receitas",
+"No recipes found":"Nenhuma receita encontrada","No favourites yet":"Ainda sem favoritos","No fast food found":"Nenhum fast food encontrado",
+"Try a different word — like “pancakes”, “mango” or “chocolate”.":"Tente outra palavra — como “pancakes”, “mango” ou “chocolate”.",
+"Tap the heart on any recipe and it will wait for you here.":"Toque no coração em qualquer receita e ela esperará por você aqui.",
+"Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa”.":"Tente outra palavra — como “biryani”, “ramen”, “karahi”, “mojito” ou “kunafa”.",
+"Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.":"Tente outra palavra — como “pizza”, “burger”, “shawarma”, “nuggets” ou “fries”.",
+"See all recipes":"Ver todas as receitas",
+"Easy morning favourites to start the day right — fluffy pancakes, parathas, eggs and oats, all quick enough for school days.":"Favoritos fáceis da manhã para começar bem o dia — panquecas fofinhas, parathas, ovos e aveia, tudo rápido o bastante para dias de escola.",
+"Family meals made mild and kid-approved — pasta, biryani, sliders and more, with flavours little taste buds love.":"Refeições em família suaves e aprovadas pelas crianças — massa, biryani, mini-hambúrgueres e mais, com sabores que os paladares pequenos adoram.",
+"Little bites for in-between times — lunchbox heroes, after-school nibbles and fun finger foods kids can help make.":"Petiscos para os intervalos — heróis da lancheira, lanchinhos depois da escola e comidinhas divertidas para comer com os dedos que as crianças podem ajudar a fazer.",
+"Sweet treats to make together — cakes, cupcakes and gentle desi favourites for happy endings.":"Doces para fazer juntos — bolos, cupcakes e favoritos desi suaves para um final feliz.",
+"Refreshing sips for little ones — creamy lassis, shakes, smoothies and fresh juices, all easy to whizz up.":"Bebidas refrescantes para os pequenos — lassis cremosos, shakes, smoothies e sucos frescos, tudo fácil de bater.",
+"Your saved recipes live here — tap the heart on any recipe and it will wait for you on this page.":"Suas receitas salvas moram aqui — toque no coração em qualquer receita e ela esperará por você nesta página.",
+"Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen & Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. All meat recipes use halal ingredients, and every drink here is alcohol-free.":"Receitas somente para adultos. Sabores mais intensos, picância de verdade e pratos estilo restaurante — grelhados e massas continentais, favoritos chineses na wok, clássicos desi bem temperados e tigelas fumegantes de ramen e noodles, além de bebidas de café, lanches caprichados e sobremesas irresistíveis para fechar. Todas as receitas de carne usam ingredientes halal e cada bebida aqui é sem álcool.",
+"Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.":"Favoritos para viagem feitos em casa — e cada receita é 100% halal. Hambúrgueres crocantes e zingers, pizzas com queijo, nuggets e tiras de frango dourados, wraps de shawarma e peri, sanduíches club, cachorros-quentes, batatas carregadas, nachos e asinhas caramelizadas. Toque em qualquer cartão para ingredientes, passos e ajustador de porções.",
+"Tried a recipe? Tell us how it went! Rate it with stars, share what your little chef loved, or send us a recipe idea you'd like to see next. Your review appears on this page right away, and a copy opens in your email app so it reaches our inbox too.":"Experimentou uma receita? Conte-nos como foi! Avalie com estrelas, compartilhe o que seu pequeno chef mais gostou ou envie uma ideia de receita que você gostaria de ver. Sua avaliação aparece nesta página na hora, e uma cópia abre no seu app de e-mail para chegar também à nossa caixa de entrada.",
+"Average rating from families":"Avaliação média das famílias","Reviews on this page — yours will be added at the top of the wall below.":"Avaliações nesta página — a sua será adicionada no topo do mural abaixo.",
+"Use the form and pick “Just an idea” — we read every suggestion and add the most-loved ones to the site.":"Use o formulário e escolha “Apenas uma ideia” — lemos cada sugestão e adicionamos as mais queridas ao site.",
+"What families are saying":"O que as famílias estão dizendo",
+"Real visitor reviews appear first. Sample reviews are labelled so you can spot them.":"Avaliações reais de visitantes aparecem primeiro. Avaliações de exemplo estão marcadas para você reconhecê-las.",
+"Your newest review is at the top. Sample reviews are labelled so you can spot them.":"Sua avaliação mais nova está no topo. Avaliações de exemplo estão marcadas para você reconhecê-las.",
+"Sample":"Exemplo","Your review":"Sua avaliação","Visitor review":"Avaliação de visitante","Sample review":"Avaliação de exemplo","Just now · this visit":"Agora mesmo · nesta visita",
+"Leave a review":"Deixe uma avaliação","It takes less than a minute — and it really helps other parents pick their next recipe.":"Leva menos de um minuto — e realmente ajuda outros pais a escolher a próxima receita.",
+"Your name":"Seu nome","Your rating":"Sua avaliação","Which recipe?":"Qual receita?","(optional)":"(opcional)","Your review or idea":"Sua avaliação ou ideia",
+"Post My Review ★":"Publicar minha avaliação ★",
+"Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.":"Sua avaliação aparece nesta página instantaneamente. Ao publicar, seu app de e-mail também abre com a avaliação endereçada a nós — pressione enviar lá para que também a recebamos.",
+"General — the whole website":"Geral — todo o site","Just an idea / suggestion":"Apenas uma ideia / sugestão",
+"Tap a star":"Toque em uma estrela","Poor":"Ruim","Okay":"Ok","Good":"Bom","Great":"Ótimo","Excellent!":"Excelente!",
+"Quick for busy days":"Rápido para dias corridos","Most recipes take 25 minutes or less, with simple ingredients you probably already have at home.":"A maioria das receitas leva 25 minutos ou menos, com ingredientes simples que você provavelmente já tem em casa.",
+"Made for little helpers":"Feito para pequenos ajudantes","Every recipe has jobs kids can safely do — mashing, mixing, sprinkling and decorating.":"Cada receita tem tarefas que as crianças podem fazer com segurança — amassar, misturar, polvilhar e decorar.",
+"Easy to follow":"Fácil de seguir","Short ingredient lists, clear steps and a serving scaler so you can cook for two or for the whole gang.":"Listas curtas de ingredientes, passos claros e um ajustador de porções para cozinhar para dois ou para toda a turma.",
+"Follow & share:":"Siga e compartilhe:",
+"Loved a recipe? Rate your favourites with stars, tell other parents what worked in your kitchen, or send us a recipe idea — your words help Little Bites Kids grow.":"Amou uma receita? Avalie suas favoritas com estrelas, conte a outros pais o que funcionou na sua cozinha ou envie uma ideia de receita — suas palavras ajudam a Little Bites Kids a crescer.",
+"Read & Write Reviews →":"Ler e escrever avaliações →",
+"Got a question, a recipe idea, or a photo of your little chef's creation? We'd love to hear from you — send us a message below.":"Tem uma pergunta, uma ideia de receita ou uma foto da criação do seu pequeno chef? Adoraríamos ouvir você — envie-nos uma mensagem abaixo.",
+"Email us":"Envie-nos um e-mail","Write to us anytime at":"Escreva-nos a qualquer hora em:","We usually reply within 1–2 days.":"Normalmente respondemos em 1–2 dias.",
+"Share a recipe idea":"Compartilhe uma ideia de receita","Have a family favourite your kids love? Tell us about it in the form — we may feature it in a future recipe collection.":"Tem um favorito da família que seus filhos adoram? Conte-nos no formulário — podemos destacá-lo em uma futura coleção de receitas.",
+"For parents & partners":"Para pais e parceiros","Questions about ingredients, allergies, or working with Little Bites Kids? Pick “For Parents” or “Partnership” in the form and we'll get back to you.":"Perguntas sobre ingredientes, alergias ou trabalhar com a Little Bites Kids? Escolha “Para pais” ou “Parceria” no formulário e responderemos.",
+"Send us a message":"Envie-nos uma mensagem","Fill this in and tap send — it will open in your email app, ready to go to our inbox.":"Preencha isto e toque em enviar — abrirá no seu app de e-mail, pronto para ir à nossa caixa de entrada.",
+"Your email":"Seu e-mail","What is it about?":"Sobre o que é?","Your message":"Sua mensagem",
+"General question":"Pergunta geral","Recipe idea":"Ideia de receita","For Parents — ingredients & allergies":"Para pais — ingredientes e alergias","Partnership":"Parceria","Feedback":"Feedback","Something else":"Outra coisa",
+"Send Message":"Enviar mensagem",
+"This opens your email app with your message addressed to zainabfatima95189@gmail.com — nothing is sent until you press send there.":"Isso abre seu app de e-mail com sua mensagem endereçada a zainabfatima95189@gmail.com — nada é enviado até você pressionar enviar lá.",
+"Little Bites Kids is all about making cooking fun for children and easy for parents. Colourful, tasty recipes with simple steps — so mealtimes become something everyone looks forward to.":"A Little Bites Kids quer tornar cozinhar divertido para as crianças e fácil para os pais. Receitas coloridas e saborosas com passos simples — para que as refeições se tornem algo que todos aguardam com alegria.",
+"From speedy breakfasts to lunchbox heroes and weekend baking, there is always something new to try together.":"De cafés da manhã rápidos a heróis da lancheira e confeitaria de fim de semana, sempre há algo novo para experimentar juntos.",
+"Categories":"Categorias","Explore":"Explorar","Home":"Início","For Parents":"Para pais","About Us":"Sobre nós","Reviews & Ideas":"Avaliações e ideias","My Favourites":"Meus favoritos",
+"Grown-Ups Corner Adult":"Cantinho dos adultos","Share on WhatsApp":"Compartilhar no WhatsApp","Share on Facebook":"Compartilhar no Facebook",
+"© Copyright 2026":"© Copyright 2026",". Made with love for happy little eaters.":". Feito com amor para pequenos comilões felizes.",
+"Favourite":"Favorito","Favourited":"Nos favoritos","Total time":"Tempo total","Servings":"Porções","Difficulty":"Dificuldade","Good for":"Bom para","Heat · Adult":"Picância · Adulto","Heat · Fast Food":"Picância · Fast food",
+"Copy ingredients":"Copiar ingredientes","Back to recipes":"Voltar às receitas",
+"Little Bites tip:":"Dica Little Bites:","Grown-Ups tip:":"Dica para adultos:","Fast Food tip:":"Dica de fast food:",
+"Easy":"Fácil","Super easy":"Muito fácil","Medium":"Médio","Hard":"Difícil","Mild":"Suave","Hot":"Picante","NEW":"NOVO","★ POPULAR":"★ POPULAR",
+"Turmeric":"Cúrcuma","Cumin":"Cominho","Coriander":"Coentro","Garam Masala":"Garam masala","Black Pepper":"Pimenta-do-reino","Cinnamon":"Canela","Cardamom":"Cardamomo","Ginger":"Gengibre","Paprika":"Páprica","Chaat Masala":"Chaat masala","Fenugreek":"Feno-grego",
+"Ingredients":"Ingredientes","Let's cook!":"Vamos cozinhar!",
+"Showing":"Mostrando","of":"de","recipe":"receita","recipesWord":"receitas","grownWord":"receitas para adultos","fastWord":"receitas de fast food","inWord":"em","servesWord":"Serve","ageWord":"Idade","heatWord":"Picância","servingWord":"porção","servingsWord":"porções"
+};
+/* Headings with <em> accents, per language */
+var HEAD = {
+ur:{spicesTitle:"Gyarah masalay, <em>be-misaal zaiqa</em>",grownPromoTitle:"Naya! Grown-Ups <em>Corner</em>",fastPromoTitle:"Naya! Fast <em>Food</em> Pasandeeda",featuredTitle:"Featured aur <em>Sab se Pasandeeda</em>",kidsHead:"Little Bites Kids <em>Recipes</em>",grownTitle:"Grown-Ups <em>Corner — Adult</em>",grownHead:"Adult <em>Recipes</em>",fastTitle:"Fast <em>Food</em>",fastHead:"Fast Food <em>Menu</em>",reviewsTitle:"Reviews aur <em>Ideas</em>",reviewsPromoTitle:"Recipe pasand aayi? <em>Review dein!</em>",aboutTitle:"<em>Little Bites Kids</em> ke baray mein",contactTitle:"Ham se <em>Rabta</em>",wallHead:"Families kya keh rahi hain",ideaCard:"Recipe ka idea hai?",leaveReview:"Review dein"},
+es:{spicesTitle:"Once especias, <em>sabor sin fin</em>",grownPromoTitle:"¡Nuevo! Rincón de <em>Adultos</em>",fastPromoTitle:"¡Nuevo! Favoritos de <em>Comida Rápida</em>",featuredTitle:"Destacadas y <em>Más Queridas</em>",kidsHead:"Recetas de <em>Little Bites Kids</em>",grownTitle:"Rincón de <em>Adultos</em>",grownHead:"Recetas para <em>Adultos</em>",fastTitle:"Comida <em>Rápida</em>",fastHead:"Menú de <em>Comida Rápida</em>",reviewsTitle:"Reseñas e <em>Ideas</em>",reviewsPromoTitle:"¿Te encantó una receta? <em>¡Deja una reseña!</em>",aboutTitle:"Sobre <em>Little Bites Kids</em>",contactTitle:"Contáct<em>anos</em>",wallHead:"Lo que dicen las familias",ideaCard:"¿Tienes una idea de receta?",leaveReview:"Deja una reseña"},
+fr:{spicesTitle:"Onze épices, <em>des saveurs infinies</em>",grownPromoTitle:"Nouveau ! Coin des <em>Adultes</em>",fastPromoTitle:"Nouveau ! Favoris <em>Fast-Food</em>",featuredTitle:"À la une et <em>les plus aimées</em>",kidsHead:"Recettes <em>Little Bites Kids</em>",grownTitle:"Coin des <em>Adultes</em>",grownHead:"Recetas <em>Adultes</em>",fastTitle:"Fast-<em>Food</em>",fastHead:"Menu <em>Fast-Food</em>",reviewsTitle:"Avis et <em>Idées</em>",reviewsPromoTitle:"Vous avez adoré une recette ? <em>Laissez un avis !</em>",aboutTitle:"À propos de <em>Little Bites Kids</em>",contactTitle:"Contactez-<em>nous</em>",wallHead:"Ce que disent les familles",ideaCard:"Une idée de recette ?",leaveReview:"Laisser un avis"},
+ar:{spicesTitle:"إحدى عشرة توابل، <em>نكهة لا تنتهي</em>",grownPromoTitle:"جديد! ركن <em>الكبار</em>",fastPromoTitle:"جديد! مفضلات <em>الوجبات السريعة</em>",featuredTitle:"المميزة و<em>الأكثر محبة</em>",kidsHead:"وصفات <em>Little Bites Kids</em>",grownTitle:"ركن <em>الكبار</em>",grownHead:"وصفات <em>الكبار</em>",fastTitle:"وجبات <em>سريعة</em>",fastHead:"قائمة <em>الوجبات السريعة</em>",reviewsTitle:"التقييمات و<em>الأفكار</em>",reviewsPromoTitle:"أحببت وصفة؟ <em>اترك تقييمًا!</em>",aboutTitle:"حول <em>Little Bites Kids</em>",contactTitle:"اتصل <em>بنا</em>",wallHead:"ماذا تقول العائلات",ideaCard:"لديك فكرة وصفة؟",leaveReview:"اترك تقييمًا"},
+fa:{spicesTitle:"یازده ادویه، <em>طعم بی‌پایان</em>",grownPromoTitle:"جدید! گوشه <em>بزرگسالان</em>",fastPromoTitle:"جدید! علاقه‌مندی‌های <em>فست فود</em>",featuredTitle:"ویژه و <em>محبوب‌ترین‌ها</em>",kidsHead:"دستورهای <em>Little Bites Kids</em>",grownTitle:"گوشه <em>بزرگسالان</em>",grownHead:"دستورهای <em>بزرگسالان</em>",fastTitle:"فست <em>فود</em>",fastHead:"منوی <em>فست فود</em>",reviewsTitle:"نظرات و <em>ایده‌ها</em>",reviewsPromoTitle:"دستوری را دوست داشتید؟ <em>نظر بگذارید!</em>",aboutTitle:"درباره <em>Little Bites Kids</em>",contactTitle:"تماس <em>با ما</em>",wallHead:"خانواده‌ها چه می‌گویند",ideaCard:"ایده دستور دارید؟",leaveReview:"نظر بگذارید"},
+hi:{spicesTitle:"ग्यारह मसाले, <em>बेमिसाल स्वाद</em>",grownPromoTitle:"नया! बड़ों का <em>कॉर्नर</em>",fastPromoTitle:"नया! फ़ास्ट <em>फ़ूड</em> पसंदीदा",featuredTitle:"विशेष और <em>सबसे पसंदीदा</em>",kidsHead:"Little Bites Kids <em>रेसिपी</em>",grownTitle:"बड़ों का <em>कॉर्नर — वयस्क</em>",grownHead:"वयस्क <em>रेसिपी</em>",fastTitle:"फ़ास्ट <em>फ़ूड</em>",fastHead:"फ़ास्ट फ़ूड <em>मेनू</em>",reviewsTitle:"समीक्षाएँ और <em>आइडिया</em>",reviewsPromoTitle:"रेसिपी पसंद आई? <em>समीक्षा दें!</em>",aboutTitle:"<em>Little Bites Kids</em> के बारे में",contactTitle:"हमसे <em>संपर्क</em> करें",wallHead:"परिवार क्या कह रहे हैं",ideaCard:"रेसिपी का आइडिया है?",leaveReview:"समीक्षा दें"},
+zh:{spicesTitle:"十一种香料，<em>无尽风味</em>",grownPromoTitle:"新品！成人<em>角</em>",fastPromoTitle:"新品！快餐<em>最爱</em>",featuredTitle:"精选与<em>最受欢迎</em>",kidsHead:"Little Bites Kids <em>食谱</em>",grownTitle:"成人<em>角</em>",grownHead:"成人<em>食谱</em>",fastTitle:"快<em>餐</em>",fastHead:"快餐<em>菜单</em>",reviewsTitle:"评价与<em>想法</em>",reviewsPromoTitle:"喜欢某道食谱？<em>留下评价！</em>",aboutTitle:"关于 <em>Little Bites Kids</em>",contactTitle:"联系<em>我们</em>",wallHead:"家庭们怎么说",ideaCard:"有食谱想法？",leaveReview:"留下评价"},
+tr:{spicesTitle:"On bir baharat, <em>sonsuz lezzet</em>",grownPromoTitle:"Yeni! Yetişkin <em>Köşesi</em>",fastPromoTitle:"Yeni! Fast <em>Food</em> Favorileri",featuredTitle:"Öne Çıkanlar ve <em>En Sevilenler</em>",kidsHead:"Little Bites Kids <em>Tarifleri</em>",grownTitle:"Yetişkin <em>Köşesi</em>",grownHead:"Yetişkin <em>Tarifleri</em>",fastTitle:"Fast <em>Food</em>",fastHead:"Fast Food <em>Menüsü</em>",reviewsTitle:"Yorumlar ve <em>Fikirler</em>",reviewsPromoTitle:"Bir tarifi sevdiniz mi? <em>Yorum bırakın!</em>",aboutTitle:"<em>Little Bites Kids</em> Hakkında",contactTitle:"Bize <em>Ulaşın</em>",wallHead:"Aileler ne diyor",ideaCard:"Bir tarif fikriniz var mı?",leaveReview:"Yorum bırakın"},
+bn:{spicesTitle:"এগারোটি মসলা, <em>অশেষ স্বাদ</em>",grownPromoTitle:"নতুন! বড়দের <em>কর্নার</em>",fastPromoTitle:"নতুন! ফাস্ট <em>ফুড</em> প্রিয়",featuredTitle:"বিশেষ ও <em>সবচেয়ে প্রিয়</em>",kidsHead:"Little Bites Kids <em>রেসিপি</em>",grownTitle:"বড়দের <em>কর্নার</em>",grownHead:"প্রাপ্তবয়স্ক <em>রেসিপি</em>",fastTitle:"ফাস্ট <em>ফুড</em>",fastHead:"ফাস্ট ফুড <em>মেনু</em>",reviewsTitle:"রিভিউ ও <em>আইডিয়া</em>",reviewsPromoTitle:"রেসিপি পছন্দ হয়েছে? <em>রিভিউ দিন!</em>",aboutTitle:"<em>Little Bites Kids</em> সম্পর্কে",contactTitle:"যোগাযোগ <em>করুন</em>",wallHead:"পরিবাররা যা বলছে",ideaCard:"রেসিপি আইডিয়া আছে?",leaveReview:"রিভিউ দিন"},
+pt:{spicesTitle:"Onze especiarias, <em>sabor sem fim</em>",grownPromoTitle:"Novo! Cantinho dos <em>Adultos</em>",fastPromoTitle:"Novo! Favoritos de <em>Fast Food</em>",featuredTitle:"Destaques e <em>Mais Queridos</em>",kidsHead:"Receitas <em>Little Bites Kids</em>",grownTitle:"Cantinho dos <em>Adultos</em>",grownHead:"Receitas para <em>Adultos</em>",fastTitle:"Fast <em>Food</em>",fastHead:"Menu de <em>Fast Food</em>",reviewsTitle:"Avaliações e <em>Ideias</em>",reviewsPromoTitle:"Amou uma receita? <em>Deixe uma avaliação!</em>",aboutTitle:"Sobre a <em>Little Bites Kids</em>",contactTitle:"Fale <em>Conosco</em>",wallHead:"O que as famílias estão dizendo",ideaCard:"Tem uma ideia de receita?",leaveReview:"Deixe uma avaliação"}
+};
+HEAD.fr.grownHead = "Recettes <em>Adultes</em>";
+var HEAD_SEL = { spicesTitle:"#spicesTitle", grownPromoTitle:"#grownPromoTitle", fastPromoTitle:"#fastPromoTitle", featuredTitle:"#featuredTitle",
+ kidsHead:"#recipes .recipes-head h2", grownTitle:"#grownTitle", grownHead:"#grownups .recipes-head h2", fastTitle:"#fastTitle",
+ fastHead:"#fastfood .recipes-head h2", reviewsTitle:"#reviewsTitle", reviewsPromoTitle:"#reviewsPromoTitle", aboutTitle:"#aboutTitle",
+ contactTitle:"#contactTitle", wallHead:".reviews-wall-head h3", ideaCard:".reviews-summary .summary-card:nth-child(3) .big", leaveReview:".review-form h3" };
+var PLACEHOLDERS = {
+ur:{search:"Recipes talash karein…",grownSearch:"Grown-up recipes talash karein…",fastSearch:"Fast food talash karein…",rText:"Hum ne Sunday ko Banana Oat Pancakes banaye — meri 5 saal ki beti ne khud kelay mash kiye aur teen kha liye!",cMessage:"Assalam-o-Alaikum Little Bites Kids! Mein ye poochna chahta tha…"},
+es:{search:"Buscar recetas…",grownSearch:"Buscar recetas para adultos…",fastSearch:"Buscar comida rápida…",rText:"Hicimos los Banana Oat Pancakes el domingo — ¡mi hija de 5 años aplastó los plátanos ella misma y se comió tres!",cMessage:"¡Hola Little Bites Kids! Quería preguntar sobre…"},
+fr:{search:"Rechercher des recettes…",grownSearch:"Rechercher des recettes adultes…",fastSearch:"Rechercher du fast-food…",rText:"Nous avons fait les Banana Oat Pancakes dimanche — ma fille de 5 ans a écrasé les bananes elle-même et en a mangé trois !",cMessage:"Bonjour Little Bites Kids ! Je voulais demander…"},
+ar:{search:"ابحث عن الوصفات…",grownSearch:"ابحث عن وصفات الكبار…",fastSearch:"ابحث عن الوجبات السريعة…",rText:"صنعنا بان كيك الشوفان والموز يوم الأحد — ابنتي البالغة 5 سنوات هرست الموز بنفسها وأكلت ثلاثة!",cMessage:"مرحبًا Little Bites Kids! أردت أن أسأل عن…"},
+fa:{search:"جستجوی دستورها…",grownSearch:"جستجوی دستورهای بزرگسالان…",fastSearch:"جستجوی فست فود…",rText:"ما یکشنبه Banana Oat Pancakes درست کردیم — دختر 5 ساله‌ام خودش موزها را له کرد و سه تا خورد!",cMessage:"سلام Little Bites Kids! می‌خواستم درباره… بپرسم"},
+hi:{search:"रेसिपी खोजें…",grownSearch:"बड़ों की रेसिपी खोजें…",fastSearch:"फ़ास्ट फ़ूड खोजें…",rText:"हमने रविवार को Banana Oat Pancakes बनाए — मेरी 5 साल की बेटी ने खुद केले मैश किए और तीन खा लिए!",cMessage:"नमस्ते Little Bites Kids! मैं यह पूछना चाहता था…"},
+zh:{search:"搜索食谱…",grownSearch:"搜索成人食谱…",fastSearch:"搜索快餐…",rText:"我们周日做了香蕉燕麦煎饼——我5岁的女儿自己捣碎香蕉，吃了三个！",cMessage:"你好 Little Bites Kids！我想问一下…"},
+tr:{search:"Tarif ara…",grownSearch:"Yetişkin tarifleri ara…",fastSearch:"Fast food ara…",rText:"Pazar günü Banana Oat Pancakes yaptık — 5 yaşındaki kızım muzları kendisi ezdi ve üç tane yedi!",cMessage:"Merhaba Little Bites Kids! Şunu sormak istemiştim…"},
+bn:{search:"রেসিপি খুঁজুন…",grownSearch:"বড়দের রেসিপি খুঁজুন…",fastSearch:"ফাস্ট ফুড খুঁজুন…",rText:"আমরা রবিবার Banana Oat Pancakes বানিয়েছি — আমার 5 বছরের মেয়ে নিজে কলা ম্যাশ করেছে এবং তিনটি খেয়েছে!",cMessage:"হ্যালো Little Bites Kids! আমি জিজ্ঞাসা করতে চেয়েছিলাম…"},
+pt:{search:"Buscar receitas…",grownSearch:"Buscar receitas para adultos…",fastSearch:"Buscar fast food…",rText:"Fizemos os Banana Oat Pancakes no domingo — minha filha de 5 anos amassou as bananas sozinha e comeu três!",cMessage:"Olá Little Bites Kids! Eu queria perguntar sobre…"}
+};
+var TOASTS = {
+ur:{"Please add your name":"Meharbani kar ke apna naam likhein","Please tap the stars to give a rating":"Rating dene ke liye stars tap karein","Please write a short review or idea":"Meharbani kar ke chota sa review ya idea likhein","Please add a valid email so we can reply":"Meharbani kar ke sahi email likhein taaki hum jawab de sakein","Please write a short message":"Meharbani kar ke chota sa message likhein","Opening your email app — just press send there!":"Aap ki email app khul rahi hai — bas wahan send dabayein!","Ingredients copied — happy cooking!":"Ingredients copy ho gaye — khush pakayein!"},
+es:{"Please add your name":"Por favor añade tu nombre","Please tap the stars to give a rating":"Toca las estrellas para calificar","Please write a short review or idea":"Escribe una reseña breve o una idea","Please add a valid email so we can reply":"Añade un correo válido para poder responderte","Please write a short message":"Escribe un mensaje breve","Opening your email app — just press send there!":"Abriendo tu app de correo: ¡solo pulsa enviar allí!","Ingredients copied — happy cooking!":"Ingredientes copiados: ¡feliz cocina!"},
+fr:{"Please add your name":"Veuillez ajouter votre nom","Please tap the stars to give a rating":"Touchez les étoiles pour noter","Please write a short review or idea":"Écrivez un court avis ou une idée","Please add a valid email so we can reply":"Ajoutez un e-mail valide pour que nous puissions répondre","Please write a short message":"Écrivez un court message","Opening your email app — just press send there!":"Ouverture de votre application e-mail : appuyez simplement sur envoyer là-bas !","Ingredients copied — happy cooking!":"Ingrédients copiés : bonne cuisine !"},
+ar:{"Please add your name":"يرجى إضافة اسمك","Please tap the stars to give a rating":"يرجى النقر على النجوم للتقييم","Please write a short review or idea":"يرجى كتابة تقييم قصير أو فكرة","Please add a valid email so we can reply":"يرجى إضافة بريد إلكتروني صحيح لنتمكن من الرد","Please write a short message":"يرجى كتابة رسالة قصيرة","Opening your email app — just press send there!":"يفتح تطبيق بريدك — فقط اضغط إرسال هناك!","Ingredients copied — happy cooking!":"تم نسخ المكونات — طبخ سعيد!"},
+fa:{"Please add your name":"لطفاً نام خود را اضافه کنید","Please tap the stars to give a rating":"برای امتیاز دادن ستاره‌ها را لمس کنید","Please write a short review or idea":"لطفاً نظر یا ایده کوتاهی بنویسید","Please add a valid email so we can reply":"لطفاً ایمیل معتبری اضافه کنید تا بتوانیم پاسخ دهیم","Please write a short message":"لطفاً پیام کوتاهی بنویسید","Opening your email app — just press send there!":"برنامه ایمیل شما در حال باز شدن است — فقط آنجا ارسال را فشار دهید!","Ingredients copied — happy cooking!":"مواد کپی شد — آشپزی شادی داشته باشید!"},
+hi:{"Please add your name":"कृपया अपना नाम लिखें","Please tap the stars to give a rating":"रेटिंग देने के लिए सितारों पर टैप करें","Please write a short review or idea":"कृपया छोटी समीक्षा या आइडिया लिखें","Please add a valid email so we can reply":"कृपया सही ईमेल लिखें ताकि हम जवाब दे सकें","Please write a short message":"कृपया छोटा संदेश लिखें","Opening your email app — just press send there!":"आपका ईमेल ऐप खुल रहा है — बस वहाँ भेजें दबाएँ!","Ingredients copied — happy cooking!":"सामग्री कॉपी हो गई — खुश होकर पकाएँ!"},
+zh:{"Please add your name":"请添加你的名字","Please tap the stars to give a rating":"请点击星星评分","Please write a short review or idea":"请写一条简短评价或想法","Please add a valid email so we can reply":"请添加有效的邮箱以便我们回复","Please write a short message":"请写一条简短留言","Opening your email app — just press send there!":"正在打开你的邮件应用——只需在那里按发送！","Ingredients copied — happy cooking!":"配料已复制——祝烹饪愉快！"},
+tr:{"Please add your name":"Lütfen adınızı ekleyin","Please tap the stars to give a rating":"Puan vermek için yıldızlara dokunun","Please write a short review or idea":"Lütfen kısa bir yorum veya fikir yazın","Please add a valid email so we can reply":"Yanıt verebilmemiz için geçerli bir e-posta ekleyin","Please write a short message":"Lütfen kısa bir mesaj yazın","Opening your email app — just press send there!":"E-posta uygulamanız açılıyor — orada gönder'e basmanız yeterli!","Ingredients copied — happy cooking!":"Malzemeler kopyalandı — mutlu pişirmeler!"},
+bn:{"Please add your name":"অনুগ্রহ করে আপনার নাম লিখুন","Please tap the stars to give a rating":"রেটিং দিতে তারাগুলোতে ট্যাপ করুন","Please write a short review or idea":"অনুগ্রহ করে ছোট রিভিউ বা আইডিয়া লিখুন","Please add a valid email so we can reply":"অনুগ্রহ করে সঠিক ইমেল লিখুন যাতে আমরা উত্তর দিতে পারি","Please write a short message":"অনুগ্রহ করে ছোট বার্তা লিখুন","Opening your email app — just press send there!":"আপনার ইমেল অ্যাপ খুলছে — শুধু সেখানে পাঠান চাপুন!","Ingredients copied — happy cooking!":"উপকরণ কপি হয়েছে — সুখে রান্না করুন!"},
+pt:{"Please add your name":"Por favor adicione seu nome","Please tap the stars to give a rating":"Toque nas estrelas para avaliar","Please write a short review or idea":"Escreva uma avaliação breve ou uma ideia","Please add a valid email so we can reply":"Adicione um e-mail válido para podermos responder","Please write a short message":"Escreva uma mensagem breve","Opening your email app — just press send there!":"Abrindo seu app de e-mail — é só pressionar enviar lá!","Ingredients copied — happy cooking!":"Ingredientes copiados — boa cozinha!"}
+};
+var LEVELS = ["Mild–Medium","Medium–Hot","Super easy","Mild","Medium","Easy","Hard","Hot"];
+var curLang = "en";
+try{ var savedLang = localStorage.getItem("lbk-lang"); if(savedLang && (savedLang==="en" || L[savedLang])) curLang = savedLang; }catch(e){}
+function dict(){ return L[curLang] || {}; }
+function tr(s){ var d = dict(); return (curLang!=="en" && d[s]) ? d[s] : s; }
+function translatePatterns(txt){
+  if(curLang==="en") return txt;
+  var d = dict(), out = txt, m;
+  if((m = out.match(/^Age (.+)$/))) out = (d.ageWord||"Age") + " " + m[1];
+  if((m = out.match(/^Heat: (.+)$/))){
+    var lv = m[1]; LEVELS.forEach(function(k){ if(lv.indexOf(k)===0) lv = tr(k) + lv.slice(k.length); });
+    out = (d.heatWord||"Heat") + ": " + lv;
+  }
+  if((m = out.match(/^Serves (.+)$/))) out = (d.servesWord||"Serves") + " " + m[1];
+  if((m = out.match(/^(\d+) servings?$/))) out = m[1] + " " + (m[0].indexOf("servings")>-1 ? (d.servingsWord||"servings") : (d.servingWord||"serving"));
+  return out;
+}
+function walkText(root){
+  if(!root) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(n){
+    if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    var p = n.parentNode; if(!p) return NodeFilter.FILTER_REJECT;
+    var tag = p.nodeName; if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA") return NodeFilter.FILTER_REJECT;
+    if(p.closest && p.closest(".rc-text")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  var nodes = [], n; while((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(node){
+    if(node.__lbkOrig === undefined) node.__lbkOrig = node.nodeValue;
+    var orig = node.__lbkOrig, trimmed = orig.trim();
+    var rep = null;
+    if(curLang!=="en"){
+      if(dict()[trimmed]) rep = dict()[trimmed];
+      else { var pat = translatePatterns(trimmed); if(pat !== trimmed) rep = pat; }
+    }
+    node.nodeValue = rep ? orig.replace(trimmed, rep) : orig;
+  });
+}
+function applyHeadings(){
+  var h = HEAD[curLang];
+  Object.keys(HEAD_SEL).forEach(function(key){
+    var el = document.querySelector(HEAD_SEL[key]); if(!el) return;
+    if(el.__lbkOrigHTML === undefined) el.__lbkOrigHTML = el.innerHTML;
+    el.innerHTML = (curLang!=="en" && h && h[key]) ? h[key] : el.__lbkOrigHTML;
+  });
+  var ct = document.getElementById("catTitle");
+  if(ct && document.body.classList.contains("catview") && typeof state!=="undefined"){
+    if(curLang==="en"){ /* render() already set it */ }
+    else if(state.cat==="Favourites"){ ct.innerHTML = tr("Favourites"); }
+    else { ct.innerHTML = esc(tr(state.cat)) + " <em>" + esc(tr("recipes") === tr("recipes") ? (dict().recipesWord||"Recipes") : dict().recipesWord||"Recipes") + "</em>"; }
+  }
+  var dlg = document.getElementById("recipeDialog");
+  if(dlg){
+    var hs = dlg.querySelectorAll(".modal-cols h3");
+    if(hs.length===2 && curLang!=="en"){ hs[0].textContent = tr("Ingredients"); hs[1].textContent = tr("Let's cook!"); }
+  }
+}
+function applyPlaceholders(){
+  var ph = PLACEHOLDERS[curLang]; if(!ph && curLang!=="en") return;
+  Object.keys(PLACEHOLDERS.ur).forEach(function(id){
+    var el = document.getElementById(id); if(!el) return;
+    if(el.__lbkOrigPH === undefined) el.__lbkOrigPH = el.getAttribute("placeholder") || "";
+    el.setAttribute("placeholder", curLang==="en" ? el.__lbkOrigPH : ph[id]);
+  });
+}
+function fixCount(el, nounKey){
+  if(!el || curLang==="en") return;
+  var t = el.textContent, m = t.match(/Showing (\d+) of (\d+)/); if(!m) return;
+  var d = dict(), catM = t.match(/ in (.+)$/);
+  el.textContent = (d["Showing"]||"Showing") + " " + m[1] + " " + (d["of"]||"of") + " " + m[2] + " " + (d[nounKey]||"") + (catM ? " " + (d.inWord||"in") + " " + tr(catM[1]) : "");
+}
+function applyLang(lang, skipSave){
+  if(lang && (lang==="en" || L[lang])) curLang = lang;
+  document.documentElement.lang = curLang==="ur" ? "ur" : curLang;
+  document.documentElement.dir = LBK_RTL[curLang] ? "rtl" : "ltr";
+  var sel = document.getElementById("langSelect"); if(sel) sel.value = curLang;
+  walkText(document.body);
+  applyHeadings();
+  applyPlaceholders();
+  fixCount(document.getElementById("count"), "recipesWord");
+  fixCount(document.getElementById("grownCount"), "grownWord");
+  fixCount(document.getElementById("fastCount"), "fastWord");
+  if(!skipSave){ try{ localStorage.setItem("lbk-lang", curLang); }catch(e){} }
+}
+function refreshLang(){ applyLang(curLang, true); }
+/* Re-apply after every dynamic re-render */
+["render","renderGrown","renderFast","renderReviews","renderStarInput","fillDialog"].forEach(function(fn){
+  if(typeof window[fn]==="function"){
+    var orig = window[fn];
+    window[fn] = function(){ var r = orig.apply(this, arguments); refreshLang(); return r; };
+  }
+});
+if(typeof window.toast==="function"){
+  var origToast = window.toast;
+  window.toast = function(msg){
+    if(curLang!=="en" && typeof msg==="string"){
+      var tm = TOASTS[curLang] || {};
+      if(tm[msg]) msg = tm[msg];
+      else if(msg.indexOf("saved to favourites")>-1) msg = "♥ " + msg.replace(" saved to favourites","") + " — " + tr("Favourites");
+      else if(msg.indexOf("removed from favourites")>-1) msg = msg.replace(" removed from favourites","") + " — " + tr("Favourites");
+      else { var th = msg.match(/^Thank you, (.+)! Your review is on the page ★$/); if(th) msg = th[0]; }
+    }
+    return origToast(msg);
+  };
+}
+var langSelEl = document.getElementById("langSelect");
+if(langSelEl) langSelEl.addEventListener("change", function(){ applyLang(this.value); });
+applyLang(curLang, true);
+</script>
+
 </body>
 </html>
