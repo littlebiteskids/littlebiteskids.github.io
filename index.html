@@ -702,6 +702,192 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 /* spices section already dark — keep seamless */
 .spices{background:#0a0705}
 
+/* ============================================================
+   MATTE BLACK + GOLD — premium refinement layer
+   Flat matte charcoal surfaces (no gloss, no shine), antique
+   gold for headings, buttons, borders, badges, dividers and
+   stars; warm cream text throughout.
+   ============================================================ */
+:root{
+  --ink:#f4ecd9; --muted:#b3a888;
+  --orange:#c9a227; --orange-d:#e7c65c;
+  --gold:#c9a227; --gold-hi:#e7c65c; --gold-soft:#d3ba6a; --gold-deep:#9a7b1c;
+  --matte:#111110; --matte-2:#181817; --matte-3:#1f1f1d;
+  --line:#2c2b27; --line-gold:rgba(201,162,39,.34);
+}
+body{background:var(--matte)}
+::selection{background:var(--gold);color:#141310}
+
+/* header / nav — matte charcoal, hairline gold dividers */
+.topbar{background:#0b0b0a;border-bottom:1px solid var(--line-gold)}
+.topbar a{color:#9c9077}
+.topbar a.active{color:var(--gold-hi)}
+.navbar{background:#131312;box-shadow:0 1px 0 var(--line-gold)}
+.logo-ring{background:var(--matte-2);border-color:var(--gold)}
+.brand-name small{color:var(--muted)}
+.navlinks{background:#131312}
+.navlinks button:hover{color:var(--gold-hi)}
+.navlinks button.on{color:var(--gold-hi);background:rgba(201,162,39,.13)}
+.icon-btn:hover{background:var(--matte-3);color:var(--gold-hi)}
+.grown-nav-btn{background:var(--matte-3);border-color:var(--line);color:var(--ink)}
+.grown-nav-btn:hover{background:var(--gold-deep)}
+.grown-nav-btn.on{background:var(--gold);color:#171307;border-color:var(--gold)}
+.reviews-nav-link:hover,.contact-link:hover{color:var(--gold-hi);background:rgba(201,162,39,.10)}
+.reviews-nav-link .star{color:var(--gold-hi)}
+.ig-link:hover{color:var(--gold-hi);background:rgba(201,162,39,.10)}
+
+/* hero — matte stage, soft gold glow, gold-ringed plate */
+.hero-carousel{background:var(--matte)}
+.grown-hero{background:#0d0d0c}
+.hero-glow{background:radial-gradient(circle,rgba(201,162,39,.30) 0%,rgba(201,162,39,.09) 42%,rgba(201,162,39,0) 68%)}
+.hero-stage::before{border-color:rgba(231,198,92,.32)}
+.hero-word{color:var(--ink)}
+.hero-word.front{-webkit-text-stroke:2px rgba(231,198,92,.5)}
+.hero-num{color:rgba(244,236,217,.8)}
+.hero-num b{color:var(--gold-hi)}
+.hero-plate{border-color:#eadfc0;box-shadow:0 30px 70px rgba(0,0,0,.62)}
+.hero-float{border-color:#eadfc0}
+.hero-kicker{border-color:rgba(231,198,92,.4)}
+.hero-btn{background:var(--gold);border-color:var(--gold);color:#171307}
+.hero-btn:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
+.hero-btn.ghost{background:transparent;color:var(--ink);border-color:rgba(244,236,217,.55)}
+.hero-btn.ghost:hover{background:rgba(201,162,39,.14);border-color:var(--gold-hi)}
+.hero-side{border-color:rgba(231,198,92,.5);color:var(--ink)}
+.hero-side:hover{background:rgba(201,162,39,.16)}
+.hero-dots button{background:rgba(244,236,217,.3)}
+.hero-dots button.on{background:var(--gold-hi)}
+.hero-counter{color:rgba(244,236,217,.85)}
+
+/* spice moment */
+.spices{background:var(--matte)}
+.spices h2 em{color:var(--gold-hi)}
+.spice-list li{border-color:rgba(231,198,92,.32)}
+
+/* profile / intro */
+.profile{background:var(--matte)}
+.profile-card{background:var(--matte-2);border-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.profile-card .inner{background:#121211}
+.big-ring{background:#121211;border-color:var(--gold)}
+.stats span{background:var(--matte-2);border-color:var(--line)}
+.stats b{color:var(--gold-hi)}
+.share-btn.copy{background:var(--matte-3)}
+
+/* section headings — gold accents */
+.recipes-head h2 em,.cat-head h2 em,.grown-head h2 em,.grown-promo h2 em,
+.reviews-head h2 em,.reviews-promo h2 em,.about h2 em,.contact-head h2 em,
+.featured-head h2 em,.modal-cols h3 em{color:var(--gold-hi)}
+
+/* search + chips */
+.searchbox input{background:var(--matte-2);border-color:#35342f}
+.searchbox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.22)}
+.searchbox svg{color:var(--gold)}
+.chips button{background:var(--matte-2);border-color:#35342f;color:#ddd2b8}
+.chips button:hover{border-color:var(--gold);color:var(--ink)}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#171307}
+.chips button.on .heart{color:#171307}
+
+/* recipe cards — flat matte, gold on hover */
+.card{background:var(--matte-2);border-color:var(--line);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.card:hover{box-shadow:0 12px 28px rgba(0,0,0,.55);border-color:var(--line-gold)}
+.card .thumb{background:var(--matte-3)}
+.card .meta{color:var(--muted)}
+.card .meta .cat{color:var(--gold-soft)}
+.badge{background:var(--matte-2);border-color:var(--gold)}
+.pop-tag{background:var(--gold);color:#171307}
+.fav.on{background:var(--gold);color:#171307}
+.empty{border-color:#35342f;background:#131312}
+.loadmore{background:var(--gold);color:#171307}
+.loadmore:hover{background:var(--gold-hi)}
+
+/* category + grown heads */
+.cat-head{background:var(--matte-2);border-color:var(--line-gold)}
+.cat-head p{color:var(--muted)}
+.back-btn{background:transparent;color:var(--gold-hi);border-color:var(--gold)}
+.back-btn:hover{background:rgba(201,162,39,.12)}
+.grown-promo{background:#131312;border-top-color:var(--line-gold);border-bottom-color:var(--line-gold)}
+.grown-promo .go{background:var(--gold);color:#171307}
+.grown-promo .go:hover{background:var(--gold-hi)}
+.grown-head{background:var(--matte-2);border-color:var(--line-gold)}
+.grown-head .back-btn{border-color:var(--gold);color:var(--gold-hi)}
+.grown-head .back-btn:hover{background:rgba(201,162,39,.12)}
+
+/* reviews */
+.reviews-head{background:var(--matte-2);border-color:var(--line-gold)}
+.reviews-head p{color:var(--muted)}
+.summary-card{background:var(--matte-2);border-color:var(--line)}
+.stars{color:var(--gold-hi)}
+.stars .off{color:#35342f}
+.review-card{background:var(--matte-2);border-color:var(--line)}
+.review-card.yours{border-color:var(--gold);background:#1d1a10}
+.review-card .rc-recipe{color:var(--gold-soft)}
+.review-card .avatar{color:#171307}
+.sample-tag{background:rgba(201,162,39,.12);color:var(--gold-hi);border-color:rgba(201,162,39,.35)}
+.yours-tag{background:var(--gold);color:#171307}
+.review-form{background:var(--matte-2);border-color:var(--line)}
+.review-form>p{color:var(--muted)}
+.star-input button{color:#35342f}
+.star-input button.on{color:var(--gold-hi)}
+.star-input button:focus-visible{outline-color:rgba(201,162,39,.4)}
+.review-submit,.contact-submit{background:var(--gold);color:#171307}
+.review-submit:hover,.contact-submit:hover{background:var(--gold-hi)}
+.reviews-promo{background:#131312;border-top-color:var(--line);border-bottom-color:var(--line)}
+.reviews-promo p{color:var(--muted)}
+.reviews-promo .go{background:var(--gold);color:#171307}
+.reviews-promo .go:hover{background:var(--gold-hi)}
+
+/* ads — matte surround */
+.ad-slot{background:var(--matte)}
+.ad-mid{background:#131312;border-top-color:var(--line)}
+
+/* why / about */
+.why{background:#131312;border-top-color:var(--line);border-bottom-color:var(--line)}
+.why p{color:var(--muted)}
+.why .dot{color:#171307}
+.why .d1{background:var(--gold)} .why .d2{background:var(--gold-hi)} .why .d3{background:var(--gold-deep)}
+.about{background:var(--matte)}
+.about p{color:#ddd2b8}
+
+/* contact */
+.contact{background:var(--matte)}
+.contact-head p{color:var(--muted)}
+.contact-card{background:var(--matte-2);border-color:var(--line)}
+.contact-card p{color:var(--muted)}
+.contact-card a{color:var(--gold-hi)}
+.contact-card .icon{color:#171307}
+.contact-card .i1{background:var(--gold)} .contact-card .i2{background:var(--gold-hi)} .contact-card .i3{background:var(--gold-deep)}
+.contact-form{background:var(--matte-2);border-color:var(--line)}
+.contact-form>p{color:var(--muted)}
+.field input,.field select,.field textarea{background:#101010;border-color:#35342f}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.22)}
+.form-note{color:#8d8268}
+
+/* footer — deepest matte, gold rings + links */
+footer{background:#0b0b0a;border-top:1px solid var(--line-gold)}
+.foot-ring{background:var(--matte-2)}
+.foot-ring.r1{border-color:var(--gold)} .foot-ring.r2{border-color:var(--gold-hi)} .foot-ring.r3{border-color:var(--gold-deep)}
+.foot-links button:hover,.foot-links a:hover{color:var(--gold-hi)}
+.foot-social a{background:var(--matte-3);border-color:var(--line)}
+.foot-social a:hover{background:var(--gold);color:#171307}
+.copyright{background:#080807;border-top-color:var(--line)}
+.copyright b{color:var(--gold-hi)}
+
+/* recipe dialog */
+dialog{background:var(--matte-2)}
+.modal-close,.modal-fav{background:rgba(24,24,23,.95);border-color:#35342f}
+.meta-row div{background:#121211;border-color:var(--line)}
+.scaler button{background:#121211;color:var(--gold-hi);border-color:var(--gold)}
+.ingredients li::before{background:var(--gold)}
+.ingredients b{color:var(--gold-hi)}
+.steps li::before{background:var(--gold);color:#171307}
+.tip{background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.3);color:#e6dcc0}
+.tip b{color:var(--gold-hi)}
+.btn{border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:#171307}
+.btn.primary:hover{background:var(--gold-hi)}
+.btn.ghost{color:var(--gold-hi)}
+.btn.ghost:hover{background:rgba(201,162,39,.12)}
+.toast{background:var(--gold);color:#171307;border-color:var(--gold-deep)}
+
 </style>
 </head>
 <body>
@@ -732,7 +918,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
 <section class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Featured recipes">
   <div class="hero-slides">
 
-    <article class="hero-slide is-active" data-bg="linear-gradient(155deg,#2a1a07,#130c04 55%,#0a0705)" style="background:linear-gradient(155deg,#2a1a07,#130c04 55%,#0a0705);--acc:#8a5a10" role="group" aria-roledescription="slide" aria-label="1 of 5: Kids Chicken Biryani">
+    <article class="hero-slide is-active" data-bg="linear-gradient(155deg,#232220,#141413 55%,#0e0e0d)" style="background:linear-gradient(155deg,#232220,#141413 55%,#0e0e0d);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="1 of 5: Kids Chicken Biryani">
       <div class="hero-stage">
         <div class="hero-glow" aria-hidden="true"></div>
         <p class="hero-num" aria-hidden="true"><b>01</b>Biryani</p>
@@ -754,7 +940,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
     </article>
 
-    <article class="hero-slide" data-bg="linear-gradient(155deg,#2b0d06,#140605 55%,#0a0505)" style="background:linear-gradient(155deg,#2b0d06,#140605 55%,#0a0505);--acc:#8f1d12" role="group" aria-roledescription="slide" aria-label="2 of 5: Chicken Tikka Pizza" aria-hidden="true">
+    <article class="hero-slide" data-bg="linear-gradient(155deg,#201f1e,#131312 55%,#0d0d0c)" style="background:linear-gradient(155deg,#201f1e,#131312 55%,#0d0d0c);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="2 of 5: Chicken Tikka Pizza" aria-hidden="true">
       <div class="hero-stage">
         <div class="hero-glow" aria-hidden="true"></div>
         <p class="hero-num" aria-hidden="true"><b>02</b>Pizza</p>
@@ -776,7 +962,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
     </article>
 
-    <article class="hero-slide" data-bg="linear-gradient(155deg,#07242e,#08161b 55%,#050a0c)" style="background:linear-gradient(155deg,#07242e,#08161b 55%,#050a0c);--acc:#0b5a70" role="group" aria-roledescription="slide" aria-label="3 of 5: Spicy Chicken Ramen" aria-hidden="true">
+    <article class="hero-slide" data-bg="linear-gradient(155deg,#22211e,#141413 55%,#0e0e0d)" style="background:linear-gradient(155deg,#22211e,#141413 55%,#0e0e0d);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="3 of 5: Spicy Chicken Ramen" aria-hidden="true">
       <div class="hero-stage">
         <div class="hero-glow" aria-hidden="true"></div>
         <p class="hero-num" aria-hidden="true"><b>03</b>Ramen</p>
@@ -798,7 +984,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
     </article>
 
-    <article class="hero-slide" data-bg="linear-gradient(155deg,#2e1020,#160a12 55%,#0a0509)" style="background:linear-gradient(155deg,#2e1020,#160a12 55%,#0a0509);--acc:#a03a68" role="group" aria-roledescription="slide" aria-label="4 of 5: Banana Oat Pancakes" aria-hidden="true">
+    <article class="hero-slide" data-bg="linear-gradient(155deg,#1f1e1c,#121211 55%,#0c0c0b)" style="background:linear-gradient(155deg,#1f1e1c,#121211 55%,#0c0c0b);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="4 of 5: Banana Oat Pancakes" aria-hidden="true">
       <div class="hero-stage">
         <div class="hero-glow" aria-hidden="true"></div>
         <p class="hero-num" aria-hidden="true"><b>04</b>Pancakes</p>
@@ -820,7 +1006,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
     </article>
 
-    <article class="hero-slide" data-bg="linear-gradient(155deg,#201636,#110c20 55%,#080614)" style="background:linear-gradient(155deg,#201636,#110c20 55%,#080614);--acc:#4c2f96" role="group" aria-roledescription="slide" aria-label="5 of 5: Blueberry Waffles" aria-hidden="true">
+    <article class="hero-slide" data-bg="linear-gradient(155deg,#242220,#151514 55%,#0f0f0e)" style="background:linear-gradient(155deg,#242220,#151514 55%,#0f0f0e);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="5 of 5: Blueberry Waffles" aria-hidden="true">
       <div class="hero-stage">
         <div class="hero-glow" aria-hidden="true"></div>
         <p class="hero-num" aria-hidden="true"><b>05</b>Waffles</p>
@@ -949,7 +1135,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
   <section class="hero-carousel grown-hero" id="grownHero" aria-roledescription="carousel" aria-label="Featured grown-up recipes">
     <div class="hero-slides">
 
-      <article class="hero-slide is-active" data-bg="linear-gradient(155deg,#2e0a05,#160605 55%,#0a0404)" style="background:linear-gradient(155deg,#2e0a05,#160605 55%,#0a0404);--acc:#7f1d1d" role="group" aria-roledescription="slide" aria-label="1 of 5: Chicken Karahi (Full Spice)">
+      <article class="hero-slide is-active" data-bg="linear-gradient(155deg,#211f1c,#131211 55%,#0d0c0b)" style="background:linear-gradient(155deg,#211f1c,#131211 55%,#0d0c0b);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="1 of 5: Chicken Karahi (Full Spice)">
         <div class="hero-stage">
           <div class="hero-glow" aria-hidden="true"></div>
           <p class="hero-num" aria-hidden="true"><b>01</b>Karahi</p>
@@ -971,7 +1157,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
       </article>
 
-      <article class="hero-slide" data-bg="linear-gradient(155deg,#231c16,#120e0b 55%,#080706)" style="background:linear-gradient(155deg,#231c16,#120e0b 55%,#080706);--acc:#3a332c" role="group" aria-roledescription="slide" aria-label="2 of 5: Grilled Chicken Steak with Garlic Butter" aria-hidden="true">
+      <article class="hero-slide" data-bg="linear-gradient(155deg,#232120,#141312 55%,#0e0d0c)" style="background:linear-gradient(155deg,#232120,#141312 55%,#0e0d0c);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="2 of 5: Grilled Chicken Steak with Garlic Butter" aria-hidden="true">
         <div class="hero-stage">
           <div class="hero-glow" aria-hidden="true"></div>
           <p class="hero-num" aria-hidden="true"><b>02</b>Steak</p>
@@ -993,7 +1179,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
       </article>
 
-      <article class="hero-slide" data-bg="linear-gradient(155deg,#2e1404,#170b04 55%,#0a0603)" style="background:linear-gradient(155deg,#2e1404,#170b04 55%,#0a0603);--acc:#9a3412" role="group" aria-roledescription="slide" aria-label="3 of 5: Chicken Hakka Noodles" aria-hidden="true">
+      <article class="hero-slide" data-bg="linear-gradient(155deg,#201e1b,#121110 55%,#0c0b0a)" style="background:linear-gradient(155deg,#201e1b,#121110 55%,#0c0b0a);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="3 of 5: Chicken Hakka Noodles" aria-hidden="true">
         <div class="hero-stage">
           <div class="hero-glow" aria-hidden="true"></div>
           <p class="hero-num" aria-hidden="true"><b>03</b>Noodles</p>
@@ -1015,7 +1201,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
       </article>
 
-      <article class="hero-slide" data-bg="linear-gradient(155deg,#271503,#130b03 55%,#090604)" style="background:linear-gradient(155deg,#271503,#130b03 55%,#090604);--acc:#78350f" role="group" aria-roledescription="slide" aria-label="4 of 5: Beef Seekh Kebab" aria-hidden="true">
+      <article class="hero-slide" data-bg="linear-gradient(155deg,#22201d,#131210 55%,#0d0c0b)" style="background:linear-gradient(155deg,#22201d,#131210 55%,#0d0c0b);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="4 of 5: Beef Seekh Kebab" aria-hidden="true">
         <div class="hero-stage">
           <div class="hero-glow" aria-hidden="true"></div>
           <p class="hero-num" aria-hidden="true"><b>04</b>Kebab</p>
@@ -1037,7 +1223,7 @@ dialog::backdrop{background:rgba(0,0,0,.78)}
         </div>
       </article>
 
-      <article class="hero-slide" data-bg="linear-gradient(155deg,#2e1c04,#170f04 55%,#0a0703)" style="background:linear-gradient(155deg,#2e1c04,#170f04 55%,#0a0703);--acc:#9a6a1c" role="group" aria-roledescription="slide" aria-label="5 of 5: Sindhi Chicken Biryani" aria-hidden="true">
+      <article class="hero-slide" data-bg="linear-gradient(155deg,#24211c,#15130f 55%,#0f0e0c)" style="background:linear-gradient(155deg,#24211c,#15130f 55%,#0f0e0c);--acc:#7a5c0e" role="group" aria-roledescription="slide" aria-label="5 of 5: Sindhi Chicken Biryani" aria-hidden="true">
         <div class="hero-stage">
           <div class="hero-glow" aria-hidden="true"></div>
           <p class="hero-num" aria-hidden="true"><b>05</b>Biryani</p>
@@ -2142,7 +2328,7 @@ var SAMPLE_REVIEWS = [
   {name:"Hira A.", rating:4, recipe:"", text:"Idea: please add more lunchbox ideas with paratha rolls — my kids love taking them to school! (Sample review)", sample:true, when:"Sample review"}
 ];
 var sessionReviews = [];
-var AVATAR_COLORS = ["#e63329","#1aa6b7","#58b368","#ef6aa5","#dd8f00","#7c5cd6"];
+var AVATAR_COLORS = ["#c9a227","#a8851f","#e0bd4e","#8f6f16","#d4af37","#b28e24"];
 var reviewGrid = document.getElementById("reviewGrid");
 var starInput = document.getElementById("starInput");
 var selectedRating = 0;
