@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Little Bites Kids — 44 easy, fun and healthy recipes for kids: quick breakfasts, lunchbox ideas, snacks, desserts and drinks, plus mild kid-friendly Indian &amp; Pakistani favourites — and a Grown-Ups Corner (Adult) with 54 full-flavour Continental, Chinese and Desi recipes, pizzas and ramen noodles, plus grown-up drinks, desserts and snacks for teens and adults.">
 <meta name="keywords" content="kids recipes, easy recipes for kids, healthy kids snacks, kids breakfast ideas, lunchbox ideas, Little Bites Kids">
 <link rel="canonical" href="https://littlebiteskids.dpdns.org/">
@@ -24,13 +24,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#2b2b2b; --muted:#6b6b6b; --orange:#f6a609; --orange-d:#dd8f00;
-  --red:#e63329; --teal:#1aa6b7; --green:#58b368; --pink:#ef6aa5;
-  --band:#f6f6f6; --line:#e7e7e7; --card:#fff;
+  --ink:#f5ead3; --muted:#b8a88f; --orange:#f6a609; --orange-d:#e8b04b;
+  --red:#ff5a4e; --teal:#3ec6d8; --green:#7ed492; --pink:#f28ab8;
+  --band:#14100c; --line:#2e2a22; --card:#171310;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:#fff;
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:#0a0705;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
@@ -528,6 +529,179 @@ dialog::backdrop{background:rgba(30,20,5,.55)}
   html{scroll-behavior:auto}
   .card .thumb img,.toast{transition:none}
 }
+
+/* ============================================================
+   FULL BLACK CINEMATIC THEME — entire site
+   Near-black everywhere, cream text, warm amber accents.
+   ============================================================ */
+html{color-scheme:dark}
+body{background:#0a0705;color:#f5ead3}
+::selection{background:#f6a609;color:#0a0705}
+h1,h2,h3,h4{color:#f5ead3}
+p{color:inherit}
+
+/* header / nav */
+.topbar{background:#050403;color:#b8a88f;border-bottom:1px solid #1e1a15}
+.topbar a{color:#8a7f6a}
+.topbar a.active{color:#f5ead3}
+.navbar{background:#0d0a07;box-shadow:0 1px 0 #2e2a22}
+.logo-ring{background:#171310}
+.brand-name{color:#f5ead3}
+.brand-name small{color:#b8a88f}
+.navlinks{background:#0d0a07;box-shadow:0 14px 24px rgba(0,0,0,.6)}
+.navlinks button{color:#e8dcc2}
+.navlinks button:hover{color:#e8b04b}
+.navlinks button.on{color:#e8b04b;background:#2a1f0d}
+.icon-btn{color:#cbbfa5}
+.icon-btn:hover{background:#221c14;color:#e8b04b}
+.grown-nav-btn{background:#1e1a15;color:#f5ead3;border:1px solid #2e2a22}
+.grown-nav-btn:hover{background:#e63329}
+.reviews-nav-link,.contact-link,.ig-link{color:#e8dcc2}
+.reviews-nav-link:hover,.contact-link:hover{color:#e8b04b;background:#221c14}
+.ig-link:hover{color:#f28ab8;background:#22141c}
+
+/* profile / intro */
+.profile{background:#0a0705}
+.profile-card{background:#171310;box-shadow:0 8px 28px rgba(0,0,0,.55);border:1px solid #2e2a22}
+.profile-card .inner{background:#0d0a07}
+.big-ring{background:#0d0a07;color:#f5ead3}
+.profile-text p{color:#d8cbb0}
+.profile-text .tag{color:#ff5a4e}
+.stats span{background:#171310;border-color:#2e2a22;color:#d8cbb0}
+.stats b{color:#e8b04b}
+.sharebar span{color:#d8cbb0}
+.share-btn.copy{background:#2a241c}
+.share-btn:hover{filter:brightness(1.12)}
+
+/* grown promo */
+.grown-promo{background:#0d0a07;color:#f5ead3;border-top:1px solid #2e2a22;border-bottom:1px solid #2e2a22}
+.grown-promo p{color:#b8a88f}
+
+/* search + chips */
+.searchbox input{background:#171310;color:#f5ead3;border-color:#3a332a}
+.searchbox input::placeholder{color:#8a7f6a}
+.searchbox input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(246,166,9,.25)}
+.searchbox svg{color:var(--orange)}
+.chips button{border-color:#3a332a;background:#171310;color:#d8cbb0}
+.chips button:hover{border-color:var(--orange);color:#f5ead3}
+.chips button.on{background:var(--orange);border-color:var(--orange);color:#0a0705}
+.chips button.on .heart{color:#0a0705}
+.count{color:#b8a88f}
+
+/* recipe cards */
+.card{background:#171310;border-color:#2e2a22;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.card:hover{box-shadow:0 12px 30px rgba(0,0,0,.65);border-color:#3a332a}
+.card .thumb{background:#221c14}
+.card h3{color:#f5ead3}
+.card .meta{color:#b8a88f}
+.card .meta .cat{color:#3ec6d8}
+.badge{background:#171310;color:#f5ead3}
+.empty{border-color:#3a332a;background:#0d0a07;color:#f5ead3}
+.empty p{color:#b8a88f}
+.loadmore{background:var(--orange);color:#0a0705}
+.loadmore:hover{background:#e8b04b}
+
+/* category + grown heads */
+.cat-head{background:#171310;border-color:#3a2f1e;color:#f5ead3}
+.cat-head p{color:#b8a88f}
+.back-btn{background:#0d0a07;color:#e8b04b;border-color:var(--orange)}
+.back-btn:hover{background:#2a1f0d}
+.grown-head{background:#171310;color:#f5ead3;border:1px solid #2e2a22}
+.grown-head p{color:#b8a88f}
+.grown-head .back-btn{border-color:#f5ead3;color:#f5ead3;background:transparent}
+.grown-head .back-btn:hover{background:#221c14}
+
+/* reviews */
+.reviews-head{background:#171310;border-color:#3a2f1e;color:#f5ead3}
+.reviews-head p{color:#b8a88f}
+.summary-card{background:#171310;border-color:#2e2a22;color:#f5ead3}
+.summary-card .big small,.summary-card .sub{color:#b8a88f}
+.stars{color:var(--orange)}
+.stars .off{color:#3a332a}
+.reviews-wall-head p{color:#b8a88f}
+.review-card{background:#171310;border-color:#2e2a22;color:#f5ead3}
+.review-card.yours{border-color:var(--orange);background:#221a0d}
+.review-card .rc-name{color:#f5ead3}
+.review-card .rc-recipe{color:#3ec6d8}
+.review-card .rc-text{color:#d8cbb0}
+.review-card .rc-date{color:#8a7f6a}
+.sample-tag{background:#13202e;color:#7db8f0;border-color:#24405c}
+.review-form{background:#171310;border-color:#2e2a22;color:#f5ead3}
+.review-form>p{color:#b8a88f}
+.review-form h3{color:#f5ead3}
+.star-input button{color:#3a332a}
+.star-input button.on{color:var(--orange)}
+.star-input button:focus-visible{outline-color:rgba(246,166,9,.4)}
+.star-input .rating-word{color:#b8a88f}
+.reviews-promo{background:#0d0a07;border-top-color:#2e2a22;border-bottom-color:#2e2a22;color:#f5ead3}
+.reviews-promo p{color:#b8a88f}
+
+/* ads — keep slots, dark surround only */
+.ad-slot{background:#0a0705}
+.ad-slot .ad-label{color:#6f6450}
+.ad-mid{background:#0d0a07;border-top-color:#2e2a22}
+.ad-top{border-bottom-color:#2e2a22}
+
+/* featured / why / about */
+.featured-head p{color:#b8a88f}
+.why{background:#0d0a07;border-top-color:#2e2a22;border-bottom-color:#2e2a22;color:#f5ead3}
+.why p{color:#b8a88f}
+.about{background:#0a0705;color:#f5ead3}
+.about p{color:#d8cbb0}
+
+/* contact */
+.contact{background:#0a0705;color:#f5ead3}
+.contact-head p{color:#b8a88f}
+.contact-card{background:#171310;border-color:#2e2a22;color:#f5ead3}
+.contact-card p{color:#b8a88f}
+.contact-card a{color:#e8b04b}
+.contact-form{background:#171310;border-color:#2e2a22;color:#f5ead3}
+.contact-form>p{color:#b8a88f}
+.contact-form h3,.contact-card h3{color:#f5ead3}
+.field label{color:#f5ead3}
+.field input,.field select,.field textarea{background:#0f0c09;color:#f5ead3;border-color:#3a332a;color-scheme:dark}
+.field input::placeholder,.field textarea::placeholder{color:#8a7f6a}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(246,166,9,.25)}
+.form-note{color:#8a7f6a}
+.review-submit,.contact-submit{background:var(--orange);color:#0a0705}
+.review-submit:hover,.contact-submit:hover{background:#e8b04b}
+
+/* footer */
+footer{background:#050403;color:#d8cbb0;border-top:1px solid #2e2a22}
+footer h4{color:#f5ead3}
+footer p{color:#b8a88f}
+.foot-ring{background:#171310;color:#f5ead3}
+.foot-links button,.foot-links a{color:#d8cbb0}
+.foot-links button:hover,.foot-links a:hover{color:#e8b04b}
+.foot-social a{background:#221c14;color:#f5ead3;border:1px solid #2e2a22}
+.foot-social a:hover{background:#dd8f00;color:#0a0705}
+.copyright{background:#000;color:#b8a88f;border-top:1px solid #2e2a22}
+.copyright b{color:#e8b04b}
+
+/* recipe dialog / modal */
+dialog{background:#171310;color:#f5ead3;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(0,0,0,.78)}
+.modal-close{background:rgba(23,19,16,.94);color:#f5ead3;border:1px solid #3a332a}
+.modal-fav{background:rgba(23,19,16,.94);color:#f5ead3;border:1px solid #3a332a}
+.modal-fav .heart{color:#6f6450}
+.modal-body .intro{color:#b8a88f}
+.meta-row div{background:#0d0a07;border:1px solid #2e2a22}
+.meta-row b{color:#f5ead3}
+.meta-row span{color:#b8a88f}
+.scaler button{background:#0d0a07;color:#e8b04b;border-color:var(--orange)}
+.ingredients li{color:#e8dcc2}
+.ingredients b{color:#e8b04b}
+.steps li{color:#e8dcc2}
+.tip{background:#14200f;color:#cfe8c0;border:1px solid #2a3d1e}
+.tip b{color:#7ed492}
+.btn.ghost{background:transparent;color:#e8b04b;border-color:var(--orange)}
+.btn.ghost:hover{background:#2a1f0d}
+.btn.primary{color:#0a0705}
+.toast{background:#f5ead3;color:#0a0705;border:1px solid #e8b04b}
+
+/* spices section already dark — keep seamless */
+.spices{background:#0a0705}
+
 </style>
 </head>
 <body>
@@ -702,7 +876,7 @@ dialog::backdrop{background:rgba(30,20,5,.55)}
     <div class="profile-card" aria-hidden="true">
       <div class="inner">
         <div class="big-ring">
-          <svg class="face" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f6a609" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" stroke="#e7e7e7"/><circle cx="10" cy="10.6" r=".4" fill="#2b2b2b" stroke="#2b2b2b"/><circle cx="14" cy="10.6" r=".4" fill="#2b2b2b" stroke="#2b2b2b"/><path d="M9.4 13.4c.7.9 1.6 1.3 2.6 1.3s1.9-.4 2.6-1.3" stroke="#e63329"/></svg>
+          <svg class="face" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f6a609" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5" stroke="#3a332a"/><circle cx="10" cy="10.6" r=".4" fill="#f5ead3" stroke="#f5ead3"/><circle cx="14" cy="10.6" r=".4" fill="#f5ead3" stroke="#f5ead3"/><path d="M9.4 13.4c.7.9 1.6 1.3 2.6 1.3s1.9-.4 2.6-1.3" stroke="#e63329"/></svg>
           <b>little bites</b>
           <span class="kids"><span class="k1">k</span><span class="k2">i</span><span class="k3">d</span><span class="k4">s</span></span>
         </div>
