@@ -306,6 +306,22 @@ body.grownview .banner,body.grownview .profile,body.grownview .featured,body.gro
 .grown-badge{position:absolute;top:9px;right:9px;background:var(--red);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
 @media (max-width:640px){ .grown-promo .go{margin-left:0;width:100%} .grown-nav-btn{padding:9px 12px;font-size:13.5px} }
 
+/* ---------- kids recipes page (#kids) ---------- */
+.kids-nav-btn{flex:none;background:#262626;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px}
+.kids-nav-btn:hover{background:var(--orange);color:#241a02}
+.kids-nav-btn.on{background:var(--orange);color:#241a02}
+#kids{display:none;padding:44px 0 30px;scroll-margin-top:76px}
+@media (max-width:820px){ #kids{scroll-margin-top:134px} }
+body.kidsview #kids{display:block}
+body.kidsview #heroCarousel,body.kidsview .spices,body.kidsview .banner,body.kidsview .profile,body.kidsview .featured,body.kidsview #recipes,body.kidsview #grownups,body.kidsview #fastfood,body.kidsview #winter,body.kidsview #blog,body.kidsview #reviews,body.kidsview .why,body.kidsview .about,body.kidsview .grown-promo,body.kidsview .fast-promo,body.kidsview .winter-promo,body.kidsview .blog-promo,body.kidsview .reviews-promo,body.kidsview .cine-promo,body.kidsview .ad-home{display:none}
+.kids-head{background:#262626;color:#fff;border-radius:16px;padding:26px;margin-bottom:24px}
+.kids-head h2{font-family:"Baloo 2",cursive;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.kids-head h2 em{font-style:normal;color:var(--orange)}
+.kids-head p{margin:0;color:#d8d8d8;line-height:1.6;font-size:16px;max-width:680px}
+.kids-head .back-btn{border-color:#fff;color:#fff;background:transparent}
+.kids-head .back-btn:hover{background:#3a3a3a}
+@media (max-width:640px){ .kids-nav-btn{padding:9px 12px;font-size:13.5px} }
+
 /* ---------- reviews page ---------- */
 .reviews-nav-link{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#3d3d3d;text-decoration:none;padding:10px 13px;border-radius:999px;font-size:15.5px;white-space:nowrap}
 .reviews-nav-link:hover{color:var(--orange-d);background:#fff4dd}
@@ -1424,6 +1440,7 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
     </button>
     <nav class="navlinks" id="navlinks" aria-label="Recipe categories"></nav>
     <a class="home-nav-btn on" id="homeNavBtn" href="#home" data-home-link aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>Home</a>
+    <button type="button" class="kids-nav-btn" id="kidsNavBtn">Kids</button>
     <button type="button" class="grown-nav-btn" id="grownNavBtn">Grown-Ups Adult</button>
     <button type="button" class="fast-nav-btn" id="fastNavBtn">Fast Food</button>
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter Collection</button>
@@ -1770,6 +1787,25 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
 <section class="ad-slot ad-home" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
   <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+</section>
+
+<section class="wrap" id="kids" aria-labelledby="kidsTitle">
+  <div class="kids-head">
+    <button type="button" class="back-btn" id="kidsBack">← Home</button>
+    <h2 id="kidsTitle">Kids <em>Recipes</em></h2>
+    <p>All 54 Little Bites Kids recipes in one place — easy breakfasts, lunchbox heroes, after-school snacks, sweet desserts, refreshing drinks and mild Pakistani &amp; Indian favourites. Everything is 100% halal, kid-approved and simple enough for small helpers to join in. Tap any card for ingredients, steps and a serving scaler.</p>
+  </div>
+  <div class="recipes-head">
+    <h2 style="font-family:'Baloo 2',cursive;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Kids <em style="font-style:normal;color:var(--orange)">Recipes</em></h2>
+    <div class="searchbox">
+      <input id="kidsSearch" type="search" placeholder="Search kids recipes…" aria-label="Search kids recipes" autocomplete="off">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    </div>
+  </div>
+  <div class="chips" id="kidsChips" role="group" aria-label="Filter kids recipes by category"></div>
+  <p class="count" id="kidsCount" aria-live="polite"></p>
+  <div class="grid" id="kidsGrid"></div>
+  <button class="loadmore" id="kidsLoadMore" style="display:none">LOAD MORE</button>
 </section>
 
 <section class="wrap" id="grownups" aria-labelledby="grownTitle">
@@ -2175,6 +2211,7 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
         <h4>Explore</h4>
         <ul class="foot-links">
           <li><a href="#home" data-home-link>Home</a></li>
+          <li><a href="#kids" data-kids-link>Kids Recipes</a></li>
           <li><a href="#recipes">All Recipes</a></li>
           <li><a href="#grownups" data-grown-link>Grown-Ups Corner Adult</a></li>
           <li><a href="#fastfood" data-fast-link>Fast Food</a></li>
@@ -2973,6 +3010,7 @@ function toggleFav(id){
   render();
   if(document.body.classList.contains("fastview") && typeof renderFast==="function") renderFast();
   if(document.body.classList.contains("winterview") && typeof renderWinter==="function") renderWinter();
+  if(document.body.classList.contains("kidsview") && typeof renderKids==="function") renderKids();
   if(current && current.id===id) fillDialog();
 }
 
@@ -3069,6 +3107,8 @@ function showCategory(cat){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb9=document.getElementById("winterNavBtn"); if(wb9) wb9.classList.remove("on");
@@ -3082,6 +3122,8 @@ function showHome(fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb=document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
@@ -3100,7 +3142,7 @@ function syncHomeBtn(){
   var inSection = document.body.classList.contains("grownview") || document.body.classList.contains("fastview")
     || document.body.classList.contains("winterview") || document.body.classList.contains("blogview")
     || document.body.classList.contains("reviewview") || document.body.classList.contains("catview")
-    || document.body.classList.contains("cinematicview");
+    || document.body.classList.contains("cinematicview") || document.body.classList.contains("kidsview");
   hb.classList.toggle("on", !inSection);
   if(inSection){ hb.removeAttribute("aria-current"); } else { hb.setAttribute("aria-current","page"); }
 }
@@ -3112,6 +3154,10 @@ function syncFromHash(){
   var h = location.hash.replace("#","");
   if(h==="cinematic"){
     if(typeof showCinematic==="function") showCinematic(true);
+    return;
+  }
+  if(h==="kids"){
+    if(typeof showKids==="function") showKids("All", true);
     return;
   }
   if(h==="blog" || h.indexOf("blog/")===0){
@@ -3129,6 +3175,7 @@ function syncFromHash(){
   if(document.body.classList.contains("blogview")){ document.body.classList.remove("blogview"); var bl0=document.getElementById("blogNavBtn"); if(bl0) bl0.classList.remove("on"); }
   if(document.body.classList.contains("winterview")){ document.body.classList.remove("winterview"); var wb0=document.getElementById("winterNavBtn"); if(wb0) wb0.classList.remove("on"); }
   if(document.body.classList.contains("reviewview")){ document.body.classList.remove("reviewview"); }
+  if(document.body.classList.contains("kidsview")){ document.body.classList.remove("kidsview"); var kb0=document.getElementById("kidsNavBtn"); if(kb0) kb0.classList.remove("on"); }
   if(h==="fastfood" || FAST_SLUG_CATS[h]){
     showFast(h==="fastfood" ? "All Fast Food" : FAST_SLUG_CATS[h], true);
     return;
@@ -3233,6 +3280,8 @@ function showGrown(cat, fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var bl3=document.getElementById("blogNavBtn"); if(bl3) bl3.classList.remove("on");
   var wb3=document.getElementById("winterNavBtn"); if(wb3) wb3.classList.remove("on");
   var fb3=document.getElementById("fastNavBtn"); if(fb3) fb3.classList.remove("on");
@@ -3267,6 +3316,93 @@ document.addEventListener("click",function(e){
   if(gc){ showGrown(gc.getAttribute("data-grown-cat")); return; }
   var gl = e.target.closest("[data-grown-link]");
   if(gl){ e.preventDefault(); showGrown("All Grown-Ups"); navEl.classList.remove("open"); }
+});
+
+/* ===== Kids view (#kids — all 54 kids recipes on their own page) ===== */
+var kidsState = { cat:"All", query:"", shown:8 };
+var kidsGrid = document.getElementById("kidsGrid");
+var kidsChipsEl = document.getElementById("kidsChips");
+var kidsCountEl = document.getElementById("kidsCount");
+var kidsSearchEl = document.getElementById("kidsSearch");
+var kidsLoadBtn = document.getElementById("kidsLoadMore");
+function kidsFiltered(){
+  var q = kidsState.query.trim().toLowerCase();
+  return RECIPES.filter(function(r){
+    if(kidsState.cat==="Favourites" && !state.favs[r.id]) return false;
+    if(kidsState.cat!=="All" && kidsState.cat!=="Favourites" && r.cat!==kidsState.cat) return false;
+    if(q && (r.title+" "+r.cat+" "+r.intro).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+}
+function renderKids(){
+  kidsChipsEl.innerHTML = CATEGORIES.map(function(c){
+    var label = c==="Favourites" ? '<span class="heart">♥</span> Favourites' : c;
+    return '<button type="button" data-kids-cat="'+esc(c)+'" class="'+(kidsState.cat===c?"on":"")+'" aria-pressed="'+(kidsState.cat===c)+'">'+label+'</button>';
+  }).join("");
+  var list = kidsFiltered();
+  var kVisible = list.slice(0, kidsState.shown);
+  if(!list.length){
+    kidsGrid.innerHTML = '<div class="empty"><h3>'+(kidsState.cat==="Favourites" && !kidsState.query ? "No favourites yet" : "No recipes found")+'</h3>'+
+      '<p>'+(kidsState.cat==="Favourites" && !kidsState.query ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like 'pancakes', 'mango' or 'chocolate'.")+'</p></div>';
+  } else {
+    kidsGrid.innerHTML = kVisible.map(function(r){
+      var fav = !!state.favs[r.id];
+      return '<article class="card" data-open="'+r.id+'" tabindex="0" role="button" aria-label="Open recipe: '+esc(r.title)+'">'+
+        '<div class="thumb"><img src="'+r.img+'" alt="'+esc(r.alt)+'" loading="lazy" decoding="async" width="600" height="450">'+
+        '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
+        '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
+        '<div class="body"><h3>'+esc(r.title)+'</h3>'+
+        '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>Age '+esc(r.age)+'</span></div></div></article>';
+    }).join("");
+  }
+  kidsCountEl.textContent = list.length ? ("Showing "+kVisible.length+" of "+list.length+" kids recipe"+(list.length===1?"":"s")+(kidsState.cat!=="All"?" in "+kidsState.cat:"")) : "";
+  if(kidsLoadBtn) kidsLoadBtn.style.display = (kidsState.shown < list.length) ? "block" : "none";
+  document.title = "Kids Recipes — Breakfast, Lunchbox Ideas, Snacks, Desserts & Drinks — Little Bites Kids";
+}
+function showKids(cat, fromHash){
+  if(cat && cat!==kidsState.cat){ kidsState.cat = cat; kidsState.shown = 8; }
+  else if(cat){ kidsState.cat = cat; }
+  document.body.classList.remove("catview");
+  document.body.classList.remove("grownview");
+  document.body.classList.remove("reviewview");
+  document.body.classList.remove("fastview");
+  document.body.classList.remove("winterview");
+  document.body.classList.remove("blogview");
+  var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
+  var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
+  var wb=document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
+  var bl=document.getElementById("blogNavBtn"); if(bl) bl.classList.remove("on");
+  document.body.classList.add("kidsview");
+  document.getElementById("kidsNavBtn").classList.add("on");
+  renderKids();
+  if(!fromHash && location.hash !== "#kids"){
+    try{ history.pushState(null,"","#kids"); }
+    catch(e){ try{ location.hash = "kids"; }catch(e2){} }
+  }
+  document.getElementById("kids").scrollIntoView({behavior:"smooth"});
+}
+window.showKids = showKids;
+document.getElementById("kidsNavBtn").addEventListener("click",function(){ showKids("All"); });
+document.getElementById("kidsBack").addEventListener("click",function(){ showHome(false); });
+var kidsSearchTimer;
+kidsSearchEl.addEventListener("input",function(){ clearTimeout(kidsSearchTimer); kidsSearchTimer = setTimeout(function(){ kidsState.query = kidsSearchEl.value; kidsState.shown = 8; renderKids(); },140); });
+if(kidsLoadBtn) kidsLoadBtn.addEventListener("click",function(){ kidsState.shown += 12; renderKids(); });
+kidsGrid.addEventListener("click",function(e){
+  var favBtn = e.target.closest("[data-fav]");
+  if(favBtn){ e.stopPropagation(); toggleFav(favBtn.getAttribute("data-fav")); renderKids(); return; }
+  var card = e.target.closest("[data-open]");
+  if(card) openRecipe(card.getAttribute("data-open"));
+});
+kidsGrid.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ") && e.target.hasAttribute("data-open")){
+    e.preventDefault(); openRecipe(e.target.getAttribute("data-open"));
+  }
+});
+document.addEventListener("click",function(e){
+  var kc = e.target.closest("[data-kids-cat]");
+  if(kc){ showKids(kc.getAttribute("data-kids-cat")); return; }
+  var kl = e.target.closest("[data-kids-link]");
+  if(kl){ e.preventDefault(); showKids("All"); navEl.classList.remove("open"); }
 });
 
 /* ===== Fast Food view ===== */
@@ -3321,6 +3457,8 @@ function showFast(cat, fromHash){
   document.body.classList.remove("reviewview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var bl5=document.getElementById("blogNavBtn"); if(bl5) bl5.classList.remove("on");
   var wb5=document.getElementById("winterNavBtn"); if(wb5) wb5.classList.remove("on");
   var gb5=document.getElementById("grownNavBtn"); if(gb5) gb5.classList.remove("on");
@@ -3410,6 +3548,8 @@ function showWinter(fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("reviewview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var blw=document.getElementById("blogNavBtn"); if(blw) blw.classList.remove("on");
   var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
@@ -3603,6 +3743,8 @@ function showBlog(slug, fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("reviewview");
+  document.body.classList.remove("kidsview");
+  var knb=document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb=document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
@@ -3743,6 +3885,8 @@ function showReviews(fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb = document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var blr = document.getElementById("blogNavBtn"); if(blr) blr.classList.remove("on");
   var wb4 = document.getElementById("winterNavBtn"); if(wb4) wb4.classList.remove("on");
   var gb = document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
@@ -3840,6 +3984,7 @@ if(featuredGrid){
 render();
 (function(){
   var h = location.hash.replace("#","");
+  if(h==="kids"){ showKids("All", true); return; }
   if(h==="blog" || h.indexOf("blog/")===0){ showBlog(h.indexOf("blog/")===0 ? h.slice(5) : null, true); return; }
   if(h==="reviews"){ showReviews(true); return; }
   if(h==="winter"){ showWinter(true); return; }
@@ -4266,6 +4411,8 @@ function showCinematic(fromHash){
   document.body.classList.remove("fastview");
   document.body.classList.remove("winterview");
   document.body.classList.remove("blogview");
+  document.body.classList.remove("kidsview");
+  var knb = document.getElementById("kidsNavBtn"); if(knb) knb.classList.remove("on");
   var gb = document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
   var fb = document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb = document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
@@ -4301,10 +4448,10 @@ if(cineEl){
     if(e.target.closest("#cineKidsBtn")){
       e.preventDefault();
       exitCinematic();
-      if(typeof showCategory === "function") showCategory("All");
+      if(typeof showKids === "function") showKids("All");
       return;
     }
-    if(e.target.closest("[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link]")){
+    if(e.target.closest("[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-kids-link]")){
       exitCinematic();
     }
   });
@@ -4313,7 +4460,7 @@ if(cineEl){
 document.addEventListener("click", function(e){
   if(!document.body.classList.contains("cinematicview")) return;
   if(e.target.closest("#cinematic")) return;
-  if(e.target.closest("[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-reviews-link],[data-cat],[data-cat-link],#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#searchJump,.brand")){
+  if(e.target.closest("[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-kids-link],[data-reviews-link],[data-cat],[data-cat-link],#kidsNavBtn,#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#searchJump,.brand")){
     exitCinematic();
   }
 });
@@ -4323,9 +4470,18 @@ document.addEventListener("click", function(e){
   var cl = e.target.closest("[data-cine-link]");
   if(cl){ e.preventDefault(); showCinematic(false); var nv = document.getElementById("navlinks"); if(nv) nv.classList.remove("open"); }
 });
+/* The root URL (no hash) is this cinematic landing too: opening the site
+   shows this view first, and "Enter Site" moves on to #home. Direct section
+   hashes (#home, #grownups, #fastfood, #blog, #winter, #reviews, …) still
+   open their own views. Only ?s=/?q= search links skip the landing, so they
+   keep landing on the recipe results as before. */
+function cineHasSearch(){
+  try{ var p = new URLSearchParams(location.search); return !!(p.get("s") || p.get("q")); }
+  catch(e){ return false; }
+}
 function cineHashSync(){
   var h = location.hash.replace("#", "");
-  if(h === "cinematic"){ showCinematic(true); }
+  if(h === "cinematic" || (h === "" && !cineHasSearch())){ showCinematic(true); }
   else if(document.body.classList.contains("cinematicview")){ exitCinematic(); }
 }
 window.addEventListener("hashchange", cineHashSync);
@@ -4333,7 +4489,8 @@ window.addEventListener("popstate", cineHashSync);
 document.addEventListener("visibilitychange", function(){
   if(document.hidden) cineStop(); else cineStart();
 });
-if(location.hash.replace("#", "") === "cinematic") showCinematic(true);
+var cineStartHash = location.hash.replace("#", "");
+if(cineStartHash === "cinematic" || (cineStartHash === "" && !cineHasSearch())) showCinematic(true);
 </script>
 
 </body>
