@@ -312,7 +312,7 @@ body.grownview .banner,body.grownview .profile,body.grownview .featured,body.gro
 .reviews-nav-link .star{color:var(--orange);font-size:17px;line-height:1}
 #reviews{display:none;padding:44px 0 56px}
 body.reviewview #reviews{display:block}
-body.reviewview .banner,body.reviewview .profile,body.reviewview .featured,body.reviewview #recipes,body.reviewview #grownups,body.reviewview .why,body.reviewview .about,body.reviewview .grown-promo,body.reviewview .reviews-promo,body.reviewview .ad-slot,body.reviewview .contact{display:none}
+body.reviewview .banner,body.reviewview .profile,body.reviewview .featured,body.reviewview #recipes,body.reviewview #grownups,body.reviewview .why,body.reviewview .about,body.reviewview .grown-promo,body.reviewview .reviews-promo,body.reviewview .contact{display:none}
 body.reviewview .grown-nav-btn.on{background:#262626}
 .reviews-head{background:#fff8ec;border:1.5px solid #f3e3c2;border-radius:16px;padding:26px;margin-bottom:24px}
 .reviews-head h2{font-family:"Baloo 2",cursive;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
@@ -377,6 +377,11 @@ body.catview .reviews-promo,body.grownview .reviews-promo{display:none}
   .ad-top{padding:16px 12px 6px}
   .ad-box-300{max-width:calc(100vw - 32px)}
 }
+/* Six ad placements total — one per area (Home, Adult, Fast Food, Winter, Blog, Reviews).
+   In-section slots live inside their page section, so they only appear in that view;
+   the Home slot is hidden in the other views so each view shows exactly one slot. */
+.ad-inpage{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:24px 16px 14px}
+body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blogview .ad-home,body.reviewview .ad-home{display:none}
 
 /* ---------- featured / about / share ---------- */
 .featured{padding:38px 0 6px}
@@ -1258,6 +1263,12 @@ html[dir="rtl"] .searchbox{margin-left:0;margin-right:auto}
 .blog-nav-btn{flex:none;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px}
 .blog-nav-btn:hover{background:var(--gold-deep);color:#000}
 .blog-nav-btn.on{background:var(--gold);color:#000;border-color:var(--gold-bright)}
+/* ---------- home nav button (always visible, incl. phones) ---------- */
+.home-nav-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;text-decoration:none}
+.home-nav-btn svg{flex:none}
+.home-nav-btn:hover{background:var(--gold-deep);color:#000}
+.home-nav-btn.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;border-color:var(--gold-bright)}
+@media (max-width:640px){ .home-nav-btn{padding:9px 12px;font-size:13.5px} }
 .blog-promo{background:#000;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
 .blog-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
 .blog-promo h2{font-family:"Baloo 2",cursive;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
@@ -1325,6 +1336,7 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6a609" stroke-width="2.6" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h18"/></svg>
     </button>
     <nav class="navlinks" id="navlinks" aria-label="Recipe categories"></nav>
+    <a class="home-nav-btn on" id="homeNavBtn" href="#home" data-home-link aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>Home</a>
     <button type="button" class="grown-nav-btn" id="grownNavBtn">Grown-Ups Adult</button>
     <button type="button" class="fast-nav-btn" id="fastNavBtn">Fast Food</button>
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter Collection</button>
@@ -1574,7 +1586,7 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
   </div>
 </section>
 
-<section class="ad-slot ad-top" aria-label="Advertisement">
+<section class="ad-slot ad-top ad-home" aria-label="Advertisement">
   <span class="ad-label">Advertisement</span>
   <div class="ad-center ad-banner-top" id="topAdSlot"><div class="ad-lazy" data-ad="top" style="width:100%;height:100%"></div></div>
 </section>
@@ -1756,6 +1768,10 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
   <p class="count" id="grownCount" aria-live="polite"></p>
   <div class="grid" id="grownGrid"></div>
   <button class="loadmore" id="grownLoadMore" style="display:none">LOAD MORE</button>
+  <section class="ad-slot ad-inpage" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+  </section>
 </section>
 
 <section class="wrap" id="fastfood" aria-labelledby="fastTitle">
@@ -1775,6 +1791,10 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
   <p class="count" id="fastCount" aria-live="polite"></p>
   <div class="grid" id="fastGrid"></div>
   <button class="loadmore" id="fastLoadMore" style="display:none">LOAD MORE</button>
+  <section class="ad-slot ad-inpage" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-center ad-banner-top"><div class="ad-lazy" data-ad="top" style="width:100%;height:100%"></div></div>
+  </section>
 </section>
 
 <section class="wrap" id="winter" aria-labelledby="winterTitle">
@@ -1784,6 +1804,10 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
     <p>Six cosy dishes built around December produce — red carrots, fresh peas, spinach &amp; saag, cauliflower, oranges and guava. Every dish comes in two versions: a mild, age-appropriate one for kids and a separate full-flavour one for grown-ups, each with its own ingredients and steps. Everything is 100% halal and alcohol-free — made for slow winter weekends when the whole family is home.</p>
   </div>
   <div id="winterList"></div>
+  <section class="ad-slot ad-inpage" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+  </section>
 </section>
 
 <section class="wrap" id="blog" aria-labelledby="blogTitle">
@@ -1798,6 +1822,10 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
   <div id="blogArticleView" hidden>
     <article class="blog-article" id="blogArticle" aria-labelledby="blogArticleTitle"></article>
   </div>
+  <section class="ad-slot ad-inpage" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-native"><div class="ad-lazy" data-ad="native" style="width:100%;min-height:180px"></div></div>
+  </section>
 </section>
 <noscript>
 <section class="wrap" style="padding:28px 20px 40px" aria-label="Little Bites Kids blog posts">
@@ -1864,11 +1892,10 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
       <p class="form-note">Your review shows on this page instantly. Tapping post also opens your email app with the review addressed to us — press send there so we receive it too.</p>
     </form>
   </div>
-</section>
-
-<section class="ad-slot ad-mid" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+  <section class="ad-slot ad-inpage" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+  </section>
 </section>
 
 <section class="why" id="why">
@@ -1903,11 +1930,6 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
       <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flittlebiteskids.dpdns.org" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
-</section>
-
-<section class="ad-slot ad-native-wrap" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <div class="ad-native"><div class="ad-lazy" data-ad="native" style="width:100%;min-height:180px"></div></div>
 </section>
 
 <section class="reviews-promo" aria-labelledby="reviewsPromoTitle">
@@ -2005,7 +2027,7 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
       <div>
         <h4>Explore</h4>
         <ul class="foot-links">
-          <li><a href="#top">Home</a></li>
+          <li><a href="#home" data-home-link>Home</a></li>
           <li><a href="#recipes">All Recipes</a></li>
           <li><a href="#grownups" data-grown-link>Grown-Ups Corner Adult</a></li>
           <li><a href="#fastfood" data-fast-link>Fast Food</a></li>
@@ -2907,6 +2929,37 @@ function showCategory(cat){
   setCat(cat); render(); syncHash();
   document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
 }
+function showHome(fromHash){
+  document.body.classList.remove("grownview");
+  document.body.classList.remove("reviewview");
+  document.body.classList.remove("fastview");
+  document.body.classList.remove("winterview");
+  document.body.classList.remove("blogview");
+  var gb=document.getElementById("grownNavBtn"); if(gb) gb.classList.remove("on");
+  var fb=document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
+  var wb=document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
+  var bl=document.getElementById("blogNavBtn"); if(bl) bl.classList.remove("on");
+  if(state.cat!=="All"){ setCat("All"); }
+  render();
+  if(!fromHash && location.hash !== "#home"){
+    try{ history.pushState(null,"","#home"); }
+    catch(e){ try{ location.hash = "home"; }catch(e2){} }
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+/* Home button active state: on whenever no section/category view is active */
+function syncHomeBtn(){
+  var hb = document.getElementById("homeNavBtn"); if(!hb) return;
+  var inSection = document.body.classList.contains("grownview") || document.body.classList.contains("fastview")
+    || document.body.classList.contains("winterview") || document.body.classList.contains("blogview")
+    || document.body.classList.contains("reviewview") || document.body.classList.contains("catview");
+  hb.classList.toggle("on", !inSection);
+  if(inSection){ hb.removeAttribute("aria-current"); } else { hb.setAttribute("aria-current","page"); }
+}
+if("MutationObserver" in window){
+  new MutationObserver(syncHomeBtn).observe(document.body,{attributes:true,attributeFilter:["class"]});
+}
+syncHomeBtn();
 function syncFromHash(){
   var h = location.hash.replace("#","");
   if(h==="blog" || h.indexOf("blog/")===0){
@@ -2937,9 +2990,11 @@ function syncFromHash(){
   if(SLUG_CATS[h]){
     if(state.cat!==SLUG_CATS[h]){ setCat(SLUG_CATS[h]); render(); }
     document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
-  } else if(h==="top"||h==="why"||h==="about"||h==="contact"||h==="recipes"||h===""){
+  } else if(h==="home"||h==="top"||h==="why"||h==="about"||h==="contact"||h==="recipes"||h===""){
     if(state.cat!=="All"){ setCat("All"); render(); }
-    if(h && h!=="recipes"){
+    if(h==="home"){
+      setTimeout(function(){ window.scrollTo({top:0,behavior:"smooth"}); },60);
+    } else if(h && h!=="recipes"){
       var t = document.getElementById(h);
       if(t) setTimeout(function(){ t.scrollIntoView({behavior:"smooth"}); },60);
     }
@@ -2953,6 +3008,8 @@ document.addEventListener("click",function(e){
     navEl.classList.remove("open"); return; }
   var link = e.target.closest("[data-cat-link]");
   if(link){ e.preventDefault(); showCategory(link.getAttribute("data-cat-link")); }
+  var hl = e.target.closest("[data-home-link]");
+  if(hl){ e.preventDefault(); showHome(false); navEl.classList.remove("open"); return; }
 });
 var searchTimer;
 searchEl.addEventListener("input",function(){ clearTimeout(searchTimer); searchTimer = setTimeout(function(){ state.query = searchEl.value; state.shown = 8; render(); },140); });
