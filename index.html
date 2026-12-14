@@ -377,9 +377,13 @@ body.catview .reviews-promo,body.grownview .reviews-promo{display:none}
   .ad-top{padding:16px 12px 6px}
   .ad-box-300{max-width:calc(100vw - 32px)}
 }
-/* Six ad placements total — one per area (Home, Adult, Fast Food, Winter, Blog, Reviews).
-   In-section slots live inside their page section, so they only appear in that view;
-   the Home slot is hidden in the other views so each view shows exactly one slot. */
+/* Eight ad placements total — three on Home (top banner, 300x250 after the recipes
+   grid, 300x250 near the bottom before Contact) and one each in Adult, Fast Food,
+   Winter, Blog and Reviews. In-section slots live inside their page section, so they
+   only appear in that view; the Home slots (.ad-home) are hidden in the other views
+   so those views still show exactly one slot each. The bottom Home slot reuses the
+   300x250 banner pattern (not the native unit) so the native container ID stays
+   unique to the Blog slot. */
 .ad-inpage{margin-top:28px;border:1px solid var(--line);border-radius:16px;padding:24px 16px 14px}
 body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blogview .ad-home,body.reviewview .ad-home{display:none}
 
@@ -1630,6 +1634,11 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
 </noscript>
 
 
+<section class="ad-slot ad-home" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
+</section>
+
 <section class="wrap" id="grownups" aria-labelledby="grownTitle">
   <section class="hero-carousel grown-hero" id="grownHero" aria-roledescription="carousel" aria-label="Featured grown-up recipes">
     <div class="hero-slides">
@@ -1940,6 +1949,11 @@ html[dir="rtl"] .blog-card .b-read{margin-left:0;margin-right:auto}
     </div>
     <a class="go" href="#reviews" data-reviews-link>Read &amp; Write Reviews →</a>
   </div>
+</section>
+
+<section class="ad-slot ad-home" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-center ad-box-300"><div class="ad-lazy" data-ad="mid" style="width:300px;height:250px"></div></div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contactTitle">
