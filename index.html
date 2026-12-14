@@ -1392,6 +1392,23 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
   .cine-plate,.cine-word,.cine-dish,.cine-dots button{transition:none}
 }
 
+/* ---------- cinematic nav button + home banner ---------- */
+.cine-nav-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;text-decoration:none}
+.cine-nav-btn:hover{background:var(--gold-deep);color:#000}
+.cine-nav-btn.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;border-color:var(--gold-bright)}
+.cine-promo{background:#000;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
+.cine-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
+.cine-promo h2{font-family:"Baloo 2",cursive;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.cine-promo h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
+.cine-promo p{margin:0;color:#cdb887;line-height:1.55;font-size:16px;max-width:640px}
+.cine-promo .c-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;font-family:"Baloo 2",cursive;font-weight:800;font-size:15px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
+.cine-promo .go{margin-left:auto;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;border:1px solid var(--gold-bright);border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center}
+.cine-promo .go:hover{background:var(--gold-bright)}
+body.cinematicview .cine-promo{display:none!important}
+body.grownview .cine-promo,body.reviewview .cine-promo,body.catview .cine-promo,body.fastview .cine-promo,body.winterview .cine-promo,body.blogview .cine-promo{display:none}
+@media (max-width:640px){ .cine-promo .go{margin-left:0;width:100%;justify-content:center} .cine-nav-btn{padding:9px 12px;font-size:13.5px} }
+html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
+
 </style>
 </head>
 <body>
@@ -1411,6 +1428,7 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
     <button type="button" class="fast-nav-btn" id="fastNavBtn">Fast Food</button>
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter Collection</button>
     <button type="button" class="blog-nav-btn" id="blogNavBtn">Blog</button>
+    <a class="cine-nav-btn" id="cineNavBtn" href="#cinematic" data-cine-link><span aria-hidden="true">▶</span>Cinematic</a>
     <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
@@ -1597,6 +1615,17 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
   <div class="hero-controls">
     <span class="hero-counter"><span class="hero-cur-num">01</span> / 05</span>
     <div class="hero-dots" role="group" aria-label="Choose a slide"></div>
+  </div>
+</section>
+
+<section class="cine-promo" aria-labelledby="cinePromoTitle">
+  <div class="wrap">
+    <span class="c-badge" aria-hidden="true">Cine<br><span style="font-size:11px">VIEW</span></span>
+    <div>
+      <h2 id="cinePromoTitle">New! Cinematic <em>View</em></h2>
+      <p>See Little Bites like a movie — one glowing dish at a time on a black &amp; gold stage: biryani, karahi, pizza, pancakes, ramen, burgers and halwa, changing every few seconds. This is the same view our QR code opens.</p>
+    </div>
+    <a class="go" href="#cinematic" data-cine-link>Open Cinematic View →</a>
   </div>
 </section>
 
@@ -4241,6 +4270,8 @@ function showCinematic(fromHash){
   var fb = document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb = document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
   var bl = document.getElementById("blogNavBtn"); if(bl) bl.classList.remove("on");
+  var cb = document.getElementById("cineNavBtn"); if(cb) cb.classList.add("on");
+  var hb = document.getElementById("homeNavBtn"); if(hb) hb.classList.remove("on");
   document.body.classList.add("cinematicview");
   document.title = "Little Bites Kids — 117+ Halal Recipes for Kids & Grown-Ups";
   if(!fromHash && location.hash !== "#cinematic"){
@@ -4253,6 +4284,7 @@ function showCinematic(fromHash){
 }
 function exitCinematic(){
   document.body.classList.remove("cinematicview");
+  var cb = document.getElementById("cineNavBtn"); if(cb) cb.classList.remove("on");
   cineStop();
   clearTimeout(cineSwapTimer);
   if(cineEl) cineEl.classList.remove("is-swap");
@@ -4284,6 +4316,12 @@ document.addEventListener("click", function(e){
   if(e.target.closest("[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-reviews-link],[data-cat],[data-cat-link],#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#searchJump,.brand")){
     exitCinematic();
   }
+});
+/* Header "Cinematic" button + home banner: open this view (same pattern as
+   the other data-*-link handlers for Adult / Fast Food / Winter / Blog). */
+document.addEventListener("click", function(e){
+  var cl = e.target.closest("[data-cine-link]");
+  if(cl){ e.preventDefault(); showCinematic(false); var nv = document.getElementById("navlinks"); if(nv) nv.classList.remove("open"); }
 });
 function cineHashSync(){
   var h = location.hash.replace("#", "");
