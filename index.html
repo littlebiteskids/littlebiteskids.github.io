@@ -1439,13 +1439,12 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6a609" stroke-width="2.6" stroke-linecap="round"><path d="M3 6h18M3 12h12M3 18h18"/></svg>
     </button>
     <nav class="navlinks" id="navlinks" aria-label="Recipe categories"></nav>
-    <a class="home-nav-btn on" id="homeNavBtn" href="#home" data-home-link aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>Home</a>
     <button type="button" class="kids-nav-btn" id="kidsNavBtn">Kids</button>
     <button type="button" class="grown-nav-btn" id="grownNavBtn">Grown-Ups Adult</button>
     <button type="button" class="fast-nav-btn" id="fastNavBtn">Fast Food</button>
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter Collection</button>
     <button type="button" class="blog-nav-btn" id="blogNavBtn">Blog</button>
-    <a class="cine-nav-btn" id="cineNavBtn" href="#cinematic" data-cine-link><span aria-hidden="true">▶</span>Cinematic</a>
+    <a class="home-nav-btn" id="homeNavBtn" href="#cinematic" data-cine-link><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9h13v-9"/></svg>Home</a>
     <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
@@ -3136,15 +3135,13 @@ function showHome(fromHash){
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
-/* Home button active state: on whenever no section/category view is active */
+/* Home button active state: the Home button opens the cinematic landing,
+   so it is "on" exactly while that view is open. */
 function syncHomeBtn(){
   var hb = document.getElementById("homeNavBtn"); if(!hb) return;
-  var inSection = document.body.classList.contains("grownview") || document.body.classList.contains("fastview")
-    || document.body.classList.contains("winterview") || document.body.classList.contains("blogview")
-    || document.body.classList.contains("reviewview") || document.body.classList.contains("catview")
-    || document.body.classList.contains("cinematicview") || document.body.classList.contains("kidsview");
-  hb.classList.toggle("on", !inSection);
-  if(inSection){ hb.removeAttribute("aria-current"); } else { hb.setAttribute("aria-current","page"); }
+  var onHome = document.body.classList.contains("cinematicview");
+  hb.classList.toggle("on", onHome);
+  if(onHome){ hb.setAttribute("aria-current","page"); } else { hb.removeAttribute("aria-current"); }
 }
 if("MutationObserver" in window){
   new MutationObserver(syncHomeBtn).observe(document.body,{attributes:true,attributeFilter:["class"]});
@@ -4417,8 +4414,7 @@ function showCinematic(fromHash){
   var fb = document.getElementById("fastNavBtn"); if(fb) fb.classList.remove("on");
   var wb = document.getElementById("winterNavBtn"); if(wb) wb.classList.remove("on");
   var bl = document.getElementById("blogNavBtn"); if(bl) bl.classList.remove("on");
-  var cb = document.getElementById("cineNavBtn"); if(cb) cb.classList.add("on");
-  var hb = document.getElementById("homeNavBtn"); if(hb) hb.classList.remove("on");
+  var hb = document.getElementById("homeNavBtn"); if(hb){ hb.classList.add("on"); hb.setAttribute("aria-current","page"); }
   document.body.classList.add("cinematicview");
   document.title = "Little Bites Kids — 117+ Halal Recipes for Kids & Grown-Ups";
   if(!fromHash && location.hash !== "#cinematic"){
@@ -4431,7 +4427,7 @@ function showCinematic(fromHash){
 }
 function exitCinematic(){
   document.body.classList.remove("cinematicview");
-  var cb = document.getElementById("cineNavBtn"); if(cb) cb.classList.remove("on");
+  var hb = document.getElementById("homeNavBtn"); if(hb){ hb.classList.remove("on"); hb.removeAttribute("aria-current"); }
   cineStop();
   clearTimeout(cineSwapTimer);
   if(cineEl) cineEl.classList.remove("is-swap");
@@ -4464,8 +4460,8 @@ document.addEventListener("click", function(e){
     exitCinematic();
   }
 });
-/* Header "Cinematic" button + home banner: open this view (same pattern as
-   the other data-*-link handlers for Adult / Fast Food / Winter / Blog). */
+/* Header "Home" button + home banner: open this cinematic landing (same
+   pattern as the other data-*-link handlers for Adult / Fast Food / Winter / Blog). */
 document.addEventListener("click", function(e){
   var cl = e.target.closest("[data-cine-link]");
   if(cl){ e.preventDefault(); showCinematic(false); var nv = document.getElementById("navlinks"); if(nv) nv.classList.remove("open"); }
