@@ -12,7 +12,7 @@
 <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="rating" content="general">
 <meta name="theme-color" content="#04150f">
-<!-- THEME "Emerald Royal": deep emerald #04150f/#0c3123 + antique gold #c9a227/#ecd27c + cream #f7efdb; Playfair Display headings + Jost body. Static recipe pages: regenerate with these same tokens. -->
+<!-- THEME "Emerald Royal": deep emerald #04150f/#0c3123 + antique gold #c9a227/#ecd27c + cream #f7efdb; Cinzel headings + Montserrat body (Noto Naskh Arabic / Noto Nastaliq Urdu fallbacks for Arabic-script languages). Static recipe pages: regenerate with these same tokens. -->
 <meta name="application-name" content="Little Bites Kids">
 <meta name="apple-mobile-web-app-title" content="Little Bites Kids">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45,7 +45,7 @@
 <title>Little Bites Kids | Easy Recipes for Kids — Breakfast, Snacks, Lunchbox Ideas &amp; Desserts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#f7efdb; --muted:#aec7b2; --orange:#c9a227; --orange-d:#e8b04b;
@@ -55,8 +55,11 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Jost",system-ui,sans-serif;color:var(--ink);background:#04150f;
+body{margin:0;font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;color:var(--ink);background:#04150f;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* Arabic-script languages: Nastaliq for Urdu, Naskh for Arabic & Persian, with extra line room so the script stays readable */
+html[lang^="ur"] body{font-family:"Montserrat","Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.9}
+html[lang="ar"] body,html[lang="fa"] body{font-family:"Montserrat","Noto Naskh Arabic",system-ui,sans-serif;line-height:1.8}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
 a{color:inherit}
@@ -65,10 +68,10 @@ a{color:inherit}
 /* ---------- top strip ---------- */
 .topbar{background:#0d3325;color:#c4d6bd;font-size:14px}
 .topbar .wrap{display:flex;align-items:center;gap:26px;min-height:44px}
-.topbar a{text-decoration:none;font-family:"Playfair Display",Georgia,serif;font-size:16px;color:#87a48c;padding:10px 0}
+.topbar a{text-decoration:none;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:16px;color:#87a48c;padding:10px 0}
 .topbar a.active{color:#fff}
 .topbar .spacer{flex:1}
-.topbar .parents{font-family:"Jost",system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff}
+.topbar .parents{font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#fff}
 
 /* ---------- main nav ---------- */
 .navbar{background:#fff;position:sticky;top:0;z-index:40;box-shadow:0 1px 0 var(--line)}
@@ -76,12 +79,12 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo-ring{width:50px;height:50px;border-radius:50%;border:5px solid var(--orange);
   display:grid;place-items:center;background:#fff;text-align:center;line-height:.95}
-.logo-ring b{font-family:"Playfair Display",Georgia,serif;font-size:12px;display:block}
-.logo-ring span{font-family:"Playfair Display",Georgia,serif;font-size:11px;font-weight:800}
+.logo-ring b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:12px;display:block}
+.logo-ring span{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:11px;font-weight:800}
 .logo-ring .k1{color:var(--red)} .logo-ring .k2{color:var(--orange-d)}
 .logo-ring .k3{color:var(--teal)} .logo-ring .k4{color:var(--green)}
-.brand-name{font-family:"Playfair Display",Georgia,serif;font-size:23px;font-weight:800;line-height:1}
-.brand-name small{display:block;font-family:"Jost",system-ui,sans-serif;font-size:11px;font-weight:800;
+.brand-name{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:23px;font-weight:800;line-height:1}
+.brand-name small{display:block;font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;font-size:11px;font-weight:800;
   letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:3px}
 .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
   gap:4px;padding:10px 16px 16px;box-shadow:0 14px 24px rgba(0,0,0,.12);align-items:stretch;z-index:41}
@@ -110,14 +113,14 @@ body{overflow-x:clip}
   border-radius:50%;background:radial-gradient(circle,rgba(255,196,96,.42) 0%,rgba(255,170,60,.12) 42%,rgba(255,170,60,0) 68%);
   pointer-events:none}
 .hero-word{position:absolute;left:50%;top:67%;z-index:1;width:100%;text-align:center;
-  font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(88px,16.5vw,270px);line-height:.95;
+  font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:clamp(88px,16.5vw,270px);line-height:.95;
   white-space:nowrap;color:#f7efdb;text-transform:capitalize;text-shadow:0 14px 44px rgba(0,0,0,.5);
   pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(1.24);
   transition:opacity .7s ease,transform .95s cubic-bezier(.22,.9,.26,1)}
 .hero-word.front{z-index:3;color:transparent;-webkit-text-stroke:2px rgba(245,234,211,.5);text-shadow:none}
 .hero-num{position:absolute;top:22px;left:26px;z-index:5;margin:0;font-size:12.5px;font-weight:800;
   letter-spacing:.22em;text-transform:uppercase;color:rgba(245,234,211,.82)}
-.hero-num b{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:800;letter-spacing:.04em;
+.hero-num b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:21px;font-weight:800;letter-spacing:.04em;
   color:#f7efdb;margin-right:9px}
 .hero-slide.is-active .hero-word{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .hero-plate{position:absolute;left:50%;top:40%;z-index:2;width:min(520px,58vh,86vw);aspect-ratio:1;
@@ -134,7 +137,7 @@ body{overflow-x:clip}
 .hero-slide.is-active .hero-copy{opacity:1;transform:none}
 .hero-kicker{display:inline-block;margin:0 0 10px;background:rgba(0,0,0,.38);border:1px solid rgba(245,234,211,.25);border-radius:999px;
   padding:6px 13px;font-size:13px;font-weight:900;letter-spacing:.02em}
-.hero-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(25px,2.7vw,34px);line-height:1.12;margin:0 0 8px;font-weight:800}
+.hero-title{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(25px,2.7vw,34px);line-height:1.12;margin:0 0 8px;font-weight:800}
 .hero-desc{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:rgba(255,255,255,.94)}
 .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .hero-meta span{background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.38);border-radius:999px;
@@ -196,7 +199,7 @@ body{overflow-x:clip}
 /* ---------- spice shelf moment ---------- */
 .spices{background:#06231a;color:#f7efdb;padding:118px 0 54px}
 .spices .wrap{max-width:1020px;text-align:center}
-.spices h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.4vw,46px);margin:0 0 10px;font-weight:800}
+.spices h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(30px,4.4vw,46px);margin:0 0 10px;font-weight:800}
 .spices h2 em{font-style:italic;color:#e8b04b}
 .spices p{margin:0 auto;color:rgba(245,234,211,.78);line-height:1.6;font-size:16px;max-width:620px}
 .spice-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 0;padding:0}
@@ -211,12 +214,12 @@ body.catview .spices,body.grownview .spices,body.reviewview .spices,body.winterv
 .big-ring{width:172px;height:172px;border-radius:50%;border:13px solid var(--red);background:#fff;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}
 .big-ring .face{font-size:30px;line-height:1;margin-bottom:2px}
-.big-ring b{font-family:"Playfair Display",Georgia,serif;font-size:29px}
-.big-ring .kids{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:.02em}
+.big-ring b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:29px}
+.big-ring .kids{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:30px;font-weight:800;letter-spacing:.02em}
 .big-ring .k1{color:var(--red)} .big-ring .k2{color:var(--orange-d)}
 .big-ring .k3{color:var(--teal)} .big-ring .k4{color:var(--green)}
 .profile-text{padding-bottom:6px;min-width:0}
-.profile-text h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,4.6vw,46px);margin:0 0 6px;font-weight:700}
+.profile-text h1{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(32px,4.6vw,46px);margin:0 0 6px;font-weight:700}
 .profile-text p{margin:0;font-size:clamp(16px,2vw,19.5px);line-height:1.45;color:#26523c;max-width:560px}
 .profile-text .tag{font-weight:900;color:var(--red)}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -227,7 +230,7 @@ body.catview .spices,body.grownview .spices,body.reviewview .spices,body.winterv
 /* ---------- recipes ---------- */
 .recipes{padding:44px 0 30px}
 .recipes-head{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.recipes-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.6vw,38px);margin:0;font-weight:700}
+.recipes-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.6vw,38px);margin:0;font-weight:700}
 .recipes-head h2 em{font-style:normal;color:var(--orange)}
 .searchbox{margin-left:auto;position:relative;width:min(430px,100%)}
 .searchbox input{width:100%;height:48px;border:1.5px solid #26523c;border-radius:999px;
@@ -250,7 +253,7 @@ body.catview .spices,body.grownview .spices,body.reviewview .spices,body.winterv
 .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .card:hover .thumb img{transform:scale(1.05)}
 .badge{position:absolute;top:9px;left:9px;width:34px;height:34px;border-radius:50%;background:#fff;
-  border:3px solid var(--orange);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;
+  border:3px solid var(--orange);display:grid;place-items:center;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;
   font-size:11px;font-weight:800;line-height:.9;text-align:center;color:var(--ink)}
 .fav{position:absolute;right:9px;bottom:9px;width:38px;height:38px;border-radius:50%;border:0;
   background:rgba(0,0,0,.38);color:#fff;display:grid;place-items:center;padding:0}
@@ -261,7 +264,7 @@ body.catview .spices,body.grownview .spices,body.reviewview .spices,body.winterv
 .card .meta{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
 .card .meta .cat{color:var(--teal)}
 .empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:2px dashed #2c5a43;border-radius:14px}
-.empty h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin:0 0 6px}
+.empty h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:24px;margin:0 0 6px}
 .empty p{color:var(--muted);margin:0 0 18px}
 .loadmore{display:block;margin:40px auto 14px;background:var(--orange);color:#fff;border:0;border-radius:7px;
   padding:15px 58px;font-weight:800;letter-spacing:.08em;font-size:15px;min-height:52px}
@@ -281,7 +284,7 @@ body.catview .spices,body.grownview .spices,body.reviewview .spices,body.winterv
 body.catview .cat-head{display:block}
 body.catview .banner,body.catview .profile,body.catview .featured,body.catview .why,body.catview .about,body.catview .grown-promo{display:none}
 body.catview .recipes-head h2{display:none}
-.cat-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.6vw,38px);margin:0 0 4px;font-weight:700}
+.cat-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.6vw,38px);margin:0 0 4px;font-weight:700}
 .cat-head h2 em{font-style:normal;color:var(--orange)}
 .cat-head p{margin:0;color:#9db8a2;line-height:1.55;font-size:15.5px;max-width:640px}
 .back-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--orange);color:var(--orange-d);border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;margin-bottom:14px;min-height:40px}
@@ -293,10 +296,10 @@ body.catview .recipes-head h2{display:none}
 .grown-nav-btn.on{background:var(--red)}
 .grown-promo{background:#0d3325;color:#fff}
 .grown-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.grown-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.grown-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
 .grown-promo h2 em{font-style:normal;color:var(--orange)}
 .grown-promo p{margin:0;color:#d3e2cd;line-height:1.55;font-size:16px;max-width:640px}
-.grown-promo .age12{flex:none;background:var(--red);color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:22px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05}
+.grown-promo .age12{flex:none;background:var(--red);color:#fff;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:22px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05}
 .grown-promo .go{margin-left:auto;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px}
 .grown-promo .go:hover{background:var(--orange-d)}
 #grownups{display:none;padding:44px 0 30px;scroll-margin-top:76px}
@@ -304,7 +307,7 @@ body.catview .recipes-head h2{display:none}
 body.grownview #grownups{display:block}
 body.grownview .banner,body.grownview .profile,body.grownview .featured,body.grownview #recipes,body.grownview .why,body.grownview .about,body.grownview .grown-promo{display:none}
 .grown-head{background:#0d3325;color:#fff;border-radius:16px;padding:26px;margin-bottom:24px}
-.grown-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.grown-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .grown-head h2 em{font-style:normal;color:var(--orange)}
 .grown-head p{margin:0;color:#d3e2cd;line-height:1.6;font-size:16px;max-width:680px}
 .grown-head .back-btn{border-color:#fff;color:#fff;background:transparent}
@@ -322,7 +325,7 @@ body.grownview .banner,body.grownview .profile,body.grownview .featured,body.gro
 body.kidsview #kids{display:block}
 body.kidsview #heroCarousel,body.kidsview .spices,body.kidsview .banner,body.kidsview .profile,body.kidsview .featured,body.kidsview #recipes,body.kidsview #grownups,body.kidsview #fastfood,body.kidsview #winter,body.kidsview #blog,body.kidsview #reviews,body.kidsview .why,body.kidsview .about,body.kidsview .grown-promo,body.kidsview .fast-promo,body.kidsview .winter-promo,body.kidsview .blog-promo,body.kidsview .reviews-promo,body.kidsview .cine-promo,body.kidsview .ad-home{display:none}
 .kids-head{background:#0d3325;color:#fff;border-radius:16px;padding:26px;margin-bottom:24px}
-.kids-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.kids-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .kids-head h2 em{font-style:normal;color:var(--orange)}
 .kids-head p{margin:0;color:#d3e2cd;line-height:1.6;font-size:16px;max-width:680px}
 .kids-head .back-btn{border-color:#fff;color:#fff;background:transparent}
@@ -338,25 +341,25 @@ body.reviewview #reviews{display:block}
 body.reviewview .banner,body.reviewview .profile,body.reviewview .featured,body.reviewview #recipes,body.reviewview #grownups,body.reviewview .why,body.reviewview .about,body.reviewview .grown-promo,body.reviewview .reviews-promo,body.reviewview .contact{display:none}
 body.reviewview .grown-nav-btn.on{background:#0d3325}
 .reviews-head{background:#0c3123;border:1.5px solid #2a5a40;border-radius:16px;padding:26px;margin-bottom:24px}
-.reviews-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.reviews-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .reviews-head h2 em{font-style:normal;color:var(--orange)}
 .reviews-head p{margin:0;color:#9db8a2;line-height:1.6;font-size:16px;max-width:700px}
 .reviews-summary{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;margin-bottom:26px}
 .summary-card{flex:1 1 220px;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;display:flex;flex-direction:column;justify-content:center}
-.summary-card .big{font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1;font-weight:800}
+.summary-card .big{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:34px;line-height:1;font-weight:800}
 .summary-card .big small{font-size:17px;color:var(--muted);font-weight:700}
 .summary-card .sub{color:var(--muted);font-weight:700;font-size:14px;margin-top:5px;line-height:1.45}
 .stars{color:var(--orange);letter-spacing:2px;font-size:18px;line-height:1.2;white-space:nowrap}
 .stars .off{color:#2c5a43}
 .reviews-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
 .reviews-wall-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.reviews-wall-head h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin:0;font-weight:700}
+.reviews-wall-head h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:24px;margin:0;font-weight:700}
 .reviews-wall-head p{margin:0;color:var(--muted);font-weight:700;font-size:14px}
 .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .review-card{border:1.5px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
 .review-card.yours{border-color:var(--orange);background:#0f3524}
 .review-card .rc-top{display:flex;align-items:flex-start;gap:10px}
-.review-card .avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:17px}
+.review-card .avatar{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:17px}
 .review-card .rc-name{font-weight:900;font-size:15.5px;line-height:1.25}
 .review-card .rc-recipe{font-size:13px;font-weight:800;color:var(--teal)}
 .sample-tag{flex:none;margin-left:auto;background:#0e3d2a;color:#a8c69a;border:1px solid #2a5a40;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
@@ -364,7 +367,7 @@ body.reviewview .grown-nav-btn.on{background:#0d3325}
 .review-card .rc-text{margin:0;color:#b9cdb4;line-height:1.6;font-size:15px}
 .review-card .rc-date{margin-top:auto;font-size:12.5px;color:var(--muted);font-weight:700}
 .review-form{border:1.5px solid var(--line);border-radius:18px;padding:24px;background:#0c3123;position:sticky;top:96px}
-.review-form h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 4px}
+.review-form h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:22px;margin:0 0 4px}
 .review-form>p{margin:0 0 18px;color:#9db8a2;font-size:14.5px;line-height:1.55}
 .star-input{display:flex;gap:4px;align-items:center}
 .star-input button{width:44px;height:44px;border:0;background:none;font-size:32px;line-height:1;color:#2c5a43;padding:0;border-radius:8px}
@@ -375,7 +378,7 @@ body.reviewview .grown-nav-btn.on{background:#0d3325}
 .review-submit:hover{background:var(--orange-d)}
 .reviews-promo{background:#0c3123;border-top:1px solid #2a5a40;border-bottom:1px solid #2a5a40}
 .reviews-promo .wrap{display:flex;align-items:center;gap:24px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.reviews-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,3.2vw,34px);margin:0 0 5px;font-weight:700}
+.reviews-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(24px,3.2vw,34px);margin:0 0 5px;font-weight:700}
 .reviews-promo h2 em{font-style:normal;color:var(--orange)}
 .reviews-promo p{margin:0;color:#9db8a2;line-height:1.55;font-size:15.5px;max-width:620px}
 .reviews-promo .go{margin-left:auto;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center}
@@ -413,7 +416,7 @@ body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blo
 /* ---------- featured / about / share ---------- */
 .featured{padding:38px 0 6px}
 .featured-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
-.featured-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700}
+.featured-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700}
 .featured-head h2 em{font-style:normal;color:var(--red)}
 .featured-head p{margin:0;color:var(--muted);font-weight:700;font-size:15px}
 .featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
@@ -426,7 +429,7 @@ body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blo
 .social-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none}
 .about{padding:52px 0 8px;background:#fff}
 .about .wrap{max-width:860px}
-.about h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 10px;font-weight:700;text-align:center}
+.about h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 10px;font-weight:700;text-align:center}
 .about h2 em{font-style:normal;color:var(--orange)}
 .about p{color:#4c4c4c;line-height:1.7;font-size:16.5px;margin:0 0 14px}
 .about .sharebar{justify-content:center;margin-top:22px}
@@ -441,7 +444,7 @@ body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blo
 /* ---------- why strip ---------- */
 .why{background:#0c3123;border-top:1px solid #2a5a40;border-bottom:1px solid #2a5a40;margin-top:34px}
 .why .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-top:36px;padding-bottom:36px}
-.why h3{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin:0 0 5px}
+.why h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:20px;margin:0 0 5px}
 .why p{margin:0;color:#9db8a2;line-height:1.55;font-size:15px}
 .why .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;color:#fff}
 .why .d1{background:var(--red)} .why .d2{background:var(--teal)} .why .d3{background:var(--green)}
@@ -449,7 +452,7 @@ body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blo
 /* ---------- contact ---------- */
 .contact{padding:56px 0 64px;background:#fff}
 .contact-head{text-align:center;max-width:640px;margin:0 auto 36px}
-.contact-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4vw,42px);margin:0 0 8px;font-weight:700}
+.contact-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(30px,4vw,42px);margin:0 0 8px;font-weight:700}
 .contact-head h2 em{font-style:normal;color:var(--orange)}
 .contact-head p{margin:0;color:#a9bfa4;line-height:1.6;font-size:16.5px}
 .contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
@@ -457,12 +460,12 @@ body.grownview .ad-home,body.fastview .ad-home,body.winterview .ad-home,body.blo
 .contact-card{border:1.5px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:#fff}
 .contact-card .icon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;margin-bottom:12px}
 .contact-card .i1{background:var(--orange)} .contact-card .i2{background:var(--teal)} .contact-card .i3{background:var(--red)}
-.contact-card h3{font-family:"Playfair Display",Georgia,serif;font-size:19px;margin:0 0 4px}
+.contact-card h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:19px;margin:0 0 4px}
 .contact-card p{margin:0;color:#5a5a5a;line-height:1.55;font-size:15px}
 .contact-card a{color:var(--orange-d);font-weight:800;text-decoration:none}
 .contact-card a:hover{text-decoration:underline}
 .contact-form{border:1.5px solid var(--line);border-radius:18px;padding:24px;background:#0c3123}
-.contact-form h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 4px}
+.contact-form h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:22px;margin:0 0 4px}
 .contact-form>p{margin:0 0 18px;color:#9db8a2;font-size:14.5px;line-height:1.55}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
@@ -482,8 +485,8 @@ footer .wrap{padding-top:44px;padding-bottom:36px}
 .foot-rings{display:flex;gap:18px;margin-bottom:26px}
 .foot-ring{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;color:var(--ink);line-height:1.05;padding:6px}
-.foot-ring b{font-family:"Playfair Display",Georgia,serif;font-size:15px}
-.foot-ring span{font-family:"Playfair Display",Georgia,serif;font-size:13px;font-weight:800}
+.foot-ring b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:15px}
+.foot-ring span{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:13px;font-weight:800}
 .foot-ring.r1{border:8px solid var(--orange)} .foot-ring.r2{border:8px solid var(--teal)} .foot-ring.r3{border:8px solid var(--red)}
 .foot-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:34px}
 footer h4{color:#fff;font-size:14px;letter-spacing:.1em;margin:0 0 14px;text-transform:uppercase}
@@ -507,14 +510,14 @@ dialog::backdrop{background:rgba(2,20,13,.6)}
 .modal-fav .heart{color:#bbb;font-size:18px}
 .modal-fav.on .heart{color:var(--red)}
 .modal-body{padding:26px clamp(20px,4vw,40px) 36px}
-.modal-body h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4vw,38px);margin:0 0 6px;line-height:1.15}
+.modal-body h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,4vw,38px);margin:0 0 6px;line-height:1.15}
 .modal-body .intro{color:#a9bfa4;line-height:1.6;margin:0 0 20px;font-size:16.5px}
 .meta-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
 .meta-row div{background:var(--band);border-radius:12px;padding:13px 10px;text-align:center}
 .meta-row b{display:block;font-size:17px}
 .meta-row span{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .modal-cols{display:grid;grid-template-columns:1fr 1.35fr;gap:36px}
-.modal-cols h3{font-family:"Playfair Display",Georgia,serif;font-size:22px;margin:0 0 12px}
+.modal-cols h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:22px;margin:0 0 12px}
 .modal-cols h3 em{font-style:normal;color:var(--orange)}
 .scaler{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:800}
 .scaler button{width:38px;height:38px;border-radius:50%;border:2px solid var(--orange);background:#fff;
@@ -1187,10 +1190,10 @@ hr{border-color:var(--line-gold)}
 .fast-nav-btn.on{background:var(--gold);color:#04120d;border-color:var(--gold-bright)}
 .fast-promo{background:#04120d;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
 .fast-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.fast-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.fast-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
 .fast-promo h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .fast-promo p{margin:0;color:#c4d6bd;line-height:1.55;font-size:16px;max-width:640px}
-.fast-promo .ff-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:19px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
+.fast-promo .ff-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:19px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
 .fast-promo .go{margin-left:auto;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border:1px solid var(--gold-bright);border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px}
 .fast-promo .go:hover{background:var(--gold-bright)}
 #fastfood{display:none;padding:44px 0 30px;scroll-margin-top:76px}
@@ -1200,7 +1203,7 @@ body.fastview #heroCarousel,body.fastview .spices,body.fastview .profile,body.fa
 body.grownview .fast-promo,body.reviewview .fast-promo,body.catview .fast-promo{display:none}
 body.grownview #fastfood,body.reviewview #fastfood,body.catview #fastfood{display:none}
 .fast-head{background:#082a1f;border:1px solid var(--line-gold);border-radius:16px;padding:26px;margin-bottom:24px}
-.fast-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.fast-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .fast-head h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .fast-head p{margin:0;color:#c4d6bd;line-height:1.6;font-size:16px;max-width:700px}
 .fast-head .back-btn{border-color:var(--gold);color:var(--gold-bright)}
@@ -1214,10 +1217,10 @@ body.grownview #fastfood,body.reviewview #fastfood,body.catview #fastfood{displa
 .winter-nav-btn.on{background:var(--gold);color:#04120d;border-color:var(--gold-bright)}
 .winter-promo{background:#04120d;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
 .winter-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.winter-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.winter-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
 .winter-promo h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .winter-promo p{margin:0;color:#c4d6bd;line-height:1.55;font-size:16px;max-width:640px}
-.winter-promo .w-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:17px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
+.winter-promo .w-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:17px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
 .winter-promo .go{margin-left:auto;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border:1px solid var(--gold-bright);border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px}
 .winter-promo .go:hover{background:var(--gold-bright)}
 #winter{display:none;padding:44px 0 30px;scroll-margin-top:76px}
@@ -1227,14 +1230,14 @@ body.winterview .profile,body.winterview .featured,body.winterview #recipes,body
 body.grownview .winter-promo,body.reviewview .winter-promo,body.catview .winter-promo,body.fastview .winter-promo{display:none}
 body.grownview #winter,body.reviewview #winter,body.catview #winter,body.fastview #winter{display:none}
 .winter-head{background:#082a1f;border:1px solid var(--line-gold);border-radius:16px;padding:26px;margin-bottom:24px}
-.winter-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.winter-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .winter-head h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .winter-head p{margin:0;color:#c4d6bd;line-height:1.6;font-size:16px;max-width:720px}
 .winter-head .back-btn{border-color:var(--gold);color:var(--gold-bright)}
 .winter-pair{border:1px solid var(--line-gold);border-radius:16px;background:#082a1f;padding:22px;margin-bottom:26px}
 .winter-pair-head{display:flex;gap:20px;align-items:center;margin-bottom:18px}
 .winter-pair-head img{flex:none;width:170px;height:128px;object-fit:cover;border-radius:12px;border:1px solid var(--line-gold)}
-.winter-pair-head h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(22px,3vw,30px);margin:0 0 4px;font-weight:700}
+.winter-pair-head h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(22px,3vw,30px);margin:0 0 4px;font-weight:700}
 .winter-pair-head h3 em{font-style:normal;color:var(--gold-hi)}
 .winter-pair-head p{margin:0;color:#c4d6bd;line-height:1.55;font-size:15px;max-width:640px}
 .winter-produce{display:inline-block;background:rgba(212,175,55,.12);border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
@@ -1243,10 +1246,10 @@ body.grownview #winter,body.reviewview #winter,body.catview #winter,body.fastvie
 .winter-ver .ver-label{display:inline-block;align-self:flex-start;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
 .winter-ver .ver-label.kids{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d}
 .winter-ver .ver-label.adult{background:transparent;border:1.5px solid var(--gold);color:var(--gold-bright)}
-.winter-ver h4{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin:0 0 4px;font-weight:700;line-height:1.25}
+.winter-ver h4{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:20px;margin:0 0 4px;font-weight:700;line-height:1.25}
 .winter-ver .ver-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
 .winter-ver .ver-intro{margin:0 0 12px;color:#c4d6bd;line-height:1.55;font-size:14.5px}
-.winter-ver h5{font-family:"Playfair Display",Georgia,serif;font-size:16px;margin:14px 0 8px;font-weight:700}
+.winter-ver h5{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:16px;margin:14px 0 8px;font-weight:700}
 .winter-ver h5 em{font-style:normal;color:var(--gold-hi)}
 .winter-ver .ingredients,.winter-ver .steps{margin:0}
 .winter-ver .tip{margin-top:14px}
@@ -1316,10 +1319,10 @@ html[dir="rtl"] .searchbox{margin-left:0;margin-right:auto}
 @media (max-width:640px){ .home-nav-btn{padding:9px 12px;font-size:13.5px} }
 .blog-promo{background:#04120d;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
 .blog-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.blog-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.blog-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
 .blog-promo h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .blog-promo p{margin:0;color:#c4d6bd;line-height:1.55;font-size:16px;max-width:640px}
-.blog-promo .b-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:19px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
+.blog-promo .b-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:19px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
 .blog-promo .go{margin-left:auto;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border:1px solid var(--gold-bright);border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center}
 .blog-promo .go:hover{background:var(--gold-bright)}
 #blog{display:none;padding:44px 0 30px;scroll-margin-top:76px}
@@ -1328,7 +1331,7 @@ body.blogview #blog{display:block}
 body.blogview #heroCarousel,body.blogview .spices,body.blogview .profile,body.blogview .featured,body.blogview #recipes,body.blogview #grownups,body.blogview #fastfood,body.blogview #winter,body.blogview #reviews,body.blogview .why,body.blogview .about,body.blogview .grown-promo,body.blogview .fast-promo,body.blogview .winter-promo,body.blogview .blog-promo,body.blogview .reviews-promo,body.blogview .contact{display:none}
 body.grownview .blog-promo,body.reviewview .blog-promo,body.catview .blog-promo,body.fastview .blog-promo,body.winterview .blog-promo{display:none}
 .blog-head{background:#082a1f;border:1px solid var(--line-gold);border-radius:16px;padding:26px;margin-bottom:24px}
-.blog-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
+.blog-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,3.8vw,40px);margin:0 0 6px;font-weight:700}
 .blog-head h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .blog-head p{margin:0;color:#c4d6bd;line-height:1.6;font-size:16px;max-width:720px}
 .blog-head .back-btn{border-color:var(--gold);color:var(--gold-bright)}
@@ -1340,18 +1343,18 @@ body.grownview .blog-promo,body.reviewview .blog-promo,body.catview .blog-promo,
 .blog-card .b-tag{position:absolute;top:9px;left:9px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
 .blog-card .b-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .blog-card .b-date{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-soft)}
-.blog-card h3{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin:0;font-weight:700;line-height:1.3;color:var(--ink)}
+.blog-card h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:20px;margin:0;font-weight:700;line-height:1.3;color:var(--ink)}
 .blog-card .b-intro{margin:0;color:#c4d6bd;line-height:1.55;font-size:14.5px}
 .blog-card .b-meta{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:800;color:var(--gold-soft)}
 .blog-card .b-read{margin-left:auto;color:var(--gold-bright);font-weight:900}
 .blog-article{max-width:780px;margin:0 auto}
 .blog-article .a-tag{display:inline-block;background:rgba(212,175,55,.12);border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
-.blog-article h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4.4vw,42px);margin:0 0 8px;font-weight:700;line-height:1.18}
+.blog-article h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(28px,4.4vw,42px);margin:0 0 8px;font-weight:700;line-height:1.18}
 .blog-article .a-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:800;color:var(--gold-soft);margin-bottom:18px}
 .blog-article .a-hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line-gold);margin-bottom:24px}
 .blog-article .a-body{font-size:16.5px;line-height:1.75;color:#e8dcc0}
 .blog-article .a-body p{margin:0 0 16px;color:#e8dcc0}
-.blog-article .a-body h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,3vw,26px);margin:28px 0 10px;font-weight:700;color:var(--ink)}
+.blog-article .a-body h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(21px,3vw,26px);margin:28px 0 10px;font-weight:700;color:var(--ink)}
 .blog-article .a-body h3 em{font-style:normal;color:var(--gold-hi)}
 .blog-article .a-body ul{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:9px}
 .blog-article .a-body ul li{display:flex;gap:10px;line-height:1.6}
@@ -1382,7 +1385,7 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
   text-align:center;padding:30px 18px 42px;isolation:isolate}
 .cine-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:860px;width:100%}
 .cine-eyebrow{margin:0 0 10px;font-size:12.5px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi)}
-.cine-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,7.5vw,68px);line-height:1.02;margin:0;font-weight:800;color:var(--ink)}
+.cine-title{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(40px,7.5vw,68px);line-height:1.02;margin:0;font-weight:800;color:var(--ink)}
 .cine-title em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 26px rgba(212,175,55,.35)}
 .cine-sub{margin:12px auto 4px;font-size:clamp(15px,2.2vw,18px);line-height:1.6;color:#e9dfc6;max-width:620px}
 .cine-sub strong{color:var(--gold-bright);font-weight:900}
@@ -1392,7 +1395,7 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
   pointer-events:none;z-index:0}
 .cine-ring{position:absolute;left:50%;top:46%;width:min(80vw,500px);aspect-ratio:1;transform:translate(-50%,-50%);
   border:2px dashed rgba(246,220,122,.4);border-radius:50%;pointer-events:none;z-index:0}
-.cine-word{position:relative;z-index:1;font-family:"Playfair Display",Georgia,serif;font-weight:800;
+.cine-word{position:relative;z-index:1;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;
   font-size:clamp(58px,14.5vw,168px);line-height:1;white-space:nowrap;color:#faf0d7;text-transform:capitalize;
   text-shadow:0 14px 44px rgba(0,0,0,.85),0 0 30px rgba(212,175,55,.16);margin:10px 0 -18px;
   transition:opacity .22s ease}
@@ -1403,7 +1406,7 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
 .cine-plate img{width:100%;height:100%;object-fit:cover}
 #cinematic.is-swap .cine-plate,#cinematic.is-swap .cine-word,#cinematic.is-swap .cine-dish{opacity:0}
 .cine-dish{margin:20px 0 0;display:flex;flex-direction:column;gap:3px;transition:opacity .22s ease}
-.cine-dish-name{font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,3.4vw,28px);font-weight:800;line-height:1.2;color:var(--ink)}
+.cine-dish-name{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(21px,3.4vw,28px);font-weight:800;line-height:1.2;color:var(--ink)}
 .cine-dish-cat{font-size:12.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft)}
 .cine-dots{display:flex;gap:8px;align-items:center;margin-top:16px}
 .cine-dots button{width:11px;height:11px;min-height:11px;border-radius:999px;border:0;padding:0;background:rgba(255,243,209,.28);transition:width .25s ease,background .25s ease}
@@ -1419,7 +1422,7 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
 .cine-ghost:hover{background:rgba(212,175,55,.16);border-color:var(--gold-bright);color:var(--gold-bright)}
 .cine-stats{list-style:none;display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;margin:28px 0 0;padding:18px 0 0;
   border-top:1px solid var(--line-gold);font-size:14px;font-weight:700;color:#c4d6bd}
-.cine-stats b{color:var(--gold-bright);font-family:"Playfair Display",Georgia,serif;font-size:17px;margin-right:5px}
+.cine-stats b{color:var(--gold-bright);font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:17px;margin-right:5px}
 @media (max-width:640px){
   #cinematic{min-height:0;padding:24px 14px 36px}
   .cine-word{font-size:clamp(50px,15.5vw,84px);margin-bottom:-10px}
@@ -1439,10 +1442,10 @@ body.cinematicview .contact,body.cinematicview footer{display:none!important}
 .cine-nav-btn.on{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border-color:var(--gold-bright)}
 .cine-promo{background:#04120d;border-top:1px solid var(--line-gold);border-bottom:1px solid var(--line-gold);color:var(--ink)}
 .cine-promo .wrap{display:flex;align-items:center;gap:26px;padding-top:30px;padding-bottom:30px;flex-wrap:wrap}
-.cine-promo h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
+.cine-promo h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;font-weight:700}
 .cine-promo h2 em{font-style:normal;color:var(--gold-hi);text-shadow:0 0 22px rgba(212,175,55,.28)}
 .cine-promo p{margin:0;color:#c4d6bd;line-height:1.55;font-size:16px;max-width:640px}
-.cine-promo .c-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:15px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
+.cine-promo .c-badge{flex:none;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:800;font-size:15px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;text-align:center;line-height:1.05;box-shadow:0 0 22px rgba(212,175,55,.35)}
 .cine-promo .go{margin-left:auto;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border:1px solid var(--gold-bright);border-radius:999px;padding:14px 26px;font-weight:900;font-size:15.5px;min-height:50px;text-decoration:none;display:inline-flex;align-items:center}
 .cine-promo .go:hover{background:var(--gold-bright)}
 body.cinematicview .cine-promo{display:none!important}
@@ -1465,21 +1468,21 @@ body.collectionsview #heroCarousel,body.collectionsview .spices,body.collections
 .x-filters button{background:#0d3325;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:38px}
 .x-filters button:hover{border-color:var(--gold-bright)}
 .x-filters button.on{background:var(--gold);border-color:var(--gold-bright);color:#04120d}
-.coll-head h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4.4vw,44px);margin:12px 0 8px;line-height:1.12}
+.coll-head h2{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(30px,4.4vw,44px);margin:12px 0 8px;line-height:1.12}
 .coll-head h2 em{font-style:normal;color:var(--gold-hi)}
 .coll-head p{color:#c4d6bd;line-height:1.65;max-width:740px;margin:0}
 #collCards[hidden],#collDetail[hidden]{display:none!important}
 .coll-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0 10px}
 .coll-card{text-align:left;background:#0a2e22;border:1px solid var(--line-gold);border-radius:16px;padding:20px;color:#f7efdb;cursor:pointer;font:inherit}
 .coll-card:hover{border-color:var(--gold-bright)}
-.coll-card h3{font-family:"Playfair Display",Georgia,serif;font-size:21px;margin:0 0 6px;color:var(--gold-hi);line-height:1.2}
+.coll-card h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:21px;margin:0 0 6px;color:var(--gold-hi);line-height:1.2}
 .coll-card p{margin:0 0 12px;color:#c4d6bd;line-height:1.55;font-size:14.5px}
 .coll-count{font-weight:900;color:var(--gold-bright);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
-.coll-detail-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,3.4vw,34px);margin:16px 0 6px;color:var(--gold-hi)}
+.coll-detail-title{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:clamp(24px,3.4vw,34px);margin:16px 0 6px;color:var(--gold-hi)}
 .coll-detail-desc{color:#c4d6bd;line-height:1.6;max-width:720px;margin:0 0 6px}
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin-top:22px}
 .plan-day{background:#0a2e22;border:1px solid var(--line-gold);border-radius:16px;padding:18px}
-.plan-day h3{font-family:"Playfair Display",Georgia,serif;margin:0 0 12px;color:var(--gold-hi);font-size:20px}
+.plan-day h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;margin:0 0 12px;color:var(--gold-hi);font-size:20px}
 .meal-row{margin-bottom:12px}
 .meal-row:last-child{margin-bottom:0}
 .meal-label{display:block;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#aec7b2;margin-bottom:5px}
@@ -1489,7 +1492,7 @@ body.collectionsview #heroCarousel,body.collectionsview .spices,body.collections
 .plan-note{color:#aec7b2;line-height:1.6;margin:20px 0 0}
 /* ===== Personalised meal plan: profile form, BMI + calorie summary ===== */
 .plan-card{background:#0a2e22;border:1px solid var(--line-gold);border-radius:16px;padding:22px;margin-top:22px}
-.plan-card h3{font-family:"Playfair Display",Georgia,serif;margin:0 0 6px;color:var(--gold-hi);font-size:23px;line-height:1.2}
+.plan-card h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;margin:0 0 6px;color:var(--gold-hi);font-size:23px;line-height:1.2}
 .plan-card .sub{color:#c4d6bd;line-height:1.6;margin:0 0 18px;max-width:720px}
 .pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .pf-field{display:flex;flex-direction:column;gap:6px}
@@ -1505,7 +1508,7 @@ body.collectionsview #heroCarousel,body.collectionsview .spices,body.collections
 .plan-btn.ghost:hover{background:var(--gold-deep);color:#04120d}
 .plan-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:6px}
 .plan-stat{background:#103a2a;border:1px solid #26523c;border-radius:12px;padding:14px}
-.plan-stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:24px;color:var(--gold-hi);line-height:1.1}
+.plan-stat b{display:block;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:24px;color:var(--gold-hi);line-height:1.1}
 .plan-stat span{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#aec7b2}
 .plan-day .day-total{display:block;margin-top:10px;font-size:13px;font-weight:800;color:#c4d6bd}
 .plan-disclaimer{color:#aec7b2;line-height:1.6;margin:20px 0 0;font-size:14px;border:1px solid #26523c;border-radius:12px;padding:14px 16px;background:#0a2b20}
@@ -1536,7 +1539,7 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 #dpMain[hidden],#dpProfileCard[hidden],#dpSummaryCard[hidden],#dpPlanWrap[hidden],#dpAttendCard[hidden],#dpTrackCard[hidden],#dpQuoteWrap[hidden]{display:none!important}
 .dp-userbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0a2e22;border:1px solid var(--line-gold);border-radius:16px;padding:16px 20px;margin-top:22px}
 .dp-userbar .dp-who{flex:1;min-width:200px}
-.dp-userbar .dp-who b{font-family:"Playfair Display",Georgia,serif;font-size:20px;color:var(--gold-hi);display:block;line-height:1.2}
+.dp-userbar .dp-who b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:20px;color:var(--gold-hi);display:block;line-height:1.2}
 .dp-userbar .dp-who span{color:#c4d6bd;font-size:14px;word-break:break-all}
 .dp-device-note{color:#aec7b2;line-height:1.6;margin:12px 0 0;font-size:14px}
 .dp-streak{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
@@ -1545,7 +1548,7 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 .dp-attend-btn[disabled]{opacity:.65;cursor:default}
 .dp-cal{margin-top:18px}
 .dp-cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.dp-cal-head b{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:var(--gold-hi)}
+.dp-cal-head b{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:19px;color:var(--gold-hi)}
 .dp-cal-head span{color:#aec7b2;font-size:13px;font-weight:700}
 .dp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
 .dp-cal-dow{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#aec7b2;text-align:center;padding:4px 0}
@@ -1561,19 +1564,19 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 /* ===== Diet Plan extras: budget cost, quote, badges, water & weight trackers ===== */
 .dp-quote{margin-top:18px;background:#14351f;border:1px solid var(--gold);border-radius:16px;padding:16px 20px}
 .dp-quote .q-label{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#aec7b2}
-.dp-quote p{margin:6px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:19px;line-height:1.45;color:var(--gold-hi)}
+.dp-quote p{margin:6px 0 0;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:19px;line-height:1.45;color:var(--gold-hi)}
 .plan-day .day-cost{display:block;margin-top:3px;font-size:13px;font-weight:800;color:#9ed08a}
 .dp-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .dp-badge{flex:1;min-width:140px;background:#103a2a;border:1px solid #26523c;border-radius:12px;padding:12px 14px;color:#93a892}
-.dp-badge b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:16.5px;color:#93a892;line-height:1.25}
+.dp-badge b{display:block;font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:16.5px;color:#93a892;line-height:1.25}
 .dp-badge span{font-size:12.5px;font-weight:700;line-height:1.45;display:block;margin-top:3px}
 .dp-badge.earned{border-color:var(--gold);background:var(--gold-deep);color:#ffe9a8}
 .dp-badge.earned b{color:#fff3c4}
-.dp-sub-h{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:var(--gold-hi);margin:26px 0 6px;line-height:1.25}
+.dp-sub-h{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:19px;color:var(--gold-hi);margin:26px 0 6px;line-height:1.25}
 .dp-water-bar{height:14px;background:#103a2a;border:1px solid #26523c;border-radius:999px;overflow:hidden;margin:12px 0}
 .dp-water-fill{height:100%;background:linear-gradient(90deg,#8a6d1f,var(--gold-bright));border-radius:999px;transition:width .3s ease}
 .dp-water-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dp-water-count{font-family:"Playfair Display",Georgia,serif;font-size:22px;color:var(--gold-hi)}
+.dp-water-count{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-size:22px;color:var(--gold-hi)}
 .dp-mini-btn{background:#0a2b20;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:9px 16px;font-weight:900;font-size:14px;min-height:42px;cursor:pointer}
 .dp-mini-btn:hover{background:var(--gold-deep);color:#04120d}
 .dp-wform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
@@ -1618,14 +1621,14 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 /* ============================================================
    EMERALD ROYAL — final theme layer (whole site)
    Deep emerald green + antique gold + warm cream: a halal
-   premium, fresh-food luxury look. Elegant Playfair Display
-   headings, refined Jost text, calm generous spacing, soft
+   premium, fresh-food luxury look. Elegant Cinzel
+   headings, refined Montserrat text, calm generous spacing, soft
    radii and hairline gold dividers throughout — nav, hero,
    cards, dialogs, Diet Plan, Collections and footer alike.
    NOTE for the recipe-page generator: static recipe pages
    should be regenerated with these same tokens — emerald
    #04150f / #0c3123, gold #c9a227 / #ecd27c, cream #f7efdb,
-   Playfair Display + Jost.
+   Cinzel + Montserrat.
    ============================================================ */
 :root{
   --ink:#f7efdb; --muted:#aec7b2;
@@ -1637,8 +1640,8 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
   color-scheme:dark;
 }
 html,body{background:#04150f!important}
-body{font-family:"Jost",system-ui,sans-serif;letter-spacing:.01em}
-h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif}
+body{font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;letter-spacing:.01em}
+h1,h2,h3,h4{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif}
 ::selection{background:var(--gold);color:#04150f}
 ::placeholder{color:#87a48c}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -1669,10 +1672,10 @@ h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif}
 /* header — deep emerald, hairline gold, refined pills */
 .topbar{background:#03110c}
 .navbar{background:rgba(6,35,26,.97);box-shadow:0 1px 0 var(--line-gold),0 12px 32px rgba(0,0,0,.45)}
-.brand-name{font-family:"Playfair Display",Georgia,serif;font-weight:700;letter-spacing:.02em}
-.brand-name small{font-family:"Jost",system-ui,sans-serif;letter-spacing:.22em}
+.brand-name{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:700;letter-spacing:.02em}
+.brand-name small{font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;letter-spacing:.22em}
 .logo-ring{box-shadow:0 0 0 1px rgba(201,162,39,.4),0 0 20px rgba(201,162,39,.18)}
-.navlinks button{font-family:"Jost",system-ui,sans-serif;letter-spacing:.03em}
+.navlinks button{font-family:"Montserrat","Noto Naskh Arabic","Noto Nastaliq Urdu",system-ui,sans-serif;letter-spacing:.03em}
 
 /* cinematic hero — dramatic emerald glow, gold-ringed plate */
 .hero-carousel,.hero-slide,.grown-hero{background:#04150f!important}
@@ -1691,8 +1694,8 @@ h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif}
 .card,.blog-card{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
 .card:hover,.blog-card:hover{box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 0 1px rgba(201,162,39,.25)}
 .card .body{padding:17px 18px 19px}
-.card h3,.blog-card h3{font-family:"Playfair Display",Georgia,serif;font-weight:700}
-.badge{font-family:"Playfair Display",Georgia,serif}
+.card h3,.blog-card h3{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif;font-weight:700}
+.badge{font-family:"Cinzel","Noto Naskh Arabic","Noto Nastaliq Urdu",Georgia,serif}
 dialog{border-radius:22px}
 .cat-head,.grown-head,.kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,
 .review-form,.contact-form,.plan-card,.winter-pair{border-radius:18px}
@@ -2007,7 +2010,7 @@ footer,.copyright{background:#03110c}
 </main>
 <noscript>
 <section class="wrap" style="padding:28px 20px 40px" aria-label="All recipes on Little Bites Kids">
-<h2 style="font-family:'Playfair Display',Georgia,serif">All Recipes on Little Bites Kids</h2>
+<h2 style="font-family:'Cinzel','Noto Naskh Arabic','Noto Nastaliq Urdu',Georgia,serif">All Recipes on Little Bites Kids</h2>
 <p>Little Bites Kids has 56 easy recipes for kids and 100 Grown-Ups Corner (Adult) recipes — 156 recipes in total at littlebiteskids.dpdns.org, including a halal Winter Collection of 12 December recipes in kids and adult versions. Enable JavaScript to search, filter and open each recipe with ingredients and steps.</p>
 <h3>Easy Recipes for Kids (56)</h3>
 <ul><li>Banana Oat Pancakes</li><li>Cheesy Chicken Pasta</li><li>Mango Yogurt Parfait</li><li>Rainbow Veggie Sandwich</li><li>Chocolate Mug Cake</li><li>Crispy Potato Smiles</li><li>Strawberry Milkshake</li><li>Mini Chicken Sliders</li><li>Fruit Chaat Cups</li><li>Vanilla Sprinkle Cupcakes</li><li>Egg &amp; Cheese Muffins</li><li>Oat Energy Balls</li><li>Cinnamon French Toast Sticks</li><li>Berry Smoothie Bowl</li><li>Cheesy Veggie Quesadillas</li><li>Chicken Fried Rice</li><li>Apple Nachos</li><li>Cucumber Sushi Rolls</li><li>Banana Nice Cream</li><li>Watermelon Lemonade</li><li>Blueberry Waffles</li><li>Strawberry Overnight Oats</li><li>Mini Veggie Pizzas</li><li>Tomato Soup &amp; Grilled Cheese Dippers</li><li>Mac &amp; Cheese Cups</li><li>Hummus &amp; Veggie Cups</li><li>Banana Sushi Rolls</li><li>Rainbow Sprinkle Popcorn</li><li>Berry Yogurt Bark</li><li>Marshmallow Cereal Treats</li><li>Mango Lassi</li><li>Creamy Hot Chocolate</li><li>Mini Aloo Paratha Bites</li><li>Rainbow Chicken Noodle Stir-Fry</li><li>Crispy Corn &amp; Cheese Fritters</li><li>Orange Carrot Sunshine Juice</li><li>Kids Chicken Biryani (Mild)</li><li>Cheese Paratha Rolls</li><li>Chicken Tikka Bites</li><li>Daal &amp; Rice Bowl</li><li>Vegetable Pakora</li><li>Chana Chaat Cups</li><li>Sweet Lassi</li><li>Gulab Jamun Bites</li><li>Baked Chicken &amp; Veggie Meatballs</li><li>Mango Coconut Chia Pudding</li><li>Spinach &amp; Cheese Pinwheels</li><li>Apple Cinnamon Breakfast Muffins</li><li>Little Gajar Halwa Cups</li><li>Little Matar Pulao Bowls</li><li>Mild Palak Paneer Bowls</li><li>Golden Gobi Cheese Bites</li><li>Orange &amp; Banana Yogurt Pots</li><li>Creamy Guava Smoothie</li><li>Cheesy Sweet Potato Wedges</li><li>Baked Fish Fingers with Yogurt Dip</li></ul>
@@ -2029,7 +2032,7 @@ footer,.copyright{background:#03110c}
     <p>All 56 Little Bites Kids recipes in one place — easy breakfasts, lunchbox heroes, after-school snacks, sweet desserts, refreshing drinks and mild Pakistani &amp; Indian favourites. Everything is 100% halal, kid-approved and simple enough for small helpers to join in. Tap any card for ingredients, steps and a serving scaler.</p>
   </div>
   <div class="recipes-head">
-    <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Kids <em style="font-style:normal;color:var(--orange)">Recipes</em></h2>
+    <h2 style="font-family:'Cinzel','Noto Naskh Arabic','Noto Nastaliq Urdu',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Kids <em style="font-style:normal;color:var(--orange)">Recipes</em></h2>
     <div class="searchbox">
       <input id="kidsSearch" type="search" placeholder="Search kids recipes…" aria-label="Search kids recipes" autocomplete="off">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -2169,7 +2172,7 @@ footer,.copyright{background:#03110c}
     <p>Recipes for adults only. Bigger flavours, real chilli heat and restaurant-style dishes — Continental grills and pastas, Chinese wok favourites, full-spice Desi classics and steaming Ramen &amp; Noodles bowls, plus café drinks, loaded snacks and indulgent desserts to finish. Every recipe is also sorted the Kids way — by meal: Breakfast, Lunch &amp; Dinner, Snacks, Desserts and Drinks — so tap a gold meal chip to see just that course, and combine it with a cuisine chip to narrow it down further. All meat recipes use halal ingredients, and every drink here is alcohol-free.</p>
   </div>
   <div class="recipes-head">
-    <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Adult <em style="font-style:normal;color:var(--red)">Recipes</em></h2>
+    <h2 style="font-family:'Cinzel','Noto Naskh Arabic','Noto Nastaliq Urdu',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Adult <em style="font-style:normal;color:var(--red)">Recipes</em></h2>
     <div class="searchbox">
       <input id="grownSearch" type="search" placeholder="Search grown-up recipes…" aria-label="Search grown-up recipes" autocomplete="off">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -2195,7 +2198,7 @@ footer,.copyright{background:#03110c}
     <p>Takeaway favourites made at home — and every recipe is 100% halal. Crispy burgers and zingers, cheesy pizzas, golden chicken nuggets and strips, shawarma and peri wraps, club sandwiches, hot dogs, loaded fries, nachos and sticky wings. Tap any card for ingredients, steps and a serving scaler.</p>
   </div>
   <div class="recipes-head">
-    <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Fast Food <em style="font-style:normal;color:var(--gold-hi)">Menu</em></h2>
+    <h2 style="font-family:'Cinzel','Noto Naskh Arabic','Noto Nastaliq Urdu',Georgia,serif;font-size:clamp(26px,3.4vw,36px);margin:0;font-weight:700">Fast Food <em style="font-style:normal;color:var(--gold-hi)">Menu</em></h2>
     <div class="searchbox">
       <input id="fastSearch" type="search" placeholder="Search fast food…" aria-label="Search fast food recipes" autocomplete="off">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -2244,7 +2247,7 @@ footer,.copyright{background:#03110c}
 </section>
 <noscript>
 <section class="wrap" style="padding:28px 20px 40px" aria-label="Little Bites Kids blog posts">
-<h2 style="font-family:'Playfair Display',Georgia,serif">Little Bites Kids Blog</h2>
+<h2 style="font-family:'Cinzel','Noto Naskh Arabic','Noto Nastaliq Urdu',Georgia,serif">Little Bites Kids Blog</h2>
 <p>Helpful halal family-food articles on Little Bites Kids: Healthy Kids Lunchbox Ideas That Actually Come Back Empty; Winter Foods for Kids — Cosy December Plates for Little Eaters; Easy Halal Breakfasts for Busy School Mornings; Picky Eaters — Gentle Tricks That Work at Real Family Tables; Budget Family Meals — One Weekly Shop, Five Happy Dinners; Ramadan &amp; School Snacks — Prep Once, Snack All Week. Enable JavaScript to read each post in full.</p>
 </section>
 </noscript>
