@@ -1439,6 +1439,59 @@ body.grownview .cine-promo,body.reviewview .cine-promo,body.catview .cine-promo,
 @media (max-width:640px){ .cine-promo .go{margin-left:0;width:100%;justify-content:center} .cine-nav-btn{padding:9px 12px;font-size:13.5px} }
 html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
 
+
+/* ===== Upgrade: collections, meal plan, quick/age filters, dialog extras ===== */
+#collections,#mealplan{display:none}
+body.collectionsview #collections,body.mealplanview #mealplan{display:block}
+body.collectionsview #heroCarousel,body.collectionsview .spices,body.collectionsview .banner,body.collectionsview .profile,body.collectionsview .featured,body.collectionsview #recipes,body.collectionsview #kids,body.collectionsview #grownups,body.collectionsview #fastfood,body.collectionsview #winter,body.collectionsview #blog,body.collectionsview #reviews,body.collectionsview .why,body.collectionsview .about,body.collectionsview .grown-promo,body.collectionsview .fast-promo,body.collectionsview .winter-promo,body.collectionsview .blog-promo,body.collectionsview .reviews-promo,body.collectionsview .cine-promo,body.collectionsview .contact,body.collectionsview .ad-home,
+body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .banner,body.mealplanview .profile,body.mealplanview .featured,body.mealplanview #recipes,body.mealplanview #kids,body.mealplanview #grownups,body.mealplanview #fastfood,body.mealplanview #winter,body.mealplanview #blog,body.mealplanview #reviews,body.mealplanview .why,body.mealplanview .about,body.mealplanview .grown-promo,body.mealplanview .fast-promo,body.mealplanview .winter-promo,body.mealplanview .blog-promo,body.mealplanview .reviews-promo,body.mealplanview .cine-promo,body.mealplanview .contact,body.mealplanview .ad-home{display:none}
+.coll-nav-btn,.plan-nav-btn{flex:none;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;cursor:pointer}
+.coll-nav-btn:hover,.plan-nav-btn:hover{background:var(--gold-deep);color:#000}
+.coll-nav-btn.on,.plan-nav-btn.on{background:var(--gold);color:#000;border-color:var(--gold-bright)}
+@media (max-width:640px){.coll-nav-btn,.plan-nav-btn{padding:9px 12px;font-size:13.5px}}
+.qtag{background:var(--gold);color:#000;border-radius:999px;padding:2px 8px;font-weight:900;font-size:11px}
+.x-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:2px 0 16px}
+.x-filters .xf-label{font-size:12.5px;font-weight:800;color:#b8a88f;margin-right:2px}
+.x-filters button{background:#14110a;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:38px}
+.x-filters button:hover{border-color:var(--gold-bright)}
+.x-filters button.on{background:var(--gold);border-color:var(--gold-bright);color:#000}
+.coll-head h2{font-family:"Baloo 2",cursive;font-size:clamp(30px,4.4vw,44px);margin:12px 0 8px;line-height:1.12}
+.coll-head h2 em{font-style:normal;color:var(--gold-hi)}
+.coll-head p{color:#cdb887;line-height:1.65;max-width:740px;margin:0}
+#collCards[hidden],#collDetail[hidden]{display:none!important}
+.coll-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:24px 0 10px}
+.coll-card{text-align:left;background:#12100b;border:1px solid var(--line-gold);border-radius:16px;padding:20px;color:#f5ead3;cursor:pointer;font:inherit}
+.coll-card:hover{border-color:var(--gold-bright)}
+.coll-card h3{font-family:"Baloo 2",cursive;font-size:21px;margin:0 0 6px;color:var(--gold-hi);line-height:1.2}
+.coll-card p{margin:0 0 12px;color:#cdb887;line-height:1.55;font-size:14.5px}
+.coll-count{font-weight:900;color:var(--gold-bright);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.coll-detail-title{font-family:"Baloo 2",cursive;font-size:clamp(24px,3.4vw,34px);margin:16px 0 6px;color:var(--gold-hi)}
+.coll-detail-desc{color:#cdb887;line-height:1.6;max-width:720px;margin:0 0 6px}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin-top:22px}
+.plan-day{background:#12100b;border:1px solid var(--line-gold);border-radius:16px;padding:18px}
+.plan-day h3{font-family:"Baloo 2",cursive;margin:0 0 12px;color:var(--gold-hi);font-size:20px}
+.meal-row{margin-bottom:12px}
+.meal-row:last-child{margin-bottom:0}
+.meal-label{display:block;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b8a88f;margin-bottom:5px}
+.meal-link{width:100%;text-align:left;background:#1a1712;border:1px solid #35342f;color:#f5ead3;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;font-weight:700;line-height:1.3}
+.meal-link small{display:block;color:#cdb887;font-weight:600;margin-top:3px;font-size:12.5px}
+.meal-link:hover{border-color:var(--gold-bright)}
+.plan-note{color:#b8a88f;line-height:1.6;margin:20px 0 0}
+.ing-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ing-item input{width:19px;height:19px;accent-color:#d4af37;margin-top:1px;flex:none;cursor:pointer}
+.ing-item input:checked ~ b,.ing-item input:checked ~ span{opacity:.45;text-decoration:line-through}
+.lang-toggle{display:inline-flex;gap:5px;margin:0 0 14px;background:#14110a;border:1px solid var(--line-gold);border-radius:999px;padding:4px}
+.lang-toggle button{border:0;background:transparent;color:var(--gold-hi);border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;font-size:13.5px}
+.lang-toggle button.on{background:var(--gold);color:#000}
+.wa-btn{text-decoration:none;display:inline-flex;align-items:center}
+@media print{
+  .ad-slot{display:none!important}
+  body.printing-recipe > *:not(dialog){display:none!important}
+  body.printing-recipe dialog{position:static!important;max-height:none!important;overflow:visible!important;width:100%!important;max-width:100%!important;box-shadow:none!important}
+  body.printing-recipe dialog .modal-actions,body.printing-recipe dialog .modal-fav,body.printing-recipe dialog .modal-close,body.printing-recipe dialog .scaler,body.printing-recipe dialog .lang-toggle,body.printing-recipe dialog .ing-item input{display:none!important}
+  body.printing-recipe dialog .modal-hero img{height:170px}
+}
+
 </style>
 </head>
 <body>
@@ -1459,6 +1512,8 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
     <button type="button" class="fast-nav-btn" id="fastNavBtn">Fast Food</button>
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter Collection</button>
     <button type="button" class="blog-nav-btn" id="blogNavBtn">Blog</button>
+    <button type="button" class="coll-nav-btn" id="collectionsNavBtn">Collections</button>
+    <button type="button" class="plan-nav-btn" id="mealplanNavBtn">7-Day Meal Plan</button>
     <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
@@ -2028,6 +2083,59 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
 <p>Helpful halal family-food articles on Little Bites Kids: Healthy Kids Lunchbox Ideas That Actually Come Back Empty; Winter Foods for Kids — Cosy December Plates for Little Eaters; Easy Halal Breakfasts for Busy School Mornings; Picky Eaters — Gentle Tricks That Work at Real Family Tables; Budget Family Meals — One Weekly Shop, Five Happy Dinners; Ramadan &amp; School Snacks — Prep Once, Snack All Week. Enable JavaScript to read each post in full.</p>
 </section>
 </noscript>
+
+
+<section class="wrap" id="collections" aria-labelledby="collectionsTitle">
+  <div class="coll-head">
+    <button type="button" class="back-btn" id="collBack">&larr; Home</button>
+    <h2 id="collectionsTitle">Recipe <em>Collections</em></h2>
+    <p>Hand-picked sets from our 150+ recipes — every single one 100% halal. Quick weeknight dinners, lunchbox heroes, Ramadan favourites, budget-friendly family meals and takeaway-style fakeaways you can make at home. Tap a collection, then tap any recipe to cook it.</p>
+  </div>
+  <div class="coll-cards" id="collCards">
+    <button type="button" class="coll-card" data-collection="quick30">
+      <h3>30-Minute Dinners</h3>
+      <p>Full family dinners on the table in half an hour or less — for busy school nights.</p>
+      <span class="coll-count"></span>
+    </button>
+    <button type="button" class="coll-card" data-collection="lunchbox">
+      <h3>School Lunchbox</h3>
+      <p>Boxes that come back empty — wraps, rolls, mini pizzas and make-ahead bites kids love.</p>
+      <span class="coll-count"></span>
+    </button>
+    <button type="button" class="coll-card" data-collection="ramadan">
+      <h3>Ramadan Special</h3>
+      <p>Iftar favourites — pakoras, chaats, kebabs, cool lassis and sweet endings, all halal.</p>
+      <span class="coll-count"></span>
+    </button>
+    <button type="button" class="coll-card" data-collection="budget">
+      <h3>Budget Meals</h3>
+      <p>Big flavour from simple, affordable ingredients — daals, potatoes, rice and eggs.</p>
+      <span class="coll-count"></span>
+    </button>
+    <button type="button" class="coll-card" data-collection="fakeaways">
+      <h3>Family Fakeaways</h3>
+      <p>Takeaway night at home — zingers, burgers, pizzas, wings and loaded fries, 100% halal.</p>
+      <span class="coll-count"></span>
+    </button>
+  </div>
+  <div id="collDetail" hidden>
+    <button type="button" class="back-btn" id="collDetailBack">&larr; All collections</button>
+    <h3 class="coll-detail-title" id="collDetailTitle"></h3>
+    <p class="coll-detail-desc" id="collDetailDesc"></p>
+    <p class="count" id="collCount" aria-live="polite"></p>
+    <div class="grid" id="collGrid"></div>
+  </div>
+</section>
+
+<section class="wrap" id="mealplan" aria-labelledby="mealplanTitle">
+  <div class="coll-head">
+    <button type="button" class="back-btn" id="planBack">&larr; Home</button>
+    <h2 id="mealplanTitle">7-Day <em>Meal Plan</em></h2>
+    <p>A full week for kids and family — breakfast, lunch and dinner, every meal 100% halal and every dish already on this site. Tap any meal to open its full recipe with ingredients and steps.</p>
+  </div>
+  <div class="plan-grid" id="planGrid"></div>
+  <p class="plan-note">Tip: open each recipe and use the shopping-list copy button to build your weekly shopping in minutes.</p>
+</section>
 
 <section class="wrap" id="reviews" aria-labelledby="reviewsTitle">
   <div class="reviews-head">
@@ -3164,6 +3272,63 @@ var searchEl = document.getElementById("search");
 var dialog = document.getElementById("recipeDialog");
 var toastEl = document.getElementById("toast");
 var current = null, servings = 0, toastTimer = null;
+/* ===== Competitor-inspired upgrades: time/difficulty helpers, ingredient
+   search, quick + kids-age filters, Roman Urdu step summaries ===== */
+var xQuick = {main:false, kids:false, grown:false, fast:false};
+var kidsAgeGroup = "All";
+function timeMins(r){
+  var s = String(r.time||""), mins = 0, m = s.match(/(\d+)\s*hr/);
+  if(m) mins += parseInt(m[1],10)*60;
+  var m2 = s.match(/(\d+)\s*min/); if(m2 && !m) mins += parseInt(m2[1],10);
+  if(!mins){ var m3 = s.match(/(\d+)/); if(m3) mins = parseInt(m3[1],10); }
+  return mins;
+}
+function isQuick(r){ var t = timeMins(r); return t>0 && t<=30; }
+function ingText(r){ return r.ingredients.map(function(i){ return i[1]; }).join(" "); }
+function matchQ(r, q, extra){
+  if(!q) return true;
+  return (r.title+" "+r.cat+" "+(extra||"")+" "+r.intro+" "+ingText(r)).toLowerCase().indexOf(q) !== -1;
+}
+function kidsAgeOk(r){
+  if(kidsAgeGroup==="All") return true;
+  var n = parseInt(String(r.age||"").replace(/[^0-9]/g,""), 10);
+  if(isNaN(n)) return true;
+  /* Suitability: a recipe belongs to an age group when its minimum age is
+     at or below the group's upper end — a 4+ dish suits a 4-5 year old in
+     the 2-5 group, and a 2+ dish is still fine for older kids in 6-12. */
+  if(kidsAgeGroup==="2-5") return n<=5;
+  return n<=12; /* 6-12 */
+}
+var URDU_STEPS = {
+"biryani":["Chawal alag se ubaal kar adhe pakayein, namak aur sabut garam masala daal kar.","Chicken ko dahi, biryani masala, adrak lehsan aur timatar ke sath bhun kar masala tayyar karein.","Degchi mein chawal aur chicken ki teh lagayein, upar hara dhania, podina, tali pyaz aur zarday ka rang daalein.","Halki aanch par 15 minute dum dein, phir ehtiyat se mix karke raita ke sath serve karein."],
+"g-sindhi":["Chicken ko dahi, Sindhi biryani masala, aaloo bukhara aur timatar ke sath tez masalay mein bhunein.","Chawal 70% ubaal kar chaan lein.","Degchi mein masala aur chawal ki teh lagayein, upar lemon, hara masala aur rang daalein.","20 minute dum dein — khushboo aaye to samjhein biryani tayyar hai."],
+"g-karahi":["Karahi mein tail garam karke chicken tez aanch par bhunein jab tak rang badal jaye.","Adrak lehsan aur timatar daal kar bhunein, timatar naram ho jayein to namak, kali mirch aur hari mirch daalein.","Dahi daal kar masala tail chhorne tak pakayein.","Upar julienne adrak aur hara dhania daal kar naan ke sath garam serve karein."],
+"g-nihari":["Tail mein gosht, adrak lehsan aur nihari masala daal kar achi tarah bhunein.","Pani daal kar halki aanch par gosht galne tak pakayein, ya pressure cooker mein 45 minute dein.","Aata ghol kar daalein taake shorba garha ho jaye, 10 minute aur pakayein.","Tali pyaz, adrak, hari mirch aur lemon ke sath serve karein."],
+"g-haleem":["Gehun, jau aur daalein bhigo kar gosht ke sath galne tak pakayein.","Sab cheezen mila kar ghota lagayein taake haleem ek jaan ho jaye.","Haleem masala aur namak mila kar halki aanch par pakayein.","Tali pyaz, adrak, hari mirch, chaat masala aur lemon ke sath serve karein."],
+"g-pulao":["Yakhni ke liye gosht, sabut garam masala, pyaz aur adrak lehsan pani mein pakayein.","Tail mein pyaz sunehri karke yakhni aur bhigay chawal daalein.","Pani chawal se ek ungli upar rakhein, tez aanch par pani khushk karein.","15 minute dum dein, phir naram hath se khol kar serve karein."],
+"daalrice":["Daal ko haldi aur namak ke sath galne tak ubaal lein.","Chawal alag se ubaal kar daal ke sath layer ya mix karein.","Ghee mein lehsan, zeera aur sabut laal mirch ka tarka lagayein.","Tarka daal par daal kar garam chawal ke sath serve karein."],
+"pakora":["Besan mein namak, laal mirch, zeera, ajwain aur hara dhania mila kar garha batter banayein.","Sabziyan — pyaz, aaloo, palak — batter mein achi tarah lapetein.","Tail garam karke darmiyani aanch par sunehray aur kurkure hone tak talein.","Imli ya podina chutney ke sath garam serve karein."],
+"g-samosachaat":["Samosay talein ya bake karke plate mein tor kar rakhein.","Upar dahi phenta hua, imli chutney aur podina chutney daalein.","Chana, kati pyaz, timatar, hari mirch aur chaat masala chhirkein.","Sev aur hara dhania daal kar foran serve karein, samosa kurkura rahe."],
+"gulabjamun":["Khowa (ya milk powder), maida aur ek chutki baking soda se naram aata goondhein.","Choti goliyan bana kar halki aanch par ahista talein, har taraf sunehri karein.","Garam sheera (chini, pani, elaichi) mein jamun 30 minute bhigo dein.","Garam ya thanday, jaisay pasand hon, serve karein."],
+"sweetlassi":["Thanda dahi, chini aur thora sa doodh blender mein daalein.","Achi tarah blend karein jab tak jhaag ban jaye.","Glass mein baraf daal kar lassi bharein.","Upar ek chutki elaichi ya pista chhirkein aur thanda serve karein."],
+"mangolassi":["Pakay aam ka gudda, dahi, doodh aur chini blender mein daalein.","Smooth hone tak blend karein, zyada garha ho to thora doodh aur milayein.","Baraf ke sath thanda serve karein.","Upar aam ke chotay tukray ya pista sajayein."],
+"pancakes":["Keelay ko kantay se achi tarah masal lein, anday aur doodh milayein.","Jai (oats), maida, baking powder aur dar chini mila kar batter banayein, 5 minute rakhein.","Halki aanch par non-stick pan mein chotay pancakes banayein, dono taraf sunehray karein.","Shehad aur keelay ke slice ke sath garam serve karein."],
+"waffles":["Maida, baking powder, chini aur namak mix karein; anday, doodh aur makhan alag phentein.","Dono mila kar naram batter banayein, blueberries ahista fold karein.","Waffle maker garam karke har waffle sunehra aur kurkura hone tak banayein.","Shehad ya maple syrup ke sath serve karein."],
+"minipizza":["Choti naan ya pizza base par pizza sauce lagayein.","Upar mozzarella cheese aur rang barang sabziyan — shimla mirch, makai, timatar — rakhein.","Oven mein cheese pighalne aur kinare sunehray hone tak bake karein.","Halka thanda karke bachon ko serve karein."],
+"g-pizza":["Pizza base par sauce, cheese aur BBQ chicken ke tukray lagayein.","Pyaz aur shimla mirch upar rakhein, oregano chhirkein.","Tez garam oven mein 12–15 minute bake karein, cheese bubbly ho jaye.","Slice karke garam serve karein."],
+"sliders":["Chotay chicken tukron ko namak, kali mirch aur lehsan ke sath fry ya grill karein.","Mini buns ko makhan laga kar halka sa sek lein.","Har bun mein chicken, salad patta, timatar aur mayo lagayein.","Fries ke sath garam serve karein."],
+"g-burger":["Qeemay ke do patlay patties banayein, namak kali mirch lagayein.","Tez garam pan mein dono taraf sek kar cheese slice rakh kar pighlayein.","Bun toast karke sauce, salad, pyaz aur double patty lagayein.","Foran serve karein — yehi asli smash burger maza hai."],
+"noodlestirfry":["Noodles ubaal kar chaan lein, thora tail mila kar rakhein.","Karahi mein tail garam karke chicken aur adrak lehsan bhunein.","Rang barang sabziyan daal kar tez aanch par 2–3 minute chalate rahein.","Noodles aur soy sauce mila kar toss karein aur garam serve karein."],
+"g-hakka":["Noodles ubaal kar thanday pani se dho kar rakhein.","Wok mein chicken strips tez aanch par bhunein.","Sabziyan, soy sauce aur sirka daal kar toss karein.","Noodles mila kar 2 minute tez aanch par chalate hue serve karein."],
+"g-ramen-chicken":["Chicken ko soy sauce aur adrak ke sath halka sa pakayein, broth tayyar rakhein.","Broth mein mirch wala tail, lehsan aur ramen masala milayein.","Noodles broth mein 3–4 minute pakayein.","Bowl mein noodles, chicken, ubla anda aur hara pyaz saja kar serve karein."],
+"g-halwapuri":["Suji ko ghee mein khushboo aane tak bhunein.","Chini wala garam pani ahista daal kar chalate rahein, halwa garha ho jaye.","Elaichi aur meway daal kar dum dein.","Halwa garam pooriyon aur cholay ke sath serve karein."],
+"w-saag-adult":["Sarson, palak aur bathua achi tarah dho kar kaat lein, pyaz, lehsan, adrak aur hari mirch ke sath cooker mein galne tak pakayein.","Saag ko zyada bareek na peesein \u2014 halka dardara rakhein aur lakri ke ghote se achi tarah ghota lagayein.","Makki ka aata mila kar halki aanch par 15 minute pakayein, namak akhir mein theek karein.","Makki ki garam rotiyon ke sath serve karein, upar ghee-lehsan ka tarka aur safed makhan rakhein."],
+"g-chapli":["Qeemay mein timatar, pyaz, hari mirch, anaar dana aur chapli masala milayein.","30 minute rakh kar phir chapte kebab banayein, upar timatar slice lagayein.","Taway par darmiyani aanch par dono taraf sunehray talein.","Naan, pyaz aur chutney ke sath serve karein."],
+"tikkabites":["Chicken tukron ko dahi, tikka masala, lemon aur adrak lehsan mein 30 minute marinate karein.","Seekhon par laga kar grill ya pan mein har taraf se sek lein.","Kinare halke jalay hue (char) aayein to tayyar hai.","Podina chutney aur lemon ke sath serve karein."],
+"alooparatha":["Ublay aaloo mein namak, laal mirch, hara dhania aur zeera mila kar masala banayein.","Aatay ki choti roti bel kar aaloo bhar dein aur ahista paratha bel lein.","Taway par ghee laga kar dono taraf sunehra aur kurkura sek lein.","Dahi ya makhan ke sath garam serve karein."],
+"chanachaat":["Ublay chanay bowl mein lein, kati pyaz, timatar aur hari mirch milayein.","Dahi, imli chutney, chaat masala aur lemon ka ras milayein.","Upar hara dhania aur papri ke tukray daalein.","Thanda ya kamray ke darjay par foran serve karein."],
+"fishfingers":["Machhli ki ungli numa strips par namak, kali mirch aur lemon lagayein.","Pehle maida, phir phenta anda, phir bread crumbs ki teh lagayein.","Halka tail laga kar bake karein ya kam tail mein sunehri talein.","Dahi wali dip ke sath garam serve karein."]
+};
 
 function heartSVG(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9.1C.9 8.4 3 5 6.6 5c2 0 3.6 1.1 4.6 2.7h1.6C13.8 6.1 15.4 5 17.4 5 21 5 23.1 8.4 21.7 11.9 19.6 16.3 12 21 12 21Z" transform="scale(.94) translate(.7,0)"/></svg>';}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -3212,7 +3377,8 @@ function filtered(){
   return RECIPES.filter(function(r){
     if(state.cat==="Favourites" && !state.favs[r.id]) return false;
     if(state.cat!=="All" && state.cat!=="Favourites" && r.cat!==state.cat) return false;
-    if(q && (r.title+" "+r.cat+" "+r.intro).toLowerCase().indexOf(q)===-1) return false;
+    if(!matchQ(r,q)) return false;
+    if(xQuick.main && !isQuick(r)) return false;
     return true;
   });
 }
@@ -3261,7 +3427,7 @@ function render(){
         '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
         '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
         '<div class="body"><h3>'+esc(r.title)+'</h3>'+
-        '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>Age '+esc(r.age)+'</span></div></div></article>';
+        '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span><span>Age '+esc(r.age)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+'</div></div></article>';
     }).join("");
   }
 
@@ -3309,19 +3475,21 @@ function fillDialog(){
       '<div><b>'+esc(r.time)+'</b><span>Total time</span></div>'+
       '<div><b>'+servings+'</b><span>Servings</span></div>'+
       '<div><b>'+esc(r.level)+'</b><span>Difficulty</span></div>'+
-      ((r.grown||r.fast) ? '<div><b>'+esc(r.spice||"Medium")+'</b><span>Heat'+(r.fast?" · Fast Food":" · Adult")+'</span></div>' : '<div><b>Age '+esc(r.age)+'</b><span>Good for</span></div>')+'</div>'+
+      ((r.grown||r.fast) ? '<div><b>'+esc(r.spice||"Medium")+'</b><span>Heat'+(r.fast?" · Fast Food":" · Adult")+'</span></div>' : '<div><b>Age '+esc(r.age)+'</b><span>Good for</span></div>')+(isQuick(r)?'<div><b>Quick</b><span>Ready in 30 min or less</span></div>':'')+'</div>'+
     '<div class="modal-cols"><div><h3>Ingre<em>dients</em></h3>'+
       '<div class="scaler"><button type="button" id="serveMinus" aria-label="Fewer servings">−</button>'+
       '<output id="serveOut">'+servings+' serving'+(servings===1?"":"s")+'</output>'+
       '<button type="button" id="servePlus" aria-label="More servings">+</button></div>'+
       '<ul class="ingredients">'+r.ingredients.map(function(ing){
         var q = ing[0]===null ? "" : fmtQty(ing[0]*ratio);
-        return '<li>'+(q?'<b>'+q+'</b> ':'')+'<span>'+esc(ing[1])+'</span></li>';
+        return '<li><label class="ing-item"><input type="checkbox" class="ing-check"> '+(q?'<b>'+q+'</b> ':'')+'<span>'+esc(ing[1])+'</span></label></li>';
       }).join("")+'</ul></div>'+
-    '<div><h3>Let\u2019s <em>cook!</em></h3><ol class="steps">'+
+    '<div><h3>Let\u2019s <em>cook!</em></h3>'+(URDU_STEPS[r.id]?'<div class="lang-toggle" role="group" aria-label="Recipe steps language"><button type="button" class="on" id="stepsEn">English</button><button type="button" id="stepsUr">Roman Urdu</button></div>':'')+'<ol class="steps" id="stepsList">'+
       r.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>';}).join("")+'</ol></div></div>'+
     '<div class="tip"><b>'+(r.grown?"Grown-Ups tip:":(r.fast?"Fast Food tip:":"Little Bites tip:"))+'</b> '+esc(r.tip)+'</div>'+
-    '<div class="modal-actions"><button type="button" class="btn primary" id="copyBtn">Copy ingredients</button>'+
+    '<div class="modal-actions"><button type="button" class="btn primary" id="copyBtn">Copy shopping list</button>'+
+    '<button type="button" class="btn ghost" id="printBtn">Print recipe</button>'+
+    '<a class="btn ghost wa-btn" id="waShare" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(r.title+" — a Little Bites Kids recipe (100% halal): https://littlebiteskids.dpdns.org/#recipes")+'">Share on WhatsApp</a>'+
     '<button type="button" class="btn ghost" id="backBtn">Back to recipes</button></div></div>';
 
   document.getElementById("modalClose").addEventListener("click",function(){ dialog.close(); });
@@ -3330,14 +3498,42 @@ function fillDialog(){
   document.getElementById("serveMinus").addEventListener("click",function(){ if(servings>1){servings--; fillDialog();} });
   document.getElementById("servePlus").addEventListener("click",function(){ if(servings<24){servings++; fillDialog();} });
   document.getElementById("copyBtn").addEventListener("click",function(){
-    var text = r.title+" ("+servings+" servings)\n"+r.ingredients.map(function(ing){
-      return "- "+(ing[0]===null?"":fmtQty(ing[0]*ratio)+" ")+ing[1];
-    }).join("\n");
-    function done(){ toast("Ingredients copied — happy cooking!"); }
+    var boxes = dialog.querySelectorAll(".ing-check");
+    var lines = [];
+    r.ingredients.forEach(function(ing, idx){
+      if(boxes.length && boxes[idx] && boxes[idx].checked) return;
+      lines.push("- "+(ing[0]===null?"":fmtQty(ing[0]*ratio)+" ")+ing[1]);
+    });
+    if(!lines.length){ toast("Everything is ticked \u2014 nothing left to buy"); return; }
+    var text = r.title+" — shopping list ("+servings+" servings)\n"+lines.join("\n")+"\n— Little Bites Kids (100% halal)";
+    function done(){ toast("Shopping list copied — happy cooking!"); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
     } else { fallbackCopy(text); done(); }
   });
+  var printBtn = document.getElementById("printBtn");
+  if(printBtn) printBtn.addEventListener("click",function(){
+    document.body.classList.add("printing-recipe");
+    toast("Print view ready \u2014 use your browser's Print (Ctrl+P) to print or save this recipe");
+    if(!window.__lbkPrintBound){
+      window.__lbkPrintBound = true;
+      dialog.addEventListener("close",function(){ document.body.classList.remove("printing-recipe"); });
+    }
+  });
+  var uSteps = URDU_STEPS[r.id];
+  if(uSteps){
+    var enB = document.getElementById("stepsEn"), urB = document.getElementById("stepsUr"), sList = document.getElementById("stepsList");
+    if(enB && urB && sList){
+      enB.addEventListener("click",function(){
+        enB.classList.add("on"); urB.classList.remove("on");
+        sList.innerHTML = r.steps.map(function(s){ return '<li><span>'+esc(s)+'</span></li>'; }).join("");
+      });
+      urB.addEventListener("click",function(){
+        urB.classList.add("on"); enB.classList.remove("on");
+        sList.innerHTML = uSteps.map(function(s){ return '<li><span>'+esc(s)+'</span></li>'; }).join("");
+      });
+    }
+  }
 }
 function fallbackCopy(text){
   var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
@@ -3535,7 +3731,8 @@ function grownFiltered(){
     if(grownState.meal==="Favourites" && !state.favs[r.id]) return false;
     if(grownState.meal!=="All" && grownState.meal!=="Favourites" && r.meal!==grownState.meal) return false;
     if(grownState.cat!=="All Grown-Ups" && r.cat!==grownState.cat) return false;
-    if(q && (r.title+" "+r.cat+" "+(r.meal||"")+" "+r.intro).toLowerCase().indexOf(q)===-1) return false;
+    if(!matchQ(r,q,(r.meal||""))) return false;
+    if(xQuick.grown && !isQuick(r)) return false;
     return true;
   });
 }
@@ -3564,7 +3761,7 @@ function renderGrown(){
         '<span class="grown-badge">Adult</span>'+
         '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
         '<div class="body"><h3>'+esc(r.title)+'</h3>'+
-        '<div class="meta"><span class="cat">'+esc(r.meal||"Lunch & Dinner")+'</span><span>'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span class="spice">Heat: '+esc(r.spice)+'</span></div></div></article>';
+        '<div class="meta"><span class="cat">'+esc(r.meal||"Lunch & Dinner")+'</span><span>'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+'<span class="spice">Heat: '+esc(r.spice)+'</span></div></div></article>';
     }).join("");
   }
   var gWhere = "";
@@ -3640,7 +3837,9 @@ function kidsFiltered(){
   return RECIPES.filter(function(r){
     if(kidsState.cat==="Favourites" && !state.favs[r.id]) return false;
     if(kidsState.cat!=="All" && kidsState.cat!=="Favourites" && r.cat!==kidsState.cat) return false;
-    if(q && (r.title+" "+r.cat+" "+r.intro).toLowerCase().indexOf(q)===-1) return false;
+    if(!matchQ(r,q)) return false;
+    if(xQuick.kids && !isQuick(r)) return false;
+    if(!kidsAgeOk(r)) return false;
     return true;
   });
 }
@@ -3663,7 +3862,7 @@ function renderKids(){
         '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
         '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
         '<div class="body"><h3>'+esc(r.title)+'</h3>'+
-        '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>Age '+esc(r.age)+'</span></div></div></article>';
+        '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span><span>Age '+esc(r.age)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+'</div></div></article>';
     }).join("");
   }
   kidsCountEl.textContent = list.length ? ("Showing "+(kPg.start+1)+"\u2013"+(kPg.start+kVisible.length)+" of "+list.length+" kids recipe"+(list.length===1?"":"s")+(kidsState.cat!=="All"?" in "+kidsState.cat:"")) : "";
@@ -3729,7 +3928,8 @@ function fastFiltered(){
   var q = fastState.query.trim().toLowerCase();
   return fastRecipes().filter(function(r){
     if(fastState.cat!=="All Fast Food" && FAST_SUBCAT[r.id]!==fastState.cat) return false;
-    if(q && (r.title+" "+(FAST_SUBCAT[r.id]||"")+" fast food "+r.intro).toLowerCase().indexOf(q)===-1) return false;
+    if(!matchQ(r,q,(FAST_SUBCAT[r.id]||"")+" fast food")) return false;
+    if(xQuick.fast && !isQuick(r)) return false;
     return true;
   });
 }
@@ -3754,7 +3954,7 @@ function renderFast(){
         '<span class="fast-badge">Fast Food</span>'+
         '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
         '<div class="body"><h3>'+esc(r.title)+'</h3>'+
-        '<div class="meta"><span class="cat">'+esc(sub)+'</span><span>◷ '+esc(r.time)+'</span>'+heat+'</div></div></article>';
+        '<div class="meta"><span class="cat">'+esc(sub)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+heat+'</div></div></article>';
     }).join("");
   }
   fastCountEl.textContent = list.length ? ("Showing "+(fPg.start+1)+"\u2013"+(fPg.start+fVisible.length)+" of "+list.length+" fast food recipes"+(fastState.cat!=="All Fast Food"?" in "+fastState.cat:"")) : "";
@@ -4285,7 +4485,7 @@ if(featuredGrid){
       '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
       '<span class="pop-tag">'+((i===1||i===3)?"NEW":"★ POPULAR")+'</span></div>'+
       '<div class="body"><h3>'+esc(r.title)+'</h3>'+
-      '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>Age '+esc(r.age)+'</span></div></div></article>';
+      '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span><span>Age '+esc(r.age)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+'</div></div></article>';
   }).join("");
   featuredGrid.addEventListener("click",function(e){
     var card = e.target.closest("[data-open]");
@@ -4839,6 +5039,199 @@ document.addEventListener("visibilitychange", function(){
 });
 var cineStartHash = location.hash.replace("#", "");
 if(cineStartHash === "cinematic" || (cineStartHash === "" && !cineHasSearch())) showCinematic(true);
+</script>
+
+<script>
+/* ===== Collections, 7-Day Meal Plan, quick/age filter rows ===== */
+(function(){
+"use strict";
+var COLLECTIONS = {
+  quick30:{title:"30-Minute Dinners", desc:"Full family dinners on the table in 30 minutes or less — every recipe here is timed at half an hour or under, and 100% halal.",
+    ids:["pasta","friedrice","noodlestirfry","g-hakka","g-jalfrezi","g-prawns","g-stroganoff","quesadilla","f-club","g-fish","tomatosoup","g-koreanramen"]},
+  lunchbox:{title:"School Lunchbox", desc:"Lunchbox heroes that travel well and come back eaten — wraps, rolls, mini pizzas, muffins and little bites, all 100% halal.",
+    ids:["sandwich","minipizza","pinwheels","eggmuffins","cheeseparatha","sliders","hummuscups","energyballs","applemuffins","f-club","bananasushi","cucumberrolls"]},
+  ramadan:{title:"Ramadan Special", desc:"Iftar favourites for the holy month — crispy pakoras, chaats and kebabs to break the fast, cool lassis, and sweet endings. Everything 100% halal.",
+    ids:["pakora","chanachaat","fruitchaat","g-samosachaat","g-springrolls","sweetlassi","mangolassi","g-seekh","g-chapli","gulabjamun","g-shahitukray","g-sardai","watermelonlemonade"]},
+  budget:{title:"Budget Meals", desc:"Big flavour from simple, affordable ingredients — daals, potatoes, rice, eggs and cheese. Feeding the family well without a big shop.",
+    ids:["daalrice","alooparatha","g-aloogosht","chanachaat","potato","friedrice","maccups","tomatosoup","g-congee","quesadilla"]},
+  fakeaways:{title:"Family Fakeaways", desc:"Takeaway night, made at home — crispy zingers, smash burgers, pizzas, sticky wings and loaded fries, all 100% halal.",
+    ids:["f-zinger","f-nuggets","f-loadedfries","f-shawarma","g-burger","g-pizza","minipizza","g-wings","g-perifries","f-strips","g-nachos","f-hotdog"]}
+};
+var MEAL_PLAN = [
+  {day:"Monday", meals:[["Breakfast","pancakes"],["Lunch","sandwich"],["Dinner","pasta"]]},
+  {day:"Tuesday", meals:[["Breakfast","frenchtoast"],["Lunchbox","minipizza"],["Dinner","friedrice"]]},
+  {day:"Wednesday", meals:[["Breakfast","eggmuffins"],["Lunch","hummuscups"],["Dinner","biryani"]]},
+  {day:"Thursday", meals:[["Breakfast","overnightoats"],["Lunchbox","cheeseparatha"],["Dinner","daalrice"]]},
+  {day:"Friday", meals:[["Breakfast","waffles"],["Lunch","sliders"],["Dinner","g-karahi"]]},
+  {day:"Saturday", meals:[["Breakfast","alooparatha"],["Lunch","f-club"],["Dinner","g-pizza"]]},
+  {day:"Sunday", meals:[["Breakfast","smoothiebowl"],["Lunch","chanachaat"],["Dinner","noodlestirfry"]]}
+];
+function collRecipes(key){
+  return COLLECTIONS[key].ids.map(function(id){ return findRecipe(id); }).filter(Boolean);
+}
+function cardHTML(r){
+  var fav = !!state.favs[r.id];
+  return '<article class="card" data-open="'+r.id+'" tabindex="0" role="button" aria-label="Open recipe: '+esc(r.title)+'">'+
+    '<div class="thumb"><img src="'+r.img+'" alt="'+esc(r.alt)+'" loading="lazy" decoding="async" width="600" height="450">'+
+    '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
+    '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
+    '<div class="body"><h3>'+esc(r.title)+'</h3>'+
+    '<div class="meta"><span class="cat">'+esc(r.cat)+'</span><span>&#9719; '+esc(r.time)+'</span><span>'+esc(r.level)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+'</div></div></article>';
+}
+var VIEW_CLASSES = ["catview","grownview","reviewview","fastview","winterview","blogview","kidsview","cinematicview"];
+function clearNavOn(){
+  ["kidsNavBtn","grownNavBtn","fastNavBtn","winterNavBtn","blogNavBtn"].forEach(function(id){
+    var b = document.getElementById(id); if(b) b.classList.remove("on");
+  });
+}
+function hideXViews(){
+  document.body.classList.remove("collectionsview");
+  document.body.classList.remove("mealplanview");
+  var a = document.getElementById("collectionsNavBtn"); if(a) a.classList.remove("on");
+  var b = document.getElementById("mealplanNavBtn"); if(b) b.classList.remove("on");
+}
+function showCollections(fromHash){
+  VIEW_CLASSES.forEach(function(c){ document.body.classList.remove(c); });
+  document.body.classList.remove("mealplanview");
+  var mp = document.getElementById("mealplanNavBtn"); if(mp) mp.classList.remove("on");
+  document.body.classList.add("collectionsview");
+  clearNavOn();
+  var nb = document.getElementById("collectionsNavBtn"); if(nb) nb.classList.add("on");
+  document.getElementById("collDetail").hidden = true;
+  document.getElementById("collCards").hidden = false;
+  document.title = "Recipe Collections — 30-Minute, Lunchbox, Ramadan, Budget & Fakeaways — Little Bites Kids";
+  if(!fromHash && location.hash !== "#collections"){ try{ history.pushState(null,"","#collections"); }catch(e){} }
+  document.getElementById("collections").scrollIntoView({behavior:"smooth"});
+}
+function showMealPlan(fromHash){
+  VIEW_CLASSES.forEach(function(c){ document.body.classList.remove(c); });
+  document.body.classList.remove("collectionsview");
+  var cp = document.getElementById("collectionsNavBtn"); if(cp) cp.classList.remove("on");
+  document.body.classList.add("mealplanview");
+  clearNavOn();
+  var nb = document.getElementById("mealplanNavBtn"); if(nb) nb.classList.add("on");
+  document.title = "7-Day Meal Plan — Kids & Family (100% Halal) — Little Bites Kids";
+  if(!fromHash && location.hash !== "#mealplan"){ try{ history.pushState(null,"","#mealplan"); }catch(e){} }
+  document.getElementById("mealplan").scrollIntoView({behavior:"smooth"});
+}
+window.showCollections = showCollections;
+window.showMealPlan = showMealPlan;
+
+/* collection counts + cards */
+var cards = document.querySelectorAll("[data-collection]");
+Array.prototype.forEach.call(cards, function(card){
+  var key = card.getAttribute("data-collection");
+  var n = collRecipes(key).length;
+  var c = card.querySelector(".coll-count");
+  if(c) c.textContent = n + (n===1 ? " recipe" : " recipes");
+  card.addEventListener("click", function(){
+    var list = collRecipes(key);
+    document.getElementById("collDetailTitle").textContent = COLLECTIONS[key].title;
+    document.getElementById("collDetailDesc").textContent = COLLECTIONS[key].desc;
+    document.getElementById("collCount").textContent = "Showing all " + list.length + " recipes in " + COLLECTIONS[key].title;
+    document.getElementById("collGrid").innerHTML = list.map(cardHTML).join("");
+    document.getElementById("collCards").hidden = true;
+    document.getElementById("collDetail").hidden = false;
+    document.getElementById("collections").scrollIntoView({behavior:"smooth"});
+  });
+});
+document.getElementById("collDetailBack").addEventListener("click", function(){
+  document.getElementById("collDetail").hidden = true;
+  document.getElementById("collCards").hidden = false;
+});
+document.getElementById("collBack").addEventListener("click", function(){ hideXViews(); showHome(false); });
+document.getElementById("planBack").addEventListener("click", function(){ hideXViews(); showHome(false); });
+document.getElementById("collectionsNavBtn").addEventListener("click", function(){ showCollections(false); });
+document.getElementById("mealplanNavBtn").addEventListener("click", function(){ showMealPlan(false); });
+
+/* collection grid: open recipes + favourites */
+var collGrid = document.getElementById("collGrid");
+collGrid.addEventListener("click", function(e){
+  var favBtn = e.target.closest("[data-fav]");
+  if(favBtn){ e.stopPropagation(); toggleFav(favBtn.getAttribute("data-fav")); return; }
+  var card = e.target.closest("[data-open]");
+  if(card) openRecipe(card.getAttribute("data-open"));
+});
+collGrid.addEventListener("keydown", function(e){
+  if((e.key==="Enter"||e.key===" ") && e.target.hasAttribute("data-open")){
+    e.preventDefault(); openRecipe(e.target.getAttribute("data-open"));
+  }
+});
+
+/* meal plan render */
+document.getElementById("planGrid").innerHTML = MEAL_PLAN.map(function(d){
+  var rows = d.meals.map(function(m){
+    var r = findRecipe(m[1]);
+    if(!r) return "";
+    return '<div class="meal-row"><span class="meal-label">'+esc(m[0])+'</span>'+
+      '<button type="button" class="meal-link" data-open="'+r.id+'">'+esc(r.title)+
+      '<small>&#9719; '+esc(r.time)+' &middot; '+esc(r.level)+'</small></button></div>';
+  }).join("");
+  return '<div class="plan-day"><h3>'+esc(d.day)+'</h3>'+rows+'</div>';
+}).join("");
+document.getElementById("mealplan").addEventListener("click", function(e){
+  var b = e.target.closest("[data-open]");
+  if(b) openRecipe(b.getAttribute("data-open"));
+});
+
+/* quick + age filter rows */
+function buildRow(afterId, html){
+  var el = document.getElementById(afterId);
+  if(!el || !el.parentNode) return;
+  var d = document.createElement("div");
+  d.className = "x-filters";
+  d.innerHTML = html;
+  el.parentNode.insertBefore(d, el.nextSibling);
+}
+buildRow("chips", '<span class="xf-label">Quick filter</span><button type="button" data-xq="main" aria-pressed="false">30 minutes or less</button>');
+buildRow("kidsChips", '<span class="xf-label">Quick &amp; age</span><button type="button" data-xq="kids" aria-pressed="false">30 minutes or less</button><button type="button" data-kage="All" class="on">All ages</button><button type="button" data-kage="2-5">Ages 2\u20135</button><button type="button" data-kage="6-12">Ages 6\u201312</button>');
+buildRow("grownChips", '<span class="xf-label">Quick filter</span><button type="button" data-xq="grown" aria-pressed="false">30 minutes or less</button>');
+buildRow("fastChips", '<span class="xf-label">Quick filter</span><button type="button" data-xq="fast" aria-pressed="false">30 minutes or less</button>');
+document.addEventListener("click", function(e){
+  var qb = e.target.closest("[data-xq]");
+  if(qb){
+    var k = qb.getAttribute("data-xq");
+    xQuick[k] = !xQuick[k];
+    qb.classList.toggle("on", xQuick[k]);
+    qb.setAttribute("aria-pressed", String(xQuick[k]));
+    if(k==="main"){ state.page = 1; render(); }
+    else if(k==="kids"){ kidsState.page = 1; renderKids(); }
+    else if(k==="grown"){ grownState.page = 1; renderGrown(); }
+    else if(k==="fast"){ fastState.page = 1; renderFast(); }
+    return;
+  }
+  var ab = e.target.closest("[data-kage]");
+  if(ab){
+    kidsAgeGroup = ab.getAttribute("data-kage");
+    var btns = ab.parentNode.querySelectorAll("[data-kage]");
+    for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on", btns[i]===ab);
+    kidsState.page = 1;
+    renderKids();
+  }
+});
+
+/* keep the two new views exclusive with the existing views */
+if("MutationObserver" in window){
+  new MutationObserver(function(){
+    var mine = document.body.classList.contains("collectionsview") || document.body.classList.contains("mealplanview");
+    if(!mine) return;
+    for(var i=0;i<VIEW_CLASSES.length;i++){
+      if(document.body.classList.contains(VIEW_CLASSES[i])){ hideXViews(); return; }
+    }
+  }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+}
+function xHashSync(){
+  var h = location.hash.replace("#","");
+  if(h==="collections") showCollections(true);
+  else if(h==="mealplan") showMealPlan(true);
+  else hideXViews();
+}
+window.addEventListener("hashchange", xHashSync);
+window.addEventListener("popstate", xHashSync);
+var startHash = location.hash.replace("#","");
+if(startHash==="collections") showCollections(true);
+else if(startHash==="mealplan") showMealPlan(true);
+})();
 </script>
 
 </body>
