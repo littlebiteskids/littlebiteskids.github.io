@@ -1066,6 +1066,16 @@ h1,h2,h3,h4{color:var(--ink)}
 .fav{background:rgba(0,0,0,.62);color:#fff3d1}
 .fav.on{background:var(--gold);color:#000}
 .empty{border-color:rgba(212,175,55,.45);background:#000}
+.req-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
+.req-actions .btn{text-decoration:none;display:inline-block}
+.wa-btn{background:#1faa55;color:#fff;border:1px solid #25d366}
+.wa-btn:hover{background:#25d366;color:#06301a}
+.req-halal{color:var(--gold-hi)!important;font-weight:600}
+.req-sugg-title{margin:22px 0 10px!important;font-weight:700;color:var(--ink)}
+.req-sugg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.req-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:124px;padding:8px;background:#0d0a07;border:1px solid rgba(212,175,55,.4);border-radius:12px;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.req-card img{width:100%;height:76px;object-fit:cover;border-radius:8px}
+.req-card:hover{border-color:var(--gold-bright)}
 .loadmore{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#000;border:1px solid var(--gold-bright);box-shadow:0 10px 28px rgba(212,175,55,.28)}
 .loadmore:hover{background:var(--gold-bright)}
 
@@ -3332,6 +3342,40 @@ var URDU_STEPS = {
 
 function heartSVG(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9.1C.9 8.4 3 5 6.6 5c2 0 3.6 1.1 4.6 2.7h1.6C13.8 6.1 15.4 5 17.4 5 21 5 23.1 8.4 21.7 11.9 19.6 16.3 12 21 12 21Z" transform="scale(.94) translate(.7,0)"/></svg>';}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+/* ===== Recipe request: shown when a search finds no recipe ===== */
+function similarRecipes(term, pool, n){
+  var words = String(term||"").toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length>2; });
+  var scored = [];
+  pool.forEach(function(r){
+    var hay = (r.title+" "+r.cat+" "+(r.meal||"")+" "+r.intro+" "+ingText(r)).toLowerCase();
+    var title = r.title.toLowerCase(), score = 0;
+    words.forEach(function(w){ if(title.indexOf(w)!==-1) score+=3; else if(hay.indexOf(w)!==-1) score+=1; });
+    if(score>0) scored.push({r:r, score:score});
+  });
+  scored.sort(function(a,b){ return b.score-a.score; });
+  var out = scored.slice(0,n).map(function(x){ return x.r; });
+  if(out.length<n){
+    for(var i=0;i<pool.length && out.length<n;i++){ if(out.indexOf(pool[i])===-1) out.push(pool[i]); }
+  }
+  return out;
+}
+function noResultsHTML(term, pool){
+  var t = String(term||"").trim();
+  var mail = "mailto:zainabfatima95189@gmail.com?subject="+encodeURIComponent("Recipe Request: "+t)+"&body="+encodeURIComponent("Assalamualaikum! Please add this halal recipe to Little Bites Kids: "+t);
+  var wa = "https://wa.me/?text="+encodeURIComponent("Assalamualaikum! Little Bites Kids par ye recipe add kar dein, please: "+t+" (100% halal)");
+  var sugg = similarRecipes(t, pool, 4);
+  var h = '<div class="empty"><h3>Wait a minute!</h3>'+
+    '<p>&ldquo;'+esc(t)+'&rdquo; &mdash; ye recipe abhi hamare paas nahi hai. Hum isay jald se jald site par add kar denge, In Sha Allah. Neechay button se request bhej dein, aur tab tak ye milti julti recipes try karein.</p>'+
+    '<p class="req-halal">Note: hamari tamam recipes 100% halal hoti hain &mdash; ye wali bhi halal hi add hogi.</p>'+
+    '<div class="req-actions"><a class="btn primary" href="'+mail+'">Request this recipe</a>'+
+    '<a class="btn wa-btn" href="'+wa+'" target="_blank" rel="noopener">Request on WhatsApp</a></div>';
+  if(sugg.length){
+    h += '<p class="req-sugg-title">Ye recipes bhi try karein:</p><div class="req-sugg">'+
+      sugg.map(function(r){ return '<button type="button" class="req-card" data-open="'+r.id+'"><img src="'+r.img+'" alt="'+esc(r.alt)+'" loading="lazy" decoding="async" width="600" height="450"><span>'+esc(r.title)+'</span></button>'; }).join("")+
+      '</div>';
+  }
+  return h+'</div>';
+}
 /* ===== Pagination (8 per page) — shared by all recipe grids ===== */
 var PAGE_SIZE = 8;
 function pagerHTML(page, pages){
@@ -3415,10 +3459,14 @@ function render(){
   var visible = pg.list;
 
   if(!list.length){
-    grid.innerHTML = '<div class="empty"><h3>'+(state.cat==="Favourites" && !state.query ? "No favourites yet" : "No recipes found")+'</h3>'+
-      '<p>'+(state.cat==="Favourites" && !state.query ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like “pancakes”, “mango” or “chocolate”.")+'</p>'+
-      '<button type="button" class="btn primary" id="clearFilters">See all recipes</button></div>';
-    document.getElementById("clearFilters").addEventListener("click",function(){ setCat("All"); searchEl.value=""; state.query=""; render(); syncHash(); });
+    if(state.query.trim()){
+      grid.innerHTML = noResultsHTML(state.query, RECIPES);
+    } else {
+      grid.innerHTML = '<div class="empty"><h3>'+(state.cat==="Favourites" ? "No favourites yet" : "No recipes found")+'</h3>'+
+        '<p>'+(state.cat==="Favourites" ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like “pancakes”, “mango” or “chocolate”.")+'</p>'+
+        '<button type="button" class="btn primary" id="clearFilters">See all recipes</button></div>';
+      document.getElementById("clearFilters").addEventListener("click",function(){ setCat("All"); searchEl.value=""; state.query=""; render(); syncHash(); });
+    }
   } else {
     grid.innerHTML = visible.map(function(r){
       var fav = !!state.favs[r.id];
@@ -3751,7 +3799,11 @@ function renderGrown(){
   var gVisible = gPg.list;
   if(!list.length){
     var gFavEmpty = grownState.meal==="Favourites" && !grownState.query.trim();
-    grownGrid.innerHTML = '<div class="empty"><h3>'+(gFavEmpty ? "No favourites yet" : "No recipes found")+'</h3><p>'+(gFavEmpty ? "Tap the heart on any grown-up recipe and it will wait for you here." : "Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa” — or clear one of the filters above.")+'</p></div>';
+    if(grownState.query.trim()){
+      grownGrid.innerHTML = noResultsHTML(grownState.query, RECIPES.filter(function(r){ return r.grown; }));
+    } else {
+      grownGrid.innerHTML = '<div class="empty"><h3>'+(gFavEmpty ? "No favourites yet" : "No recipes found")+'</h3><p>'+(gFavEmpty ? "Tap the heart on any grown-up recipe and it will wait for you here." : "Try a different word — like “biryani”, “ramen”, “karahi”, “mojito” or “kunafa” — or clear one of the filters above.")+'</p></div>';
+    }
   } else {
     grownGrid.innerHTML = gVisible.map(function(r){
       var fav = !!state.favs[r.id];
@@ -3852,8 +3904,12 @@ function renderKids(){
   var kPg = pageSlice(kidsState, list, PAGE_SIZE);
   var kVisible = kPg.list;
   if(!list.length){
-    kidsGrid.innerHTML = '<div class="empty"><h3>'+(kidsState.cat==="Favourites" && !kidsState.query ? "No favourites yet" : "No recipes found")+'</h3>'+
-      '<p>'+(kidsState.cat==="Favourites" && !kidsState.query ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like 'pancakes', 'mango' or 'chocolate'.")+'</p></div>';
+    if(kidsState.query.trim()){
+      kidsGrid.innerHTML = noResultsHTML(kidsState.query, RECIPES.filter(function(r){ return !r.grown; }));
+    } else {
+      kidsGrid.innerHTML = '<div class="empty"><h3>'+(kidsState.cat==="Favourites" ? "No favourites yet" : "No recipes found")+'</h3>'+
+        '<p>'+(kidsState.cat==="Favourites" ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like 'pancakes', 'mango' or 'chocolate'.")+'</p></div>';
+    }
   } else {
     kidsGrid.innerHTML = kVisible.map(function(r){
       var fav = !!state.favs[r.id];
@@ -3942,7 +3998,11 @@ function renderFast(){
   var fPg = pageSlice(fastState, list, PAGE_SIZE);
   var fVisible = fPg.list;
   if(!list.length){
-    fastGrid.innerHTML = '<div class="empty"><h3>No fast food found</h3><p>Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.</p></div>';
+    if(fastState.query.trim()){
+      fastGrid.innerHTML = noResultsHTML(fastState.query, fastRecipes());
+    } else {
+      fastGrid.innerHTML = '<div class="empty"><h3>No fast food found</h3><p>Try a different word — like “pizza”, “burger”, “shawarma”, “nuggets” or “fries”.</p></div>';
+    }
   } else {
     fastGrid.innerHTML = fVisible.map(function(r){
       var fav = !!state.favs[r.id];
