@@ -1451,14 +1451,13 @@ html[dir="rtl"] .cine-promo .go{margin-left:0;margin-right:auto}
 
 
 /* ===== Upgrade: collections, meal plan, quick/age filters, dialog extras ===== */
-#collections,#mealplan{display:none}
-body.collectionsview #collections,body.mealplanview #mealplan{display:block}
-body.collectionsview #heroCarousel,body.collectionsview .spices,body.collectionsview .banner,body.collectionsview .profile,body.collectionsview .featured,body.collectionsview #recipes,body.collectionsview #kids,body.collectionsview #grownups,body.collectionsview #fastfood,body.collectionsview #winter,body.collectionsview #blog,body.collectionsview #reviews,body.collectionsview .why,body.collectionsview .about,body.collectionsview .grown-promo,body.collectionsview .fast-promo,body.collectionsview .winter-promo,body.collectionsview .blog-promo,body.collectionsview .reviews-promo,body.collectionsview .cine-promo,body.collectionsview .contact,body.collectionsview .ad-home,
-body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .banner,body.mealplanview .profile,body.mealplanview .featured,body.mealplanview #recipes,body.mealplanview #kids,body.mealplanview #grownups,body.mealplanview #fastfood,body.mealplanview #winter,body.mealplanview #blog,body.mealplanview #reviews,body.mealplanview .why,body.mealplanview .about,body.mealplanview .grown-promo,body.mealplanview .fast-promo,body.mealplanview .winter-promo,body.mealplanview .blog-promo,body.mealplanview .reviews-promo,body.mealplanview .cine-promo,body.mealplanview .contact,body.mealplanview .ad-home{display:none}
-.coll-nav-btn,.plan-nav-btn{flex:none;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;cursor:pointer}
-.coll-nav-btn:hover,.plan-nav-btn:hover{background:var(--gold-deep);color:#000}
-.coll-nav-btn.on,.plan-nav-btn.on{background:var(--gold);color:#000;border-color:var(--gold-bright)}
-@media (max-width:640px){.coll-nav-btn,.plan-nav-btn{padding:9px 12px;font-size:13.5px}}
+#collections{display:none}
+body.collectionsview #collections{display:block}
+body.collectionsview #heroCarousel,body.collectionsview .spices,body.collectionsview .banner,body.collectionsview .profile,body.collectionsview .featured,body.collectionsview #recipes,body.collectionsview #kids,body.collectionsview #grownups,body.collectionsview #fastfood,body.collectionsview #winter,body.collectionsview #blog,body.collectionsview #reviews,body.collectionsview .why,body.collectionsview .about,body.collectionsview .grown-promo,body.collectionsview .fast-promo,body.collectionsview .winter-promo,body.collectionsview .blog-promo,body.collectionsview .reviews-promo,body.collectionsview .cine-promo,body.collectionsview .contact,body.collectionsview .ad-home{display:none}
+.coll-nav-btn{flex:none;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;cursor:pointer}
+.coll-nav-btn:hover{background:var(--gold-deep);color:#000}
+.coll-nav-btn.on{background:var(--gold);color:#000;border-color:var(--gold-bright)}
+@media (max-width:640px){.coll-nav-btn{padding:9px 12px;font-size:13.5px}}
 .qtag{background:var(--gold);color:#000;border-radius:999px;padding:2px 8px;font-weight:900;font-size:11px}
 .x-filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:2px 0 16px}
 .x-filters .xf-label{font-size:12.5px;font-weight:800;color:#b8a88f;margin-right:2px}
@@ -1509,7 +1508,6 @@ body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .ban
 .plan-stat span{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b8a88f}
 .plan-day .day-total{display:block;margin-top:10px;font-size:13px;font-weight:800;color:#cdb887}
 .plan-disclaimer{color:#b8a88f;line-height:1.6;margin:20px 0 0;font-size:14px;border:1px solid #35342f;border-radius:12px;padding:14px 16px;background:#0e0d08}
-#profileCard[hidden],#summaryCard[hidden],#personalWrap[hidden],#defaultWrap[hidden]{display:none!important}
 .ing-item{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
 .ing-item input{width:19px;height:19px;accent-color:#d4af37;margin-top:1px;flex:none;cursor:pointer}
 .ing-item input:checked ~ b,.ing-item input:checked ~ span{opacity:.45;text-decoration:line-through}
@@ -1594,11 +1592,24 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 @media (max-width:640px){.dp-shop{columns:1}}
 .dp-cheat{margin-top:16px;background:#1a1712;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;color:#f5ead3;line-height:1.65}
 .dp-cheat b{color:var(--gold-hi)}
+/* ===== Diet Plan professional structure: timetable, fixed rows, height hint ===== */
+.dp-tt{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.dp-tt-row{display:flex;gap:12px;align-items:flex-start;background:#1a1712;border:1px solid #35342f;border-radius:12px;padding:11px 14px}
+.dp-tt-time{flex:none;min-width:92px;font-weight:900;color:var(--gold-hi);font-size:13.5px;padding-top:2px}
+.dp-tt-row b{display:block;color:#f5ead3;font-size:15px;line-height:1.3}
+.dp-tt-row span{display:block;color:#cdb887;font-size:13.5px;line-height:1.55;margin-top:2px}
+.dp-fixed{display:block;width:100%;background:#14110a;border:1px dashed #4a4436;color:#f5ead3;border-radius:12px;padding:10px 12px;font-weight:700;line-height:1.35;box-sizing:border-box}
+.dp-fixed small{display:block;color:#cdb887;font-weight:600;margin-top:3px;font-size:12.5px}
+.dp-walk{display:block;background:#171307;border:1px solid var(--gold);color:#ffe9a8;border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.4;font-size:14px}
+.dp-walk small{display:block;color:#cdb887;font-weight:600;margin-top:2px;font-size:12.5px}
+.meal-label .meal-time{color:var(--gold-hi);letter-spacing:0;text-transform:none;font-size:12px}
+.dp-height-hint{grid-column:1/-1;margin:-2px 0 0;color:#cdb887;font-size:13.5px;font-weight:700;line-height:1.5;background:#171307;border:1px dashed #4a4436;border-radius:10px;padding:9px 12px}
+@media (max-width:640px){.dp-tt-row{flex-direction:column;gap:4px}.dp-tt-time{min-width:0}}
 
 /* ===== header nav tidy-up: compact gold pills that wrap neatly instead of being cut off ===== */
 .navbar .wrap{flex-wrap:wrap;gap:8px 9px;padding-top:10px;padding-bottom:10px;min-height:0}
 .navbar .home-nav-btn,.navbar .kids-nav-btn,.navbar .grown-nav-btn,.navbar .fast-nav-btn,
-.navbar .winter-nav-btn,.navbar .blog-nav-btn,.navbar .coll-nav-btn,.navbar .plan-nav-btn{
+.navbar .winter-nav-btn,.navbar .blog-nav-btn,.navbar .coll-nav-btn,.navbar .diet-nav-btn{
   padding:8px 13px;font-size:13.5px;min-height:40px;white-space:nowrap}
 .navbar .reviews-nav-link,.navbar .contact-link{padding:8px 11px;font-size:14px;white-space:nowrap}
 .navbar .lang-switcher select{min-height:40px}
@@ -1624,7 +1635,6 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
     <button type="button" class="winter-nav-btn" id="winterNavBtn">Winter</button>
     <button type="button" class="blog-nav-btn" id="blogNavBtn">Blog</button>
     <button type="button" class="coll-nav-btn" id="collectionsNavBtn">Collections</button>
-    <button type="button" class="plan-nav-btn" id="mealplanNavBtn">Meal Plan</button>
     <button type="button" class="diet-nav-btn" id="dietplanNavBtn">Diet Plan</button>
     <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
@@ -2182,127 +2192,11 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
   </div>
 </section>
 
-<section class="wrap" id="mealplan" aria-labelledby="mealplanTitle">
-  <div class="coll-head">
-    <button type="button" class="back-btn" id="planBack">&larr; Home</button>
-    <h2 id="mealplanTitle">7-Day <em>Meal Plan</em></h2>
-    <p>Plan banane se pehle hum aap se age, weight aur height poochte hain — phir aap ke BMI aur roz ki calories ke hisaab se 7 din ka personal plan banta hai. Every meal 100% halal and every dish already on this site. Tap any meal to open its full recipe.</p>
-  </div>
-
-  <div class="plan-card" id="profileCard">
-    <h3>Step 1 — Tell us about you</h3>
-    <p class="sub">Apni details dein, hum usi ke hisaab se meal plan ready karenge. Details sirf isi browser mein save hoti hain — change ya dobara plan banana kabhi bhi ho sakta hai.</p>
-    <form id="profileForm" novalidate>
-      <div class="pf-grid">
-        <div class="pf-field">
-          <label for="pfAge">Age (years) *</label>
-          <input type="number" id="pfAge" min="2" max="100" step="1" inputmode="numeric" placeholder="e.g. 10" required>
-        </div>
-        <div class="pf-field">
-          <label for="pfWeight">Weight (kg) *</label>
-          <input type="number" id="pfWeight" min="5" max="300" step="0.1" inputmode="decimal" placeholder="e.g. 35" required>
-        </div>
-        <div class="pf-field">
-          <label for="pfHeightUnit">Height unit</label>
-          <select id="pfHeightUnit">
-            <option value="cm" selected>Centimetres (cm)</option>
-            <option value="ft">Feet &amp; inches</option>
-          </select>
-        </div>
-        <div class="pf-field" id="pfHeightCmWrap">
-          <label for="pfHeightCm">Height (cm) *</label>
-          <input type="number" id="pfHeightCm" min="60" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 140">
-        </div>
-        <div class="pf-field" id="pfHeightFtWrap" hidden>
-          <label>Height (ft / in) *</label>
-          <div class="pf-ftin">
-            <input type="number" id="pfHeightFt" min="2" max="8" step="1" inputmode="numeric" placeholder="ft" aria-label="Height feet">
-            <input type="number" id="pfHeightIn" min="0" max="11.9" step="0.1" inputmode="decimal" placeholder="in" aria-label="Height inches">
-          </div>
-        </div>
-        <div class="pf-field">
-          <label for="pfGender">Gender (optional)</label>
-          <select id="pfGender">
-            <option value="" selected>Prefer not to say</option>
-            <option value="female">Female</option>
-            <option value="male">Male</option>
-          </select>
-        </div>
-        <div class="pf-field">
-          <label for="pfActivity">Activity level</label>
-          <select id="pfActivity">
-            <option value="sedentary">Sedentary — desk / little exercise</option>
-            <option value="light" selected>Light — walk / play 1–3 days a week</option>
-            <option value="moderate">Moderate — exercise 3–5 days a week</option>
-            <option value="active">Active — hard exercise 6–7 days a week</option>
-          </select>
-        </div>
-        <div class="pf-field">
-          <label for="pfGoal">Your goal</label>
-          <select id="pfGoal">
-            <option value="maintain" selected>Maintain weight</option>
-            <option value="lose">Lose weight</option>
-            <option value="gain">Gain weight</option>
-          </select>
-        </div>
-        <div class="pf-field">
-          <label for="pfCuisine">Food preference</label>
-          <select id="pfCuisine">
-            <option value="mix" selected>Mix — sab kuch</option>
-            <option value="desi">Desi</option>
-            <option value="chinese">Chinese</option>
-            <option value="continental">Continental</option>
-            <option value="fastfood">Fast Food</option>
-          </select>
-        </div>
-      </div>
-      <p class="pf-error" id="pfError" role="alert" hidden></p>
-      <div class="pf-actions">
-        <button type="submit" class="plan-btn" id="pfSubmit">Make My Meal Plan</button>
-        <button type="button" class="plan-btn ghost" id="pfSkip">Skip — see the family plan</button>
-      </div>
-    </form>
-  </div>
-
-  <div class="plan-card" id="summaryCard" hidden>
-    <h3>Your numbers</h3>
-    <p class="sub" id="summaryLine"></p>
-    <div class="plan-stats">
-      <div class="plan-stat"><b id="sumBMI">–</b><span>Your BMI</span></div>
-      <div class="plan-stat"><b id="sumBMICat">–</b><span>BMI range</span></div>
-      <div class="plan-stat"><b id="sumCalories">–</b><span>Approx. kcal / day</span></div>
-      <div class="plan-stat"><b id="sumPlanType">–</b><span>Plan recipes</span></div>
-    </div>
-    <div class="pf-actions">
-      <button type="button" class="plan-btn" id="btnRegen">↻ New plan (regenerate)</button>
-      <button type="button" class="plan-btn ghost" id="btnChange">Change my details</button>
-      <button type="button" class="plan-btn ghost" id="btnShowDefault">See family plan</button>
-    </div>
-  </div>
-
-  <div id="personalWrap" hidden>
-    <div class="plan-grid" id="personalGrid"></div>
-    <p class="plan-note">Har din ka total aap ke calorie target ke qareeb rakha gaya hai — recipe calories andazay (approx.) hain, kyun ke har ghar ki cooking thodi alag hoti hai. Tip: open each recipe and use the shopping-list copy button to build your weekly shopping in minutes.</p>
-  </div>
-
-  <div id="defaultWrap" hidden>
-    <h3 class="coll-detail-title" style="margin-top:26px">Family 7-Day Plan</h3>
-    <p class="coll-detail-desc">Hamara ready-made family plan — kids aur family ke liye breakfast, lunch aur dinner.</p>
-    <div class="pf-actions" style="margin-top:12px">
-      <button type="button" class="plan-btn ghost" id="btnShowPersonal" hidden>My personal plan</button>
-    </div>
-    <div class="plan-grid" id="planGrid"></div>
-    <p class="plan-note">Tip: open each recipe and use the shopping-list copy button to build your weekly shopping in minutes.</p>
-  </div>
-
-  <p class="plan-disclaimer"><strong>Note:</strong> Ye plan sirf general guidance hai — ye medical advice nahi hai. BMI aur calories andazay hain. Bachon, pregnancy, ya kisi health condition (diabetes, allergy waghera) ke liye plan follow karne se pehle doctor ya dietitian se zaroor mashwara karein.</p>
-</section>
-
 <section class="wrap" id="dietplan" aria-labelledby="dietplanTitle">
   <div class="coll-head">
     <button type="button" class="back-btn" id="dietBack">&larr; Home</button>
     <h2 id="dietplanTitle">My <em>Diet Plan</em></h2>
-    <p>Apni email se login karein, apna personal diet plan banayein — aap ke weight, height aur age ke hisaab se — aur roz ki attendance lagaa kar apni streak banayein. Ye plan <strong>budget dost</strong> hai: sasti ghar ki cheezon (daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi, doodh) se banta hai, mehngi cheezon se parhez ke saath, aur har din ka andaza kharcha bhi dikhta hai. Saath mein paani tracker, weight log aur graph, haftay ki progress aur streak badges bhi hain — gym wali routine, ghar baithe. Saari recipes 100% halal hain aur isi site par maujood hain. Tap any meal to open its full recipe.</p>
+    <p>Apni email se login karein, apna personal diet plan banayein — aap ke weight, height aur age ke hisaab se — aur roz ki attendance lagaa kar apni streak banayein. Ye plan <strong>budget dost</strong> hai: sasti ghar ki cheezon (daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi, doodh) se banta hai, mehngi cheezon se parhez ke saath, aur har din ka andaza kharcha bhi dikhta hai. Saath mein paani tracker, weight log aur graph, haftay ki progress aur streak badges bhi hain — gym wali routine, ghar baithe. Plan ka <strong>professional daily structure</strong> hai: subah halka nashta + morning walk, dopahar ko heavy protein (mutton / chicken / beef ya sasti chana daal), shaam ko halka fruit ya bhuna chana snack, aur raat ko halka khana + doodh mein bhuna chana powder. Saari recipes 100% halal hain aur isi site par maujood hain. Tap any meal to open its full recipe.</p>
   </div>
 
   <div class="plan-card" id="dpLoginCard">
@@ -2365,10 +2259,11 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
           <div class="pf-field" id="dpHeightFtWrap" hidden>
             <label>Height (ft / in) *</label>
             <div class="pf-ftin">
-              <input type="number" id="dpHeightFt" min="2" max="8" step="1" inputmode="numeric" placeholder="ft" aria-label="Height feet">
+              <input type="number" id="dpHeightFt" min="2" max="8" step="0.1" inputmode="decimal" placeholder="ft — e.g. 5.5" aria-label="Height feet">
               <input type="number" id="dpHeightIn" min="0" max="11.9" step="0.1" inputmode="decimal" placeholder="in" aria-label="Height inches">
             </div>
           </div>
+          <p class="dp-height-hint" id="dpHeightHint" aria-live="polite">Height likhte hi yahan cm, feet aur inches — teeno khud dikh jayenge. Misal: 5.5 feet = 5 ft 6 in = 168 cm.</p>
           <div class="pf-field">
             <label for="dpGender">Gender (optional)</label>
             <select id="dpGender">
@@ -2487,8 +2382,20 @@ body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .ban
 
     <div id="dpPlanWrap" hidden>
       <h3 class="coll-detail-title" style="margin-top:26px">Your 7-Day Diet Plan</h3>
+      <div class="plan-card dp-routine">
+        <h3>Roz ka professional timetable</h3>
+        <p class="sub" id="dpRoutineLine"></p>
+        <div class="dp-tt">
+          <div class="dp-tt-row"><span class="dp-tt-time">6:30 – 7:00 AM</span><div><b>Subah ki walk / exercise</b><span>30 minute tez morning walk — haftay mein 2–3 din ghar par halki exercise (squats, deewar wale push-ups). Din ki shuruaat harkat se karein.</span></div></div>
+          <div class="dp-tt-row"><span class="dp-tt-time">7:30 – 8:00 AM</span><div><b>Nashta — halka</b><span>2 bread slices, ya 1 anda + dahi, ya seasonal fruit / salad. Subah pait halka rakhein — paratha aur talay hue khane roz nahi.</span></div></div>
+          <div class="dp-tt-row"><span class="dp-tt-time">1:00 – 2:00 PM</span><div><b>Dopahar — heavy protein (din ka bara khana)</b><span>Mutton, chicken ya beef — ya sasti protein: chana daal, koi bhi daal, lobia. Saath 2 roti ya 1 plate chawal aur aik plate salad lazmi.</span></div></div>
+          <div class="dp-tt-row"><span class="dp-tt-time">4:30 – 5:00 PM</span><div><b>Shaam ka snack — halka</b><span>1 seasonal fruit, ya muthi bhar bhuna chana, ya 1 glass lassi. Biscuit, chips aur meethay drinks ki jagah yehi rakhein.</span></div></div>
+          <div class="dp-tt-row"><span class="dp-tt-time">7:30 – 8:30 PM</span><div><b>Raat ka khana — halka</b><span>Halki daal soup, sabzi ya chhota portion — dopahar se aadha. Raat ko heavy khana neend aur wazan dono kharab karta hai.</span></div></div>
+          <div class="dp-tt-row"><span class="dp-tt-time">Sone se pehle</span><div><b>Doodh + bhuna chana powder</b><span>1 glass garam doodh mein 2 chamach bhunay chanay ka powder (sattu) mix karke piyen — protein aur sakoon bhari neend ke liye professional diet ka classic raat wala hissa.</span></div></div>
+        </div>
+      </div>
       <div class="plan-grid" id="dpPlanGrid"></div>
-      <p class="plan-note">Har din ka total aap ke calorie target ke qareeb rakha gaya hai — recipe calories andazay (approx.) hain. Koi meal pasand na aaye to &#8635; New plan dabayein, naya combination ban jayega.</p>
+      <p class="plan-note">Har din wohi professional structure chalta hai — subah halka + walk, dopahar heavy protein, shaam halka snack, raat halka + doodh-chana — sirf recipes badalti hain. Har din ka total aap ke calorie target ke qareeb rakha gaya hai; recipe calories andazay (approx.) hain. Koi meal pasand na aaye to &#8635; New plan dabayein, naya combination ban jayega.</p>
       <div class="plan-card">
         <h3>Water, exercise &amp; daily tips</h3>
         <p class="sub" id="dpWaterLine"></p>
@@ -5465,7 +5372,7 @@ if(cineStartHash === "cinematic" || (cineStartHash === "" && !cineHasSearch())) 
 </script>
 
 <script>
-/* ===== Collections, 7-Day Meal Plan, quick/age filter rows ===== */
+/* ===== Collections, quick/age filter rows ===== */
 (function(){
 "use strict";
 var COLLECTIONS = {
@@ -5480,15 +5387,6 @@ var COLLECTIONS = {
   fakeaways:{title:"Family Fakeaways", desc:"Takeaway night, made at home — crispy zingers, smash burgers, pizzas, sticky wings and loaded fries, all 100% halal.",
     ids:["f-zinger","f-nuggets","f-loadedfries","f-shawarma","g-burger","g-pizza","minipizza","g-wings","g-perifries","f-strips","g-nachos","f-hotdog"]}
 };
-var MEAL_PLAN = [
-  {day:"Monday", meals:[["Breakfast","pancakes"],["Lunch","sandwich"],["Dinner","pasta"]]},
-  {day:"Tuesday", meals:[["Breakfast","frenchtoast"],["Lunchbox","minipizza"],["Dinner","friedrice"]]},
-  {day:"Wednesday", meals:[["Breakfast","eggmuffins"],["Lunch","hummuscups"],["Dinner","biryani"]]},
-  {day:"Thursday", meals:[["Breakfast","overnightoats"],["Lunchbox","cheeseparatha"],["Dinner","daalrice"]]},
-  {day:"Friday", meals:[["Breakfast","waffles"],["Lunch","sliders"],["Dinner","g-karahi"]]},
-  {day:"Saturday", meals:[["Breakfast","alooparatha"],["Lunch","f-club"],["Dinner","g-pizza"]]},
-  {day:"Sunday", meals:[["Breakfast","smoothiebowl"],["Lunch","chanachaat"],["Dinner","noodlestirfry"]]}
-];
 function collRecipes(key){
   return COLLECTIONS[key].ids.map(function(id){ return findRecipe(id); }).filter(Boolean);
 }
@@ -5509,14 +5407,10 @@ function clearNavOn(){
 }
 function hideXViews(){
   document.body.classList.remove("collectionsview");
-  document.body.classList.remove("mealplanview");
   var a = document.getElementById("collectionsNavBtn"); if(a) a.classList.remove("on");
-  var b = document.getElementById("mealplanNavBtn"); if(b) b.classList.remove("on");
 }
 function showCollections(fromHash){
   VIEW_CLASSES.forEach(function(c){ document.body.classList.remove(c); });
-  document.body.classList.remove("mealplanview");
-  var mp = document.getElementById("mealplanNavBtn"); if(mp) mp.classList.remove("on");
   document.body.classList.add("collectionsview");
   clearNavOn();
   var nb = document.getElementById("collectionsNavBtn"); if(nb) nb.classList.add("on");
@@ -5526,19 +5420,7 @@ function showCollections(fromHash){
   if(!fromHash && location.hash !== "#collections"){ try{ history.pushState(null,"","#collections"); }catch(e){} }
   document.getElementById("collections").scrollIntoView({behavior:"smooth"});
 }
-function showMealPlan(fromHash){
-  VIEW_CLASSES.forEach(function(c){ document.body.classList.remove(c); });
-  document.body.classList.remove("collectionsview");
-  var cp = document.getElementById("collectionsNavBtn"); if(cp) cp.classList.remove("on");
-  document.body.classList.add("mealplanview");
-  clearNavOn();
-  var nb = document.getElementById("mealplanNavBtn"); if(nb) nb.classList.add("on");
-  document.title = "7-Day Meal Plan — Kids & Family (100% Halal) — Little Bites Kids";
-  if(!fromHash && location.hash !== "#mealplan"){ try{ history.pushState(null,"","#mealplan"); }catch(e){} }
-  document.getElementById("mealplan").scrollIntoView({behavior:"smooth"});
-}
 window.showCollections = showCollections;
-window.showMealPlan = showMealPlan;
 
 /* collection counts + cards */
 var cards = document.querySelectorAll("[data-collection]");
@@ -5563,9 +5445,7 @@ document.getElementById("collDetailBack").addEventListener("click", function(){
   document.getElementById("collCards").hidden = false;
 });
 document.getElementById("collBack").addEventListener("click", function(){ hideXViews(); showHome(false); });
-document.getElementById("planBack").addEventListener("click", function(){ hideXViews(); showHome(false); });
 document.getElementById("collectionsNavBtn").addEventListener("click", function(){ showCollections(false); });
-document.getElementById("mealplanNavBtn").addEventListener("click", function(){ showMealPlan(false); });
 
 /* collection grid: open recipes + favourites */
 var collGrid = document.getElementById("collGrid");
@@ -5580,239 +5460,6 @@ collGrid.addEventListener("keydown", function(e){
     e.preventDefault(); openRecipe(e.target.getAttribute("data-open"));
   }
 });
-
-/* meal plan render */
-document.getElementById("planGrid").innerHTML = MEAL_PLAN.map(function(d){
-  var rows = d.meals.map(function(m){
-    var r = findRecipe(m[1]);
-    if(!r) return "";
-    return '<div class="meal-row"><span class="meal-label">'+esc(m[0])+'</span>'+
-      '<button type="button" class="meal-link" data-open="'+r.id+'">'+esc(r.title)+
-      '<small>&#9719; '+esc(r.time)+' &middot; '+esc(r.level)+'</small></button></div>';
-  }).join("");
-  return '<div class="plan-day"><h3>'+esc(d.day)+'</h3>'+rows+'</div>';
-}).join("");
-document.getElementById("mealplan").addEventListener("click", function(e){
-  var b = e.target.closest("[data-open]");
-  if(b) openRecipe(b.getAttribute("data-open"));
-});
-
-/* ===== Personalised meal plan: profile -> BMI + calories -> 7-day plan =====
-   Calories per recipe are honest approximations (the site recipes carry no
-   lab calorie data): estimated from the course + dish style, shown with ≈. */
-var PLAN_KEY = "lbk-meal-profile-v1";
-var planProfile = null, planSeed = 1;
-function recipeKcal(r){
-  var t = ((r.title||"")+" "+(r.cat||"")+" "+(r.meal||"")).toLowerCase();
-  var cat = r.cat||"", meal = r.meal||r.cat||"";
-  var base;
-  if(cat==="Drinks"||meal==="Drinks") base = 130;
-  else if(cat==="Desserts"||meal==="Desserts") base = 320;
-  else if(cat==="Snacks"||meal==="Snacks") base = 240;
-  else if(cat==="Breakfast"||meal==="Breakfast") base = 340;
-  else base = 520;
-  if(/salad|soup|hummus|fruit|yogurt|oats|smoothie|cucumber|edamame|congee|juice|lemonade/.test(t)) base -= 90;
-  if(/fried|crispy|burger|pizza|loaded|cheese|creamy|butter|lasagna|biryani|nihari|haleem|zinger|nuggets|fries|wings|nachos|lava|kunafa|cake|paratha/.test(t)) base += 110;
-  if(/grilled|baked|steamed/.test(t)) base -= 30;
-  var h = 0, id = r.id||"";
-  for(var i=0;i<id.length;i++) h += id.charCodeAt(i)*(i+3);
-  base += (h % 50) - 25;
-  return Math.max(60, Math.round(base/10)*10);
-}
-var DESI_KIDS = ["biryani","daalrice","alooparatha","cheeseparatha","tikkabites","pakora","chanachaat","sweetlassi","gulabjamun","mangolassi"];
-function cuisineMatch(r, pref){
-  if(!pref || pref==="mix") return true;
-  var cat = r.cat||"", meal = r.meal||"", t = ((r.title||"")+" "+cat).toLowerCase();
-  if(pref==="desi") return cat==="Desi" || DESI_KIDS.indexOf(r.id)>-1 || /biryani|karahi|daal|paratha|tikka|pakora|chaat|lassi|halwa|nihari|haleem|pulao|kebab|handi|jalfrezi|gosht/.test(t);
-  if(pref==="chinese") return cat==="Chinese" || cat==="Ramen & Noodles" || /noodle|ramen|hakka|chow mein|fried rice|manchurian|kung pao|wonton|dan dan|pad thai|schezwan/.test(t);
-  if(pref==="continental") return cat==="Continental" || /pasta|steak|lasagna|alfredo|stroganoff|tuscan|sandwich|pancake|waffle|french toast|quesadilla|soup/.test(t);
-  if(pref==="fastfood") return !!r.fast || ["Pizzas","Burgers","Wraps & Sandwiches","Fried Chicken","Fries & Sides"].indexOf(cat)>-1 || /burger|pizza|wrap|shawarma|hot dog|nuggets/.test(t);
-  return true;
-}
-function cuisineLabel(pref){
-  return {mix:"Mix — sab kuch", desi:"Desi", chinese:"Chinese", continental:"Continental", fastfood:"Fast Food"}[pref] || "Mix — sab kuch";
-}
-function mealPool(slot, isKid){
-  var src = isKid ? RECIPES.slice() : allRecipes();
-  var seen = {}, out = [];
-  src.forEach(function(r){
-    if(!r || seen[r.id]) return; seen[r.id] = 1;
-    var meal = r.meal || r.cat;
-    if(slot==="Breakfast"){ if(r.cat==="Breakfast" || meal==="Breakfast") out.push(r); }
-    else { if(r.cat==="Lunch & Dinner" || meal==="Lunch & Dinner" || r.fast) out.push(r); }
-  });
-  return out;
-}
-function seededRandFactory(seed){
-  var s = (seed*2654435761) % 2147483647; if(s<=0) s += 2147483646;
-  return function(){ s = (s*48271) % 2147483647; return s/2147483647; };
-}
-function calcTargets(p){
-  var hM = p.heightCm/100;
-  var bmi = p.weightKg/(hM*hM);
-  var bmiCat, calories;
-  var actF = {sedentary:1.2, light:1.375, moderate:1.55, active:1.725}[p.activity] || 1.375;
-  if(p.age < 13){
-    bmiCat = "Kids — doctor se check";
-    var base = p.age<=3 ? 1100 : p.age<=5 ? 1300 : p.age<=8 ? 1500 : 1750;
-    var kidAct = {sedentary:1.0, light:1.1, moderate:1.2, active:1.3}[p.activity] || 1.1;
-    calories = base*kidAct;
-    if(p.goal==="gain") calories += 100; /* no deficit for kids: lose stays at maintain, see summary note */
-  } else {
-    bmiCat = bmi<18.5 ? "Underweight" : bmi<25 ? "Healthy" : bmi<30 ? "Overweight" : "Obese";
-    var bmr;
-    if(p.gender==="male") bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age + 5;
-    else if(p.gender==="female") bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age - 161;
-    else bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age - 78;
-    calories = bmr*actF;
-    if(p.goal==="lose") calories = Math.max(1200, calories-400);
-    if(p.goal==="gain") calories += 300;
-  }
-  return { bmi: Math.round(bmi*10)/10, bmiCat: bmiCat, calories: Math.round(calories/10)*10 };
-}
-function buildPersonalPlan(p, seed){
-  var isKid = p.age < 13;
-  var pools = { Breakfast: mealPool("Breakfast", isKid), Lunch: mealPool("Lunch", isKid), Dinner: mealPool("Dinner", isKid) };
-  var rand = seededRandFactory(seed + (p.age*7) + Math.round(p.weightKg) + (p.cuisine ? p.cuisine.length*13 : 0));
-  var used = {}, days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-  var slotShare = { Breakfast:0.25, Lunch:0.35, Dinner:0.40 };
-  return days.map(function(day){
-    var total = 0;
-    var rows = ["Breakfast","Lunch","Dinner"].map(function(slot){
-      var pool = pools[slot].slice();
-      if(!pool.length) pool = mealPool("Lunch", isKid);
-      var target = p.calories*slotShare[slot];
-      var best = null, bestScore = Infinity;
-      pool.forEach(function(r){
-        var kcal = recipeKcal(r);
-        var score = Math.abs(kcal-target) + rand()*45;
-        if(p.goal==="lose") score += Math.max(0, kcal-target)*0.6;      /* lighter picks for lose */
-        if(p.goal==="gain") score += Math.max(0, target-kcal)*0.6;      /* heartier picks for gain */
-        if(p.cuisine && p.cuisine!=="mix") score += cuisineMatch(r, p.cuisine) ? -160 : 60; /* mainly chosen cuisine */
-        if(used[r.id]) score += 260;
-        if(score < bestScore){ bestScore = score; best = r; }
-      });
-      used[best.id] = 1;
-      var k = recipeKcal(best); total += k;
-      return { slot: slot, recipe: best, kcal: k };
-    });
-    return { day: day, rows: rows, total: total };
-  });
-}
-function planEls(){
-  return {
-    form: document.getElementById("profileCard"), summary: document.getElementById("summaryCard"),
-    personal: document.getElementById("personalWrap"), family: document.getElementById("defaultWrap"),
-    personalBtn: document.getElementById("btnShowPersonal")
-  };
-}
-function planShowForm(){
-  var e = planEls();
-  e.form.hidden = false; e.summary.hidden = true; e.personal.hidden = true; e.family.hidden = true;
-}
-function planShowFamily(){
-  var e = planEls();
-  e.form.hidden = true; e.family.hidden = false;
-  if(planProfile){ e.summary.hidden = false; e.personal.hidden = true; if(e.personalBtn) e.personalBtn.hidden = false; }
-  else { e.summary.hidden = true; e.personal.hidden = true; }
-}
-function renderPersonal(){
-  if(!planProfile) return;
-  var plan = buildPersonalPlan(planProfile, planSeed);
-  document.getElementById("personalGrid").innerHTML = plan.map(function(d){
-    var rows = d.rows.map(function(m){
-      var r = m.recipe;
-      return '<div class="meal-row"><span class="meal-label">'+esc(m.slot)+'</span>'+
-        '<button type="button" class="meal-link" data-open="'+r.id+'">'+esc(r.title)+
-        '<small>&#9719; '+esc(r.time)+' &middot; &asymp;'+m.kcal+' kcal</small></button></div>';
-    }).join("");
-    return '<div class="plan-day"><h3>'+esc(d.day)+'</h3>'+rows+
-      '<span class="day-total">Day total &asymp; '+d.total+' kcal &middot; target '+planProfile.calories+' kcal</span></div>';
-  }).join("");
-  document.getElementById("sumBMI").textContent = planProfile.bmi;
-  document.getElementById("sumBMICat").textContent = planProfile.bmiCat;
-  document.getElementById("sumCalories").textContent = planProfile.calories;
-  document.getElementById("sumPlanType").textContent = planProfile.age<13 ? "Kids recipes" : "Family + Adult";
-  var goalTxt = {maintain:"weight maintain karna", lose:"weight lose karna", gain:"weight gain karna"}[planProfile.goal] || "weight maintain karna";
-  var note = (planProfile.age<13 && planProfile.goal==="lose")
-    ? " Bachon ke liye hum calorie deficit nahi lagate — plan maintain level par hai; bachay ke weight ke liye doctor se mashwara karein." : "";
-  document.getElementById("summaryLine").textContent =
-    "Age "+planProfile.age+" · "+planProfile.weightKg+" kg · "+Math.round(planProfile.heightCm)+" cm · Goal: "+goalTxt+
-    " · Food: "+cuisineLabel(planProfile.cuisine)+" — aap ka 7-day plan neeche ready hai, saari recipes 100% halal hain."+note;
-  var e = planEls();
-  e.form.hidden = true; e.summary.hidden = false; e.personal.hidden = false; e.family.hidden = true;
-}
-function saveProfile(){
-  try{ localStorage.setItem(PLAN_KEY, JSON.stringify({profile: planProfile, seed: planSeed})); }catch(err){}
-}
-function loadProfile(){
-  try{
-    var raw = localStorage.getItem(PLAN_KEY); if(!raw) return false;
-    var data = JSON.parse(raw); if(!data || !data.profile || !data.profile.calories) return false;
-    planProfile = data.profile; planSeed = data.seed || 1; return true;
-  }catch(err){ return false; }
-}
-function fillForm(p){
-  document.getElementById("pfAge").value = p.age;
-  document.getElementById("pfWeight").value = p.weightKg;
-  document.getElementById("pfHeightUnit").value = "cm";
-  document.getElementById("pfHeightCm").value = Math.round(p.heightCm);
-  document.getElementById("pfHeightCmWrap").hidden = false;
-  document.getElementById("pfHeightFtWrap").hidden = true;
-  document.getElementById("pfGender").value = p.gender || "";
-  document.getElementById("pfActivity").value = p.activity || "light";
-  document.getElementById("pfGoal").value = p.goal || "maintain";
-  document.getElementById("pfCuisine").value = p.cuisine || "mix";
-}
-var heightUnit = document.getElementById("pfHeightUnit");
-heightUnit.addEventListener("change", function(){
-  var ft = heightUnit.value==="ft";
-  document.getElementById("pfHeightCmWrap").hidden = ft;
-  document.getElementById("pfHeightFtWrap").hidden = !ft;
-});
-document.getElementById("profileForm").addEventListener("submit", function(ev){
-  ev.preventDefault();
-  var err = document.getElementById("pfError");
-  function fail(msg){ err.textContent = msg; err.hidden = false; }
-  err.hidden = true;
-  var age = parseFloat(document.getElementById("pfAge").value);
-  var weight = parseFloat(document.getElementById("pfWeight").value);
-  var heightCm;
-  if(heightUnit.value==="ft"){
-    var ftv = parseFloat(document.getElementById("pfHeightFt").value);
-    var inv = parseFloat(document.getElementById("pfHeightIn").value) || 0;
-    if(!(ftv>=2 && ftv<=8) || inv<0 || inv>=12){ fail("Height sahi likhein — feet 2–8 aur inches 0–11 ke darmiyan hon."); return; }
-    heightCm = (ftv*12 + inv)*2.54;
-  } else {
-    heightCm = parseFloat(document.getElementById("pfHeightCm").value);
-  }
-  if(!(age>=2 && age<=100)){ fail("Age sahi likhein — 2 se 100 saal ke darmiyan."); return; }
-  if(!(weight>=5 && weight<=300)){ fail("Weight sahi likhein — 5 se 300 kg ke darmiyan."); return; }
-  if(!(heightCm>=60 && heightCm<=250)){ fail("Height sahi likhein — 60 se 250 cm ke darmiyan."); return; }
-  var p = {
-    age: Math.round(age), weightKg: weight, heightCm: Math.round(heightCm*10)/10,
-    gender: document.getElementById("pfGender").value,
-    activity: document.getElementById("pfActivity").value,
-    goal: document.getElementById("pfGoal").value,
-    cuisine: document.getElementById("pfCuisine").value
-  };
-  var t = calcTargets(p);
-  p.bmi = t.bmi; p.bmiCat = t.bmiCat; p.calories = t.calories;
-  planProfile = p; planSeed = 1;
-  saveProfile();
-  renderPersonal();
-  document.getElementById("mealplan").scrollIntoView({behavior:"smooth"});
-});
-document.getElementById("pfSkip").addEventListener("click", function(){ planShowFamily(); });
-document.getElementById("btnRegen").addEventListener("click", function(){ planSeed++; saveProfile(); renderPersonal(); });
-document.getElementById("btnChange").addEventListener("click", function(){ if(planProfile) fillForm(planProfile); planShowForm(); });
-document.getElementById("btnShowDefault").addEventListener("click", function(){ planShowFamily(); });
-var spBtn = document.getElementById("btnShowPersonal");
-if(spBtn) spBtn.addEventListener("click", function(){ renderPersonal(); });
-document.getElementById("mealplanNavBtn").addEventListener("click", function(){
-  if(planProfile) renderPersonal(); else planShowForm();
-});
-if(loadProfile()){ renderPersonal(); } else { planShowForm(); }
 
 /* quick + age filter rows */
 function buildRow(afterId, html){
@@ -5853,7 +5500,7 @@ document.addEventListener("click", function(e){
 /* keep the two new views exclusive with the existing views */
 if("MutationObserver" in window){
   new MutationObserver(function(){
-    var mine = document.body.classList.contains("collectionsview") || document.body.classList.contains("mealplanview");
+    var mine = document.body.classList.contains("collectionsview");
     if(!mine) return;
     for(var i=0;i<VIEW_CLASSES.length;i++){
       if(document.body.classList.contains(VIEW_CLASSES[i])){ hideXViews(); return; }
@@ -5863,14 +5510,12 @@ if("MutationObserver" in window){
 function xHashSync(){
   var h = location.hash.replace("#","");
   if(h==="collections") showCollections(true);
-  else if(h==="mealplan") showMealPlan(true);
   else hideXViews();
 }
 window.addEventListener("hashchange", xHashSync);
 window.addEventListener("popstate", xHashSync);
 var startHash = location.hash.replace("#","");
 if(startHash==="collections") showCollections(true);
-else if(startHash==="mealplan") showMealPlan(true);
 })();
 </script>
 
@@ -5947,7 +5592,7 @@ function dpStreakInfo(att){
   return {current:current, best:best, total:total, lastKey:lastKey, daysSince:daysSince};
 }
 
-/* ---- recipe helpers (same honest approx. calories as the Meal Plan) ---- */
+/* ---- recipe helpers (honest approx. calories — site recipes carry no lab data) ---- */
 function dpRecipeKcal(r){
   var t = ((r.title||"")+" "+(r.cat||"")+" "+(r.meal||"")).toLowerCase();
   var cat = r.cat||"", meal = r.meal||r.cat||"";
@@ -6009,8 +5654,37 @@ var DP_SHOP_LIST = [
   "Kela ya seasonal phal — 1 darjan ke qareeb",
   "Cooking oil / ghee — 500 ml",
   "Adrak, lehsan, hari mirch, dhania — thoda thoda",
+  "Bread (brown / saada) — 1 pack (subah ke nashtay ke liye)",
+  "Bhuna chana powder (sattu) — 250 g (raat ke doodh ke liye)",
   "Chai patti (agar peete hain) — chhoti packing"
 ];
+/* ---- professional daily structure: fixed healthy items ----
+   Har roz wohi structure: subah halka, dopahar heavy protein, shaam halka
+   snack, raat halka + doodh mein bhuna chana powder. Fixed items ke kcal
+   aur Rs bhi andazay hain, recipes ki tarah. */
+var DP_SNACKS = [
+  { name:"1 seasonal fruit (kela / saib / amrood)", kcal:90, cost:60 },
+  { name:"Bhuna chana — 1 muthi (taqreeban 30g)", kcal:110, cost:40 },
+  { name:"1 glass namkeen lassi", kcal:120, cost:70 },
+  { name:"Kheera + gajar salad — 1 chhoti plate", kcal:60, cost:50 },
+  { name:"1 uble anda + 1 fruit", kcal:140, cost:80 },
+  { name:"Fruit chaat (bina cheeni) — 1 katori", kcal:100, cost:70 },
+  { name:"Bhuna chana — 1 muthi + hari chai (bina cheeni)", kcal:110, cost:50 }
+];
+function dpNightDrink(p){
+  if(p.goal==="gain") return { name:"Garam doodh (250 ml) + bhuna chana powder 3 chamach", kcal:260, cost:130 };
+  if(p.goal==="lose") return { name:"Garam doodh (200 ml, malai utaari hui) + bhuna chana powder 2 chamach", kcal:180, cost:110 };
+  return { name:"Garam doodh (200 ml) + bhuna chana powder 2 chamach", kcal:200, cost:110 };
+}
+function dpIsProteinHeavy(r){
+  var t = ((r.title||"")+" "+(r.cat||"")).toLowerCase();
+  return /mutton|chicken|beef|gosht|karahi|tikka|kebab|seekh|nihari|haleem|pulao|biryani|daal|dal|lentil|chana|chickpea|lobia|bean|egg|anda|fish|machli|keema|qorma|handi|chole/.test(t);
+}
+function dpIsLight(r, kcal){
+  var t = ((r.title||"")+" "+(r.cat||"")).toLowerCase();
+  if(/paratha|halwa|puri|fried|crispy|pizza|burger|cheese|creamy|lava|cake|jamun/.test(t)) return false;
+  return /egg|anda|oats|fruit|salad|soup|yogurt|dahi|toast|bread|sandwich|porridge|khichdi|sabzi|vegetable|daal|dal|smoothie|lassi/.test(t) || kcal <= 340;
+}
 /* ---- daily motivational quote (roz tareekh ke hisaab se badalta hai) ---- */
 var DP_QUOTES = [
   "Chhota qadam roz, bara qadam kabhi kabhi se behtar hai — bas rukna nahi hai.",
@@ -6094,43 +5768,76 @@ function dpCalcTargets(p){
 }
 function dpBuildPlan(p, seed){
   var isKid = p.age < 13;
-  var pools = { Breakfast: dpMealPool("Breakfast", isKid), Lunch: dpMealPool("Lunch", isKid), Dinner: dpMealPool("Dinner", isKid) };
+  var breakfastPool = dpMealPool("Breakfast", isKid);
+  var mainPool = dpMealPool("Lunch", isKid);
   var rand = dpRandFactory(seed + (p.age*7) + Math.round(p.weightKg) + (p.cuisine ? p.cuisine.length*13 : 0) + 31);
   var used = {}, days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-  var slotShare = { Breakfast:0.25, Lunch:0.35, Dinner:0.40 };
-  return days.map(function(day){
-    var total = 0, dcost = 0;
-    var rows = ["Breakfast","Lunch","Dinner"].map(function(slot){
-      var pool = pools[slot].slice();
-      if(!pool.length) pool = dpMealPool("Lunch", isKid);
-      var target = p.calories*slotShare[slot];
-      var best = null, bestScore = Infinity;
-      pool.forEach(function(r){
-        var kcal = dpRecipeKcal(r);
-        var rcost = dpRecipeCost(r);
-        var score = Math.abs(kcal-target) + rand()*45;
-        score += (rcost-150)*0.45;          /* budget: sasti recipe ko tarjeeh */
-        if(rcost >= 380) score += 240;      /* mehngi cheezon se parhez */
-        if(p.goal==="lose") score += Math.max(0, kcal-target)*0.6;
-        if(p.goal==="gain") score += Math.max(0, target-kcal)*0.6;
-        if(p.cuisine && p.cuisine!=="mix") score += dpCuisineMatch(r, p.cuisine) ? -160 : 60;
-        if(used[r.id]) score += 260;
-        if(score < bestScore){ bestScore = score; best = r; }
-      });
-      used[best.id] = 1;
-      var k = dpRecipeKcal(best); total += k;
-      var c = dpRecipeCost(best); dcost += c;
-      return { slot: slot, recipe: best, kcal: k, cost: c };
+  /* professional structure ke hisse: subah halka, dopahar heavy, shaam
+     halka snack, raat sab se halka + doodh-chana drink */
+  var share = { Breakfast:0.20, Lunch:0.38, Dinner:0.22 };
+  var drink = dpNightDrink(p);
+  function pick(pool, target, mode){
+    if(!pool.length) pool = mainPool;
+    var best = null, bestScore = Infinity;
+    pool.forEach(function(r){
+      var kcal = dpRecipeKcal(r);
+      var rcost = dpRecipeCost(r);
+      var score = Math.abs(kcal-target) + rand()*45;
+      score += (rcost-150)*0.45;          /* budget: sasti recipe ko tarjeeh */
+      if(rcost >= 380) score += 240;      /* mehngi cheezon se parhez */
+      if(mode==="light"){
+        if(dpIsLight(r, kcal)) score -= 170; else score += 130;
+        score += Math.max(0, kcal-target)*0.8;
+      }
+      if(mode==="protein"){
+        if(dpIsProteinHeavy(r)) score -= 190;
+        score += Math.max(0, target-kcal)*0.35;
+      }
+      if(p.goal==="lose") score += Math.max(0, kcal-target)*0.5;
+      if(p.goal==="gain") score += Math.max(0, target-kcal)*0.5;
+      if(p.cuisine && p.cuisine!=="mix") score += dpCuisineMatch(r, p.cuisine) ? -120 : 50;
+      if(used[r.id]) score += 260;
+      if(score < bestScore){ bestScore = score; best = r; }
     });
+    used[best.id] = 1;
+    return best;
+  }
+  return days.map(function(day, di){
+    var total = 0, dcost = 0;
+    function add(row){ total += row.kcal || 0; dcost += row.cost || 0; return row; }
+    var bTarget = Math.round(p.calories*share.Breakfast/10)*10;
+    var lTarget = Math.round(p.calories*share.Lunch/10)*10;
+    var dTarget = Math.round(p.calories*share.Dinner/10)*10;
+    var bRec = pick(breakfastPool, bTarget, "light");
+    var lRec = pick(mainPool, lTarget, "protein");
+    var dRec = pick(mainPool, dTarget, "light");
+    var snack = DP_SNACKS[di % DP_SNACKS.length];
+    var rows = [
+      { slot:"Subah ki walk", time:"6:30 AM", walk:true, text:"30 minute tez morning walk / halki exercise", kcal:0, cost:0 },
+      add({ slot:"Nashta \u2014 halka", time:"7:30 AM", recipe:bRec, kcal:dpRecipeKcal(bRec), cost:dpRecipeCost(bRec),
+            portion:"Halka portion \u2014 2 bread slices / anda / fruit ke barabar \u00B7 target \u2248"+bTarget+" kcal" }),
+      add({ slot:"Dopahar \u2014 heavy protein", time:"1:00 PM", recipe:lRec, kcal:dpRecipeKcal(lRec), cost:dpRecipeCost(lRec),
+            portion:"Bharpoor plate \u2014 gosht ya daal/chana + 2 roti ya 1 plate chawal + salad \u00B7 target \u2248"+lTarget+" kcal" }),
+      add({ slot:"Shaam ka snack", time:"4:30 PM", fixed:snack.name, kcal:snack.kcal, cost:snack.cost,
+            portion:"Halka snack \u2014 biscuit / chips ki jagah yehi rakhein" }),
+      add({ slot:"Raat ka khana \u2014 halka", time:"7:30 PM", recipe:dRec, kcal:dpRecipeKcal(dRec), cost:dpRecipeCost(dRec),
+            portion:"Halka portion \u2014 dopahar se aadha \u00B7 target \u2248"+dTarget+" kcal" }),
+      add({ slot:"Sone se pehle", time:"9:30 PM", fixed:drink.name, kcal:drink.kcal, cost:drink.cost,
+            portion:"Raat ki protein \u2014 neend se 30\u201345 minute pehle piyen" })
+    ];
     return { day: day, rows: rows, total: total, cost: dcost };
   });
 }
+
 function dpTips(p){
   var tips = [];
   var litres = (p.waterMl/1000);
   var litresTxt = (litres % 1 === 0) ? String(litres) : litres.toFixed(1);
   tips.push("Paani: roz taqreeban " + litresTxt + " litre (" + Math.round(p.waterMl/250) + " glass) paani piyen — khane se pehle ek glass bhook control mein madad karta hai.");
   tips.push("Protein: roz taqreeban " + p.protein + "g protein rakhein — anda, chicken, daal, dahi aur doodh achay halal sources hain.");
+  tips.push("Subah: nashta halka rakhein — 2 bread slices, anda-dahi ya fruit — aur 30 minute morning walk lazmi karein.");
+  tips.push("Dopahar: din ka bara khana yahi hai — mutton / chicken / beef ya chana daal jaisi protein, saath roti / chawal aur salad.");
+  tips.push("Raat: khana halka rakhein, aur sone se pehle 1 glass garam doodh mein 2 chamach bhuna chana powder (sattu) mix karke piyen — sasta, protein bhara, neend ke liye acha.");
   if(p.goal==="lose"){
     tips.push("Weight lose: sabzi aur salad plate ka aadha hissa rakhein, meethay drinks ki jagah paani ya unsweetened chai lein.");
     tips.push("Khana aahista khayein aur TV/mobile ke baghair — pait bharne ka signal aanay mein taqreeban 20 minute lagte hain.");
@@ -6200,15 +5907,33 @@ function dpRender(){
   var plan = dpBuildPlan(p, dpUser.seed || 1);
   document.getElementById("dpPlanGrid").innerHTML = plan.map(function(d){
     var rows = d.rows.map(function(m){
+      var label = '<span class="meal-label">'+esc(m.slot)+' <span class="meal-time">&middot; '+esc(m.time)+'</span></span>';
+      if(m.walk){
+        return '<div class="meal-row">'+label+'<span class="dp-walk">'+esc(m.text)+'<small>Walk bhi roz ki attendance ki tarah lazmi \u2014 yehi professional routine hai.</small></span></div>';
+      }
+      if(m.fixed){
+        return '<div class="meal-row">'+label+'<span class="dp-fixed">'+esc(m.fixed)+
+          '<small>'+esc(m.portion)+' &middot; &asymp;'+m.kcal+' kcal &middot; &asymp;Rs '+m.cost+'</small></span></div>';
+      }
       var r = m.recipe;
-      return '<div class="meal-row"><span class="meal-label">'+esc(m.slot)+'</span>'+
+      return '<div class="meal-row">'+label+
         '<button type="button" class="meal-link" data-open="'+r.id+'">'+esc(r.title)+
-        '<small>&#9719; '+esc(r.time)+' &middot; &asymp;'+m.kcal+' kcal &middot; &asymp;Rs '+m.cost+'</small></button></div>';
+        '<small>'+esc(m.portion)+'</small><small>&#9719; '+esc(r.time)+' &middot; &asymp;'+m.kcal+' kcal &middot; &asymp;Rs '+m.cost+'</small></button></div>';
     }).join("");
     return '<div class="plan-day"><h3>'+esc(d.day)+'</h3>'+rows+
       '<span class="day-total">Day total &asymp; '+d.total+' kcal &middot; target '+p.calories+' kcal</span>'+
       '<span class="day-cost">Andaza kharcha &asymp; Rs '+d.cost+' / din</span></div>';
   }).join("");
+  /* professional timetable: portions aap ke calories aur goal ke hisaab se */
+  var shB = Math.round(p.calories*0.20/10)*10, shL = Math.round(p.calories*0.38/10)*10,
+      shS = Math.round(p.calories*0.07/10)*10, shD = Math.round(p.calories*0.22/10)*10,
+      shN = Math.round(p.calories*0.13/10)*10;
+  var goalNote = p.goal==="lose" ? "Goal lose hai: dopahar ka khana din ka bara khana rakhein aur raat sab se halki \u2014 yehi hisaab calories kam rakhta hai."
+    : p.goal==="gain" ? "Goal gain hai: portions isi hisaab se thode baray rakhein, aur raat wala doodh + chana powder extra protein deta hai."
+    : "Goal maintain hai: portions isi hisaab par rakhein aur roz ki walk lazmi karein.";
+  var rl = document.getElementById("dpRoutineLine");
+  if(rl) rl.textContent =
+    "Har din aik hi professional structure chalta hai \u2014 subah halka, dopahar heavy, raat halka. Aap ke "+p.calories+" kcal target ke hisaab se portions: Nashta \u2248"+shB+" kcal \u00B7 Dopahar \u2248"+shL+" kcal \u00B7 Shaam snack \u2248"+shS+" kcal \u00B7 Raat \u2248"+shD+" kcal \u00B7 Doodh + chana powder \u2248"+shN+" kcal. "+goalNote;
   /* budget: kharcha summary, tips aur shopping list */
   var weekCost = plan.reduce(function(s,d){ return s + d.cost; }, 0);
   document.getElementById("dpSumCost").textContent = "\u2248 Rs " + Math.round(weekCost/7);
@@ -6370,9 +6095,9 @@ function dpRenderTrack(planArg){
 }
 
 /* ---- view handling ---- */
-var DP_OTHER_VIEWS = ["catview","grownview","reviewview","fastview","winterview","blogview","kidsview","cinematicview","collectionsview","mealplanview"];
+var DP_OTHER_VIEWS = ["catview","grownview","reviewview","fastview","winterview","blogview","kidsview","cinematicview","collectionsview"];
 function dpClearNav(){
-  ["kidsNavBtn","grownNavBtn","fastNavBtn","winterNavBtn","blogNavBtn","collectionsNavBtn","mealplanNavBtn"].forEach(function(id){
+  ["kidsNavBtn","grownNavBtn","fastNavBtn","winterNavBtn","blogNavBtn","collectionsNavBtn"].forEach(function(id){
     var b = document.getElementById(id); if(b) b.classList.remove("on");
   });
 }
@@ -6399,7 +6124,7 @@ document.getElementById("dietBack").addEventListener("click", function(){ hideDi
 document.addEventListener("click", function(e){
   if(!document.body.classList.contains("dietplanview")) return;
   if(e.target.closest("#dietplan") || e.target.closest("#dietplanNavBtn")) return;
-  if(e.target.closest("#kidsNavBtn,#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#collectionsNavBtn,#mealplanNavBtn,#homeNavBtn,#searchJump,.brand,.reviews-nav-link,.contact-link,[data-cine-link],[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-reviews-link]")){
+  if(e.target.closest("#kidsNavBtn,#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#collectionsNavBtn,#homeNavBtn,#searchJump,.brand,.reviews-nav-link,.contact-link,[data-cine-link],[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-reviews-link]")){
     hideDietView();
   }
 });
@@ -6457,12 +6182,58 @@ dpUnit.addEventListener("change", function(){
   var ft = dpUnit.value==="ft";
   document.getElementById("dpHeightCmWrap").hidden = ft;
   document.getElementById("dpHeightFtWrap").hidden = !ft;
+  dpSetHint(parseFloat(dpHCm.value));
 });
+/* ---- height auto-convert: cm <-> feet/inches, likhte hi live ----
+   Feet decimal bhi chalega: 5.5 matlab 5 ft 6 in. Jo unit bhi likhein,
+   doosri values khud sync ho jati hain aur neeche teeno dikh jati hain. */
+var dpHCm = document.getElementById("dpHeightCm");
+var dpHFt = document.getElementById("dpHeightFt");
+var dpHIn = document.getElementById("dpHeightIn");
+var dpHHint = document.getElementById("dpHeightHint");
+function dpFmtCm(cm){ return String(Math.round(cm*10)/10).replace(/\.0$/, ""); }
+function dpSetHint(cm){
+  if(!dpHHint) return;
+  if(!(cm >= 30 && cm <= 300)){
+    dpHHint.textContent = "Height likhte hi yahan cm, feet aur inches \u2014 teeno khud dikh jayenge. Misal: 5.5 feet = 5 ft 6 in = 168 cm.";
+    return;
+  }
+  var totalIn = cm/2.54;
+  var ft = Math.floor(totalIn/12);
+  var inch = Math.round((totalIn - ft*12)*10)/10;
+  if(inch >= 12){ ft += 1; inch = 0; }
+  var inchTxt = (inch % 1 === 0) ? String(Math.round(inch)) : String(inch);
+  var decFt = Math.round((cm/30.48)*100)/100;
+  dpHHint.textContent = "Aap ki height: " + dpFmtCm(cm) + " cm  =  " + ft + " ft " + inchTxt + " in  =  " + decFt + " feet";
+}
+function dpSyncFromCm(){
+  var cm = parseFloat(dpHCm.value);
+  if(!(cm > 0)){ dpSetHint(NaN); return; }
+  var totalIn = cm/2.54;
+  var ft = Math.floor(totalIn/12);
+  var inch = Math.round((totalIn - ft*12)*10)/10;
+  if(inch >= 12){ ft += 1; inch = 0; }
+  dpHFt.value = ft;
+  dpHIn.value = inch;
+  dpSetHint(cm);
+}
+function dpSyncFromFt(){
+  var ftv = parseFloat(dpHFt.value);
+  if(!(ftv > 0)){ dpSetHint(NaN); return; }
+  var inv = parseFloat(dpHIn.value) || 0;
+  var cm = (ftv*12 + inv)*2.54;
+  dpHCm.value = dpFmtCm(cm);
+  dpSetHint(cm);
+}
+dpHCm.addEventListener("input", dpSyncFromCm);
+dpHFt.addEventListener("input", dpSyncFromFt);
+dpHIn.addEventListener("input", dpSyncFromFt);
 function dpFillForm(p){
   document.getElementById("dpAge").value = p.age;
   document.getElementById("dpWeight").value = p.weightKg;
   dpUnit.value = "cm";
   document.getElementById("dpHeightCm").value = Math.round(p.heightCm);
+  dpSyncFromCm();
   document.getElementById("dpHeightCmWrap").hidden = false;
   document.getElementById("dpHeightFtWrap").hidden = true;
   document.getElementById("dpGender").value = p.gender || "";
