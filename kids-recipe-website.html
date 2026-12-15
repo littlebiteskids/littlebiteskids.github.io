@@ -2032,6 +2032,103 @@ footer h4{font-family:"Cinzel",Georgia,serif;color:var(--gold-hi);letter-spacing
   .spices h2::after,.modal-body h2::after,.blog-article h2::after,
   dialog::before,dialog::after{display:none!important}
 }
+
+/* ============================================================
+   GOLD OUTLINE — whole site (final layer)
+   A double gold frame follows the whole page, and every
+   section, card, panel, photo and main button carries a
+   matching gold outline in the same Heritage tokens
+   (antique gold #c9a227 / #ecd27c on deep emerald).
+   Outlines only — no layout, spacing or colours change.
+   ============================================================ */
+:root{--ol-gold:rgba(236,210,124,.92);--ol-gold-soft:rgba(201,162,39,.45)}
+body{outline:2px solid var(--ol-gold);outline-offset:-2px}
+/* fixed double frame around the entire site, on every screen */
+body::before{content:"";position:fixed;inset:6px;z-index:9990;pointer-events:none;
+  border:2px solid var(--ol-gold);border-radius:14px;
+  box-shadow:inset 0 0 0 1px rgba(4,21,15,.85),inset 0 0 0 3px rgba(201,162,39,.35),0 0 20px rgba(212,175,55,.16)}
+body::after{content:"";position:fixed;inset:11px;z-index:9990;pointer-events:none;
+  border:1px solid var(--ol-gold-soft);border-radius:10px}
+/* every section & the footer get a soft gold outline on their edge */
+main section,section.wrap,footer{outline:1px solid rgba(201,162,39,.32);outline-offset:-1px}
+/* cards, panels & framed blocks: clear gold outline just outside the border */
+.card,.blog-card,.coll-card,.summary-card,.review-card,.contact-card,.plan-card,.plan-day,
+.winter-pair,.winter-ver,.dp-userbar,.profile-card,.ad-inpage,.req-card,.cat-head,.grown-head,
+.kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,.review-form,.contact-form,.cine-inner{
+  outline:1.5px solid rgba(236,210,124,.55);outline-offset:2px}
+.card:hover,.blog-card:hover,.coll-card:hover,.req-card:hover{outline-color:var(--gold-bright)}
+/* photos carry a soft gold outline line */
+.card .thumb img,.blog-card .b-thumb img,.winter-pair-head img,.blog-article .a-hero,.req-card img{
+  outline:1px solid rgba(236,210,124,.4);outline-offset:-1px}
+/* main buttons & filter chips: thin gold outline ring */
+.btn,.loadmore,.plan-btn,.hero-btn,.cine-enter,.pager button,.chips button,.x-filters button{
+  outline:1px solid rgba(236,210,124,.5);outline-offset:2px}
+dialog{outline:2px solid var(--ol-gold);outline-offset:3px}
+@media (max-width:640px){
+  body::before{inset:4px;border-radius:10px}
+  body::after{inset:8px;border-radius:7px}
+  .card,.blog-card,.coll-card,.summary-card,.review-card,.contact-card,.plan-card,.plan-day,
+  .winter-pair,.winter-ver,.dp-userbar,.profile-card,.ad-inpage,.req-card,.cat-head,.grown-head,
+  .kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,.review-form,.contact-form,.cine-inner{
+    outline-offset:1px}
+}
+@media print{
+  body::before,body::after{display:none!important}
+  body,main section,section.wrap,footer,.card,.blog-card,dialog{outline:none!important}
+}
+
+/* ============================================================
+   SMART HEADER — hides on scroll down, returns on scroll up
+   The Heritage header stays sticky; a .nav-hidden class (toggled
+   by the small script before </body>) slides it up smoothly.
+   It always shows at the top of the page, while the mobile
+   category menu is open, and while focus is inside the header.
+   ============================================================ */
+header.navbar.heritage{outline:2px solid var(--ol-gold);outline-offset:-2px;
+  transition:transform .38s cubic-bezier(.4,0,.2,1),box-shadow .38s ease;will-change:transform}
+header.navbar.heritage.nav-hidden{transform:translateY(-112%);box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  header.navbar.heritage{transition:none}
+}
+@media print{
+  header.navbar.heritage{transform:none!important}
+}
+
+/* ============================================================
+   HERITAGE TEXTURE — Style 01, lower band, carried site-wide
+   Like the textured nav band in the Style 01 sample: deep
+   emerald with a subtle tone-on-tone ornate damask tile
+   (hand-drawn SVG motif — diamond lattice, petal medallion,
+   faint gold corner dots) behind the whole site. Cards,
+   photos and text keep their own surfaces on top, so
+   everything stays readable; only the flat emerald areas
+   gain the pattern.
+   ============================================================ */
+body{
+  background-color:#04150f!important;
+  background-image:
+    radial-gradient(1100px 700px at 50% -8%,rgba(20,96,64,.30),rgba(4,21,15,0) 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23145c3d' stroke-opacity='.32'%3E%3Cpath d='M48 5 91 48 48 91 5 48Z'/%3E%3Cpath d='M48 23 73 48 48 73 23 48Z' stroke-opacity='.20'/%3E%3C/g%3E%3Cg fill='%231a6a45' fill-opacity='.28'%3E%3Ccircle cx='48' cy='48' r='3.5'/%3E%3Ccircle cx='48' cy='31' r='1.8'/%3E%3Ccircle cx='48' cy='65' r='1.8'/%3E%3Ccircle cx='31' cy='48' r='1.8'/%3E%3Ccircle cx='65' cy='48' r='1.8'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='.10'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-size:auto,96px 96px;
+}
+/* the same tile over every flat emerald band & open content area */
+section.wrap,.why,.about,.featured,.contact,#cinematic,.spices,.profile,
+.grown-promo,.fast-promo,.winter-promo,.blog-promo,.reviews-promo,.cine-promo,
+.ad-slot,.ad-top,.ad-mid,.navbar.heritage,footer{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23145c3d' stroke-opacity='.32'%3E%3Cpath d='M48 5 91 48 48 91 5 48Z'/%3E%3Cpath d='M48 23 73 48 48 73 23 48Z' stroke-opacity='.20'/%3E%3C/g%3E%3Cg fill='%231a6a45' fill-opacity='.28'%3E%3Ccircle cx='48' cy='48' r='3.5'/%3E%3Ccircle cx='48' cy='31' r='1.8'/%3E%3Ccircle cx='48' cy='65' r='1.8'/%3E%3Ccircle cx='31' cy='48' r='1.8'/%3E%3Ccircle cx='65' cy='48' r='1.8'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='.10'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+}
+.hero-carousel,.hero-slide{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23145c3d' stroke-opacity='.32'%3E%3Cpath d='M48 5 91 48 48 91 5 48Z'/%3E%3Cpath d='M48 23 73 48 48 73 23 48Z' stroke-opacity='.20'/%3E%3C/g%3E%3Cg fill='%231a6a45' fill-opacity='.28'%3E%3Ccircle cx='48' cy='48' r='3.5'/%3E%3Ccircle cx='48' cy='31' r='1.8'/%3E%3Ccircle cx='48' cy='65' r='1.8'/%3E%3Ccircle cx='31' cy='48' r='1.8'/%3E%3Ccircle cx='65' cy='48' r='1.8'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='.10'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-size:96px 96px;
+}
+footer{background-color:#03130c}
+@media print{
+  body,section.wrap,.why,.about,.featured,.contact,#cinematic,.spices,.profile,
+  .grown-promo,.fast-promo,.winter-promo,.blog-promo,.reviews-promo,.cine-promo,
+  .ad-slot,.ad-top,.ad-mid,.navbar.heritage,footer,.hero-carousel,.hero-slide{
+    background-image:none!important}
+}
 </style>
 </head>
 <body>
@@ -6794,6 +6891,35 @@ document.getElementById("dpPlanWrap").addEventListener("click", function(e){
 dpRestore();
 dpRender();
 if(location.hash.replace("#","") === "dietplan") showDietPlan(true);
+})();
+</script>
+<script>
+/* Smart header: hide on scroll down, show on scroll up or at the top.
+   Stays visible while the category menu is open or focus is in the header. */
+(function(){
+  var header = document.querySelector("header.navbar");
+  if(!header) return;
+  var lastY = window.scrollY || 0, ticking = false;
+  function update(){
+    ticking = false;
+    var y = window.scrollY || 0;
+    var menuOpen = !!document.querySelector(".navlinks.open");
+    var focusIn = document.activeElement && document.activeElement !== document.body && header.contains(document.activeElement);
+    if(y <= 120 || menuOpen || focusIn){
+      header.classList.remove("nav-hidden");
+    } else if(y > lastY + 6){
+      header.classList.add("nav-hidden");
+    } else if(y < lastY - 4){
+      header.classList.remove("nav-hidden");
+    }
+    lastY = y;
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
+  }, {passive:true});
+  window.addEventListener("resize", function(){
+    if((window.scrollY || 0) <= 120) header.classList.remove("nav-hidden");
+  }, {passive:true});
 })();
 </script>
 
