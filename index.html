@@ -1525,6 +1525,76 @@ body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .ban
   body.printing-recipe dialog .modal-hero img{height:170px}
 }
 
+/* ===== Diet Plan page (#dietplan): email login, personal plan, daily attendance ===== */
+#dietplan{display:none}
+body.dietplanview #dietplan{display:block}
+body.dietplanview #heroCarousel,body.dietplanview .spices,body.dietplanview .banner,body.dietplanview .profile,body.dietplanview .featured,body.dietplanview #recipes,body.dietplanview #kids,body.dietplanview #grownups,body.dietplanview #fastfood,body.dietplanview #winter,body.dietplanview #blog,body.dietplanview #reviews,body.dietplanview .why,body.dietplanview .about,body.dietplanview .grown-promo,body.dietplanview .fast-promo,body.dietplanview .winter-promo,body.dietplanview .blog-promo,body.dietplanview .reviews-promo,body.dietplanview .cine-promo,body.dietplanview .contact,body.dietplanview .ad-home{display:none}
+.diet-nav-btn{flex:none;background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:10px 16px;font-weight:900;font-size:14.5px;min-height:42px;cursor:pointer}
+.diet-nav-btn:hover{background:var(--gold-deep);color:#000}
+.diet-nav-btn.on{background:var(--gold);color:#000;border-color:var(--gold-bright)}
+.navbar .diet-nav-btn{padding:8px 13px;font-size:13.5px;min-height:40px;white-space:nowrap}
+@media (max-width:640px){.diet-nav-btn{padding:9px 12px;font-size:13.5px}}
+#dpMain[hidden],#dpProfileCard[hidden],#dpSummaryCard[hidden],#dpPlanWrap[hidden],#dpAttendCard[hidden],#dpTrackCard[hidden],#dpQuoteWrap[hidden]{display:none!important}
+.dp-userbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#12100b;border:1px solid var(--line-gold);border-radius:16px;padding:16px 20px;margin-top:22px}
+.dp-userbar .dp-who{flex:1;min-width:200px}
+.dp-userbar .dp-who b{font-family:"Baloo 2",cursive;font-size:20px;color:var(--gold-hi);display:block;line-height:1.2}
+.dp-userbar .dp-who span{color:#cdb887;font-size:14px;word-break:break-all}
+.dp-device-note{color:#b8a88f;line-height:1.6;margin:12px 0 0;font-size:14px}
+.dp-streak{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.dp-streak .plan-stat{flex:1;min-width:130px}
+.dp-attend-btn{margin-top:16px}
+.dp-attend-btn[disabled]{opacity:.65;cursor:default}
+.dp-cal{margin-top:18px}
+.dp-cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dp-cal-head b{font-family:"Baloo 2",cursive;font-size:19px;color:var(--gold-hi)}
+.dp-cal-head span{color:#b8a88f;font-size:13px;font-weight:700}
+.dp-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.dp-cal-dow{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#b8a88f;text-align:center;padding:4px 0}
+.dp-day{position:relative;background:#1a1712;border:1px solid #35342f;border-radius:10px;min-height:46px;display:flex;align-items:flex-start;justify-content:center;padding-top:7px;font-weight:800;font-size:14px;color:#f5ead3}
+.dp-day.empty{background:transparent;border-color:transparent}
+.dp-day.future{opacity:.38}
+.dp-day.today{border-color:var(--gold-bright);color:var(--gold-hi)}
+.dp-day .dot{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#35342f}
+.dp-day.done{background:var(--gold-deep);border-color:var(--gold)}
+.dp-day.done .dot{background:var(--gold-bright)}
+.dp-tips{margin:10px 0 0;padding-left:20px;color:#cdb887;line-height:1.7}
+.dp-tips li{margin-bottom:4px}
+/* ===== Diet Plan extras: budget cost, quote, badges, water & weight trackers ===== */
+.dp-quote{margin-top:18px;background:#171307;border:1px solid var(--gold);border-radius:16px;padding:16px 20px}
+.dp-quote .q-label{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#b8a88f}
+.dp-quote p{margin:6px 0 0;font-family:"Baloo 2",cursive;font-size:19px;line-height:1.45;color:var(--gold-hi)}
+.plan-day .day-cost{display:block;margin-top:3px;font-size:13px;font-weight:800;color:#9ed08a}
+.dp-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.dp-badge{flex:1;min-width:140px;background:#1a1712;border:1px solid #35342f;border-radius:12px;padding:12px 14px;color:#8f8672}
+.dp-badge b{display:block;font-family:"Baloo 2",cursive;font-size:16.5px;color:#8f8672;line-height:1.25}
+.dp-badge span{font-size:12.5px;font-weight:700;line-height:1.45;display:block;margin-top:3px}
+.dp-badge.earned{border-color:var(--gold);background:var(--gold-deep);color:#ffe9a8}
+.dp-badge.earned b{color:#fff3c4}
+.dp-sub-h{font-family:"Baloo 2",cursive;font-size:19px;color:var(--gold-hi);margin:26px 0 6px;line-height:1.25}
+.dp-water-bar{height:14px;background:#1a1712;border:1px solid #35342f;border-radius:999px;overflow:hidden;margin:12px 0}
+.dp-water-fill{height:100%;background:linear-gradient(90deg,#8a6d1f,var(--gold-bright));border-radius:999px;transition:width .3s ease}
+.dp-water-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dp-water-count{font-family:"Baloo 2",cursive;font-size:22px;color:var(--gold-hi)}
+.dp-mini-btn{background:#0e0d08;border:1px solid var(--line-gold);color:var(--gold-hi);border-radius:999px;padding:9px 16px;font-weight:900;font-size:14px;min-height:42px;cursor:pointer}
+.dp-mini-btn:hover{background:var(--gold-deep);color:#000}
+.dp-wform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.dp-wform .pf-field{flex:1;min-width:150px}
+.dp-wlist{list-style:none;margin:12px 0 0;padding:0}
+.dp-wlist li{display:flex;align-items:center;gap:10px;background:#1a1712;border:1px solid #35342f;border-radius:10px;padding:9px 12px;margin-bottom:7px;font-weight:700;color:#f5ead3}
+.dp-wlist li .wd{color:#b8a88f;font-size:13px;font-weight:800;min-width:52px}
+.dp-wlist li .chg{margin-left:auto;font-weight:900;font-size:13.5px;color:#cdb887}
+.dp-wlist li .chg.down{color:#9ed08a}
+.dp-wlist li .chg.up{color:#ffb27a}
+.dp-wdel{background:transparent;border:1px solid #35342f;color:#b8a88f;border-radius:8px;width:30px;height:30px;cursor:pointer;font-weight:900;flex:none;line-height:1}
+.dp-wdel:hover{border-color:#ff9d8a;color:#ff9d8a}
+.dp-chart{margin-top:14px;background:#1a1712;border:1px solid #35342f;border-radius:12px;padding:12px}
+.dp-chart svg{width:100%;height:auto;display:block}
+.dp-shop{columns:2;column-gap:28px;margin:10px 0 0;padding-left:20px;color:#cdb887;line-height:1.7}
+.dp-shop li{margin-bottom:4px;break-inside:avoid}
+@media (max-width:640px){.dp-shop{columns:1}}
+.dp-cheat{margin-top:16px;background:#1a1712;border:1px solid var(--gold);border-radius:12px;padding:14px 16px;color:#f5ead3;line-height:1.65}
+.dp-cheat b{color:var(--gold-hi)}
+
 /* ===== header nav tidy-up: compact gold pills that wrap neatly instead of being cut off ===== */
 .navbar .wrap{flex-wrap:wrap;gap:8px 9px;padding-top:10px;padding-bottom:10px;min-height:0}
 .navbar .home-nav-btn,.navbar .kids-nav-btn,.navbar .grown-nav-btn,.navbar .fast-nav-btn,
@@ -1555,6 +1625,7 @@ body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .ban
     <button type="button" class="blog-nav-btn" id="blogNavBtn">Blog</button>
     <button type="button" class="coll-nav-btn" id="collectionsNavBtn">Collections</button>
     <button type="button" class="plan-nav-btn" id="mealplanNavBtn">Meal Plan</button>
+    <button type="button" class="diet-nav-btn" id="dietplanNavBtn">Diet Plan</button>
     <a class="reviews-nav-link" href="#reviews" data-reviews-link><span class="star" aria-hidden="true">★</span>Reviews</a>
     <a class="ig-link" href="https://instagram.com/littlebiteskids.official" target="_blank" rel="noopener" aria-label="Little Bites Kids on Instagram">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
@@ -2225,6 +2296,218 @@ body.mealplanview #heroCarousel,body.mealplanview .spices,body.mealplanview .ban
   </div>
 
   <p class="plan-disclaimer"><strong>Note:</strong> Ye plan sirf general guidance hai — ye medical advice nahi hai. BMI aur calories andazay hain. Bachon, pregnancy, ya kisi health condition (diabetes, allergy waghera) ke liye plan follow karne se pehle doctor ya dietitian se zaroor mashwara karein.</p>
+</section>
+
+<section class="wrap" id="dietplan" aria-labelledby="dietplanTitle">
+  <div class="coll-head">
+    <button type="button" class="back-btn" id="dietBack">&larr; Home</button>
+    <h2 id="dietplanTitle">My <em>Diet Plan</em></h2>
+    <p>Apni email se login karein, apna personal diet plan banayein — aap ke weight, height aur age ke hisaab se — aur roz ki attendance lagaa kar apni streak banayein. Ye plan <strong>budget dost</strong> hai: sasti ghar ki cheezon (daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi, doodh) se banta hai, mehngi cheezon se parhez ke saath, aur har din ka andaza kharcha bhi dikhta hai. Saath mein paani tracker, weight log aur graph, haftay ki progress aur streak badges bhi hain — gym wali routine, ghar baithe. Saari recipes 100% halal hain aur isi site par maujood hain. Tap any meal to open its full recipe.</p>
+  </div>
+
+  <div class="plan-card" id="dpLoginCard">
+    <h3>Login with your email</h3>
+    <p class="sub">Apna naam aur email likhein — koi password nahi hai. Aap ka profile, diet plan aur attendance <strong>sirf isi device ke isi browser mein</strong> save hoti hai, aap ki email ke naam par. Isi liye ye login sirf isi device par kaam karega — koi aur device ya browser use karein to dobara details bharni hongi, aur jo banda is device ka ye browser use kare wo aap ka plan dekh sakta hai.</p>
+    <form id="dpLoginForm" novalidate>
+      <div class="pf-grid">
+        <div class="pf-field">
+          <label for="dpName">Your name *</label>
+          <input type="text" id="dpName" autocomplete="name" placeholder="e.g. Ahmed Raza" required>
+        </div>
+        <div class="pf-field">
+          <label for="dpEmail">Email address *</label>
+          <input type="email" id="dpEmail" autocomplete="email" inputmode="email" placeholder="e.g. ahmed@example.com" required>
+        </div>
+      </div>
+      <p class="pf-error" id="dpLoginError" role="alert" hidden></p>
+      <div class="pf-actions">
+        <button type="submit" class="plan-btn">Login / Continue</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="dpMain" hidden>
+    <div class="dp-userbar">
+      <div class="dp-who"><b id="dpWhoName"></b><span id="dpWhoEmail"></span></div>
+      <button type="button" class="plan-btn ghost" id="dpLogout">Logout</button>
+      <button type="button" class="plan-btn ghost" id="dpSwitch">Switch email</button>
+    </div>
+    <p class="dp-device-note">Aap is device par login hain. Logout karne se aap ka plan delete nahi hota — isi email se dobara login karein to plan aur attendance wapas mil jayegi.</p>
+    <div class="dp-quote" id="dpQuoteWrap" hidden>
+      <span class="q-label">Aaj ka motivational quote</span>
+      <p id="dpQuote"></p>
+    </div>
+
+    <div class="plan-card" id="dpProfileCard" hidden>
+      <h3>Step 1 — Your body details</h3>
+      <p class="sub">Age, weight aur height dein — hum aap ke BMI, roz ki calories aur pasand (Desi / Chinese / Continental) ke hisaab se poora 7-day diet plan ready karenge.</p>
+      <form id="dpProfileForm" novalidate>
+        <div class="pf-grid">
+          <div class="pf-field">
+            <label for="dpAge">Age (years) *</label>
+            <input type="number" id="dpAge" min="2" max="100" step="1" inputmode="numeric" placeholder="e.g. 28" required>
+          </div>
+          <div class="pf-field">
+            <label for="dpWeight">Weight (kg) *</label>
+            <input type="number" id="dpWeight" min="5" max="300" step="0.1" inputmode="decimal" placeholder="e.g. 70" required>
+          </div>
+          <div class="pf-field">
+            <label for="dpHeightUnit">Height unit</label>
+            <select id="dpHeightUnit">
+              <option value="cm" selected>Centimetres (cm)</option>
+              <option value="ft">Feet &amp; inches</option>
+            </select>
+          </div>
+          <div class="pf-field" id="dpHeightCmWrap">
+            <label for="dpHeightCm">Height (cm) *</label>
+            <input type="number" id="dpHeightCm" min="60" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 170">
+          </div>
+          <div class="pf-field" id="dpHeightFtWrap" hidden>
+            <label>Height (ft / in) *</label>
+            <div class="pf-ftin">
+              <input type="number" id="dpHeightFt" min="2" max="8" step="1" inputmode="numeric" placeholder="ft" aria-label="Height feet">
+              <input type="number" id="dpHeightIn" min="0" max="11.9" step="0.1" inputmode="decimal" placeholder="in" aria-label="Height inches">
+            </div>
+          </div>
+          <div class="pf-field">
+            <label for="dpGender">Gender (optional)</label>
+            <select id="dpGender">
+              <option value="" selected>Prefer not to say</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </div>
+          <div class="pf-field">
+            <label for="dpActivity">Activity level</label>
+            <select id="dpActivity">
+              <option value="sedentary">Sedentary — desk / little exercise</option>
+              <option value="light" selected>Light — walk / play 1–3 days a week</option>
+              <option value="moderate">Moderate — exercise 3–5 days a week</option>
+              <option value="active">Active — hard exercise 6–7 days a week</option>
+            </select>
+          </div>
+          <div class="pf-field">
+            <label for="dpGoal">Your goal</label>
+            <select id="dpGoal">
+              <option value="maintain" selected>Maintain weight</option>
+              <option value="lose">Lose weight</option>
+              <option value="gain">Gain weight</option>
+            </select>
+          </div>
+          <div class="pf-field">
+            <label for="dpCuisine">Food preference</label>
+            <select id="dpCuisine">
+              <option value="mix" selected>Mix — sab kuch</option>
+              <option value="desi">Desi</option>
+              <option value="chinese">Chinese</option>
+              <option value="continental">Continental</option>
+              <option value="fastfood">Fast Food</option>
+            </select>
+          </div>
+        </div>
+        <p class="pf-error" id="dpError" role="alert" hidden></p>
+        <div class="pf-actions">
+          <button type="submit" class="plan-btn">Make My Diet Plan</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="plan-card" id="dpSummaryCard" hidden>
+      <h3>Your numbers</h3>
+      <p class="sub" id="dpSummaryLine"></p>
+      <div class="plan-stats">
+        <div class="plan-stat"><b id="dpSumBMI">–</b><span>Your BMI</span></div>
+        <div class="plan-stat"><b id="dpSumBMICat">–</b><span>BMI range</span></div>
+        <div class="plan-stat"><b id="dpSumCalories">–</b><span>Approx. kcal / day</span></div>
+        <div class="plan-stat"><b id="dpSumWater">–</b><span>Water / day</span></div>
+        <div class="plan-stat"><b id="dpSumProtein">–</b><span>Protein / day</span></div>
+        <div class="plan-stat"><b id="dpSumPlanType">–</b><span>Plan recipes</span></div>
+        <div class="plan-stat"><b id="dpSumCost">–</b><span>Andaza kharcha / din</span></div>
+      </div>
+      <div class="pf-actions">
+        <button type="button" class="plan-btn" id="dpRegen">&#8635; New plan (regenerate)</button>
+        <button type="button" class="plan-btn ghost" id="dpChange">Change my details</button>
+      </div>
+    </div>
+
+    <div class="plan-card" id="dpAttendCard" hidden>
+      <h3>Daily attendance</h3>
+      <p class="sub">Har roz plan follow karke apni attendance lagayein. Roz ki check-in se streak banti hai — <strong>agar 2 din miss ho jayein (last check-in se 2 ya zyada din ka gap) to streak 0 ho jayegi</strong> aur nayi streak aaj se shuru hogi.</p>
+      <div class="dp-streak">
+        <div class="plan-stat"><b id="dpStreakNow">0</b><span>Current streak (days)</span></div>
+        <div class="plan-stat"><b id="dpStreakBest">0</b><span>Best streak (days)</span></div>
+        <div class="plan-stat"><b id="dpAttendTotal">0</b><span>Total check-ins</span></div>
+        <div class="plan-stat"><b id="dpAttendMonth">0</b><span>This month</span></div>
+      </div>
+      <div class="dp-badges" id="dpBadges" aria-label="Streak badges"></div>
+      <p class="plan-note" id="dpStreakMsg" style="margin-top:14px"></p>
+      <button type="button" class="plan-btn dp-attend-btn" id="dpAttendBtn">Aaj ki attendance</button>
+      <div class="dp-cal">
+        <div class="dp-cal-head"><b id="dpCalTitle"></b><span>Gold din = attendance lagi hui</span></div>
+        <div class="dp-cal-grid" id="dpCalGrid" aria-label="Attendance calendar for this month"></div>
+      </div>
+    </div>
+
+    <div class="plan-card" id="dpTrackCard" hidden>
+      <h3>Daily trackers &amp; progress</h3>
+      <p class="sub">Paani, weight aur haftay ki progress — gym apps wali routine, bilkul free, ghar baithe. Sab kuch isi device par save hota hai.</p>
+
+      <h4 class="dp-sub-h" style="margin-top:6px">Water tracker</h4>
+      <p class="sub" style="margin-bottom:0" id="dpWaterLine2"></p>
+      <div class="dp-water-bar"><div class="dp-water-fill" id="dpWaterFill" style="width:0%"></div></div>
+      <div class="dp-water-row">
+        <span class="dp-water-count" id="dpWaterCount">0 glass</span>
+        <button type="button" class="dp-mini-btn" id="dpWaterAdd">+ Ek glass piya</button>
+        <button type="button" class="dp-mini-btn" id="dpWaterMinus">&minus; Ek kam karein</button>
+      </div>
+
+      <h4 class="dp-sub-h">Weight log</h4>
+      <form class="dp-wform" id="dpWeightForm" novalidate>
+        <div class="pf-field">
+          <label for="dpWeightInput">Aaj ka weight (kg)</label>
+          <input type="number" id="dpWeightInput" min="5" max="300" step="0.1" inputmode="decimal" placeholder="e.g. 69.5">
+        </div>
+        <button type="submit" class="plan-btn">Weight save karein</button>
+      </form>
+      <p class="pf-error" id="dpWeightError" role="alert" hidden></p>
+      <div class="dp-chart" id="dpChartWrap" hidden>
+        <svg id="dpChart" viewBox="0 0 300 130" role="img" aria-label="Weight change graph"></svg>
+      </div>
+      <ul class="dp-wlist" id="dpWeightList"></ul>
+      <p class="plan-note" id="dpWeightEmpty">Abhi koi weight entry nahi hai. Haftay mein 2–3 dafa, subah khali pait weight likhein — graph khud banta jayega.</p>
+
+      <h4 class="dp-sub-h">Is haftay ki progress</h4>
+      <div class="plan-stats">
+        <div class="plan-stat"><b id="dpWeekAttend">–</b><span>Attendance is hafta</span></div>
+        <div class="plan-stat"><b id="dpWeekWeight">–</b><span>Weight change is hafta</span></div>
+        <div class="plan-stat"><b id="dpWeekCost">–</b><span>Andaza kharcha is hafta</span></div>
+      </div>
+      <p class="plan-note" id="dpWeekNote"></p>
+    </div>
+
+    <div id="dpPlanWrap" hidden>
+      <h3 class="coll-detail-title" style="margin-top:26px">Your 7-Day Diet Plan</h3>
+      <div class="plan-grid" id="dpPlanGrid"></div>
+      <p class="plan-note">Har din ka total aap ke calorie target ke qareeb rakha gaya hai — recipe calories andazay (approx.) hain. Koi meal pasand na aaye to &#8635; New plan dabayein, naya combination ban jayega.</p>
+      <div class="plan-card">
+        <h3>Water, exercise &amp; daily tips</h3>
+        <p class="sub" id="dpWaterLine"></p>
+        <ul class="dp-tips" id="dpTips"></ul>
+      </div>
+      <div class="plan-card">
+        <h3>Budget dost plan — sasta khana, poori sehat</h3>
+        <p class="sub" id="dpBudgetLine"></p>
+        <h4 class="dp-sub-h" style="margin-top:6px">Budget tips</h4>
+        <ul class="dp-tips" id="dpBudgetTips"></ul>
+        <h4 class="dp-sub-h">Haftay ki sasti shopping list (1 banda)</h4>
+        <ul class="dp-shop" id="dpShopList"></ul>
+        <p class="plan-note">Kharcha aur prices sirf andaza hain — sheher, season aur bazaar ke hisaab se farq par sakta hai. Family ke liye quantities isi hisaab se barha lein.</p>
+        <div class="dp-cheat"><b>Cheat meal note:</b> Haftay mein <b>aik meal</b> (masalan Sunday ka lunch) apni pasand ka kha sakte hain — koi guilt nahi. Bas portion control rakhein, poore din ko cheat day na banayein, aur aglay meal se wapas plan par aa jayein. Aik meal se progress kharab nahi hoti — routine tornay se hoti hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="plan-disclaimer"><strong>Note:</strong> Ye diet plan sirf general guidance hai — ye medical advice nahi hai aur kisi doctor ya registered dietitian ka substitute nahi hai. BMI, calories, paani, protein aur saara kharcha (Rs) — sab andazay hain; asal prices sheher aur season se badal sakti hain. Bachon, pregnancy, ya kisi health condition (diabetes, allergy, kidney ya heart problem waghera) ke liye plan follow karne se pehle doctor se zaroor mashwara karein.</p>
 </section>
 
 <section class="wrap" id="reviews" aria-labelledby="reviewsTitle">
@@ -5588,6 +5871,719 @@ window.addEventListener("popstate", xHashSync);
 var startHash = location.hash.replace("#","");
 if(startHash==="collections") showCollections(true);
 else if(startHash==="mealplan") showMealPlan(true);
+})();
+</script>
+
+<script>
+/* ===== Diet Plan page (#dietplan): email login (this device only), personal
+   plan from age/weight/height, and daily attendance with a streak that
+   resets to 0 when the gap since the last check-in reaches 2 days. ===== */
+(function(){
+"use strict";
+var DP_CUR = "lbk-diet-current-v1";
+var DP_PREFIX = "lbk-diet-user-v1:";
+var dpUser = null; /* {name,email,profile,seed,attendance:{},best} */
+
+function dpKey(email){ return DP_PREFIX + String(email||"").trim().toLowerCase(); }
+function dpSave(){
+  if(!dpUser) return;
+  try{ localStorage.setItem(dpKey(dpUser.email), JSON.stringify(dpUser)); }catch(e){}
+}
+function dpLoad(email){
+  try{
+    var raw = localStorage.getItem(dpKey(email)); if(!raw) return null;
+    var d = JSON.parse(raw); if(!d || !d.email) return null;
+    if(!d.attendance) d.attendance = {};
+    if(!d.water) d.water = {};
+    if(!d.weights) d.weights = [];
+    return d;
+  }catch(e){ return null; }
+}
+function dpSetCurrent(email){
+  try{
+    if(email) localStorage.setItem(DP_CUR, email);
+    else localStorage.removeItem(DP_CUR);
+  }catch(e){}
+}
+function dpRestore(){
+  try{
+    var cur = localStorage.getItem(DP_CUR);
+    if(cur){ var u = dpLoad(cur); if(u) dpUser = u; }
+  }catch(e){}
+}
+
+/* ---- dates ---- */
+function dpPad(n){ return (n<10?"0":"")+n; }
+function dpDateKey(d){ return d.getFullYear()+"-"+dpPad(d.getMonth()+1)+"-"+dpPad(d.getDate()); }
+function dpTodayKey(){ return dpDateKey(new Date()); }
+function dpParseKey(k){
+  var p = String(k).split("-"); return new Date(+p[0], (+p[1])-1, +p[2]);
+}
+function dpDayDiff(aKey, bKey){ /* whole days from b to a */
+  return Math.round((dpParseKey(aKey) - dpParseKey(bKey)) / 86400000);
+}
+
+/* ---- streak: consecutive check-in days ending at the last check-in.
+   If today is 2+ days after the last check-in, the streak has reset to 0. */
+function dpStreakInfo(att){
+  var keys = Object.keys(att||{}).filter(function(k){ return att[k]; }).sort();
+  var total = keys.length;
+  if(!total) return {current:0, best:0, total:0, lastKey:null, daysSince:null};
+  /* best run ever */
+  var best = 1, run = 1;
+  for(var i=1;i<keys.length;i++){
+    if(dpDayDiff(keys[i], keys[i-1]) === 1){ run++; if(run>best) best = run; }
+    else run = 1;
+  }
+  /* run ending at last check-in */
+  var lastKey = keys[keys.length-1];
+  var endRun = 1;
+  for(var j=keys.length-1;j>0;j--){
+    if(dpDayDiff(keys[j], keys[j-1]) === 1) endRun++; else break;
+  }
+  var daysSince = dpDayDiff(dpTodayKey(), lastKey);
+  var current = (daysSince >= 2) ? 0 : endRun;
+  if(current > best) best = current;
+  return {current:current, best:best, total:total, lastKey:lastKey, daysSince:daysSince};
+}
+
+/* ---- recipe helpers (same honest approx. calories as the Meal Plan) ---- */
+function dpRecipeKcal(r){
+  var t = ((r.title||"")+" "+(r.cat||"")+" "+(r.meal||"")).toLowerCase();
+  var cat = r.cat||"", meal = r.meal||r.cat||"";
+  var base;
+  if(cat==="Drinks"||meal==="Drinks") base = 130;
+  else if(cat==="Desserts"||meal==="Desserts") base = 320;
+  else if(cat==="Snacks"||meal==="Snacks") base = 240;
+  else if(cat==="Breakfast"||meal==="Breakfast") base = 340;
+  else base = 520;
+  if(/salad|soup|hummus|fruit|yogurt|oats|smoothie|cucumber|edamame|congee|juice|lemonade/.test(t)) base -= 90;
+  if(/fried|crispy|burger|pizza|loaded|cheese|creamy|butter|lasagna|biryani|nihari|haleem|zinger|nuggets|fries|wings|nachos|lava|kunafa|cake|paratha/.test(t)) base += 110;
+  if(/grilled|baked|steamed/.test(t)) base -= 30;
+  var h = 0, id = r.id||"";
+  for(var i=0;i<id.length;i++) h += id.charCodeAt(i)*(i+3);
+  base += (h % 50) - 25;
+  return Math.max(60, Math.round(base/10)*10);
+}
+/* ---- budget: approx. cost per serving in PKR (sirf andaza). Sasti ghar ki
+   cheezen (daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi, doodh)
+   sasti rakhi gayi hain; mehngi cheezen (steak, cheese, fast food, nuts
+   waghera) mehngi — plan builder in se parhez karta hai. ---- */
+function dpRecipeCost(r){
+  var t = ((r.title||"")+" "+(r.cat||"")+" "+(r.meal||"")).toLowerCase();
+  var cat = r.cat||"", meal = r.meal||r.cat||"";
+  var base;
+  if(cat==="Drinks"||meal==="Drinks") base = 70;
+  else if(cat==="Desserts"||meal==="Desserts") base = 130;
+  else if(cat==="Snacks"||meal==="Snacks") base = 90;
+  else if(cat==="Breakfast"||meal==="Breakfast") base = 120;
+  else base = 240;
+  if(/daal|dal|lentil|chana|chickpea|aloo|potato|egg|anda|oats|porridge|roti|rice|chawal|sabzi|vegetable|soup|banana|kela|lassi|yogurt|dahi|milk|doodh|cucumber|salad|moong|masoor|bean|lobia|khichdi|suji/.test(t)) base -= 70;
+  if(/steak|salmon|tuna|prawn|shrimp|cheese|pizza|burger|lasagna|creamy|butter|nihari|zinger|nuggets|fries|wings|nachos|kunafa|cake|chocolate|almond|cashew|badam|avocado|mutton|beef|olive/.test(t)) base += 150;
+  if(r.fast) base += 60;
+  var h = 0, id = r.id||"";
+  for(var i=0;i<id.length;i++) h += id.charCodeAt(i)*(i+5);
+  base += (h % 40) - 20;
+  return Math.max(40, Math.min(600, Math.round(base/10)*10));
+}
+var DP_BUDGET_TIPS = [
+  "Daal, chana aur anday sab se sasti protein hain — gosht sirf haftay mein 1–2 din rakhein, baaki din ye rakhein.",
+  "Seasonal sabzi hamesha sasti hoti hai — jo sabzi season mein zyada aayi ho, wahi lein.",
+  "Atta, chawal, daal aur chana mahina bhar ka aik saath lein — chhoti packings hamesha mehngi parti hain.",
+  "Dahi ghar par jamayein aur lassi ghar banayein — bazaar ke flavoured yogurt aur meethay drinks mehngay hote hain.",
+  "Bacha hua khana aglay din ke lunch mein istemal karein — khana zaya karna sab se mehnga kharcha hai.",
+  "Bahar ka khana is plan ke budget se 3–4 guna mehnga parta hai — cheat meal ke ilawa ghar hi ka khana rakhein.",
+  "Kela aur seasonal phal sab se sastay healthy snacks hain — biscuits aur chips ki jagah ye rakhein."
+];
+var DP_SHOP_LIST = [
+  "Atta (gehun) — 2 kg",
+  "Chawal — 1.5 kg",
+  "Daal (masoor + moong mix) — 1 kg",
+  "Safed / kala chana — 500 g",
+  "Anday — 1–2 darjan",
+  "Doodh — taqreeban 2–3 litre",
+  "Dahi — 500 g (ya doodh se ghar jamayein)",
+  "Seasonal sabzi (jo sasti ho) — 2–3 kg",
+  "Aloo — 1 kg",
+  "Pyaaz — 1 kg · Tamatar — 500 g",
+  "Kela ya seasonal phal — 1 darjan ke qareeb",
+  "Cooking oil / ghee — 500 ml",
+  "Adrak, lehsan, hari mirch, dhania — thoda thoda",
+  "Chai patti (agar peete hain) — chhoti packing"
+];
+/* ---- daily motivational quote (roz tareekh ke hisaab se badalta hai) ---- */
+var DP_QUOTES = [
+  "Chhota qadam roz, bara qadam kabhi kabhi se behtar hai — bas rukna nahi hai.",
+  "Discipline wo hai jo aap tab karte hain jab dil nahi kar raha hota.",
+  "Aap ka jism aap ke saath har din hai — is ki qadar karein, isay acha khilayein.",
+  "Streak numbers ka khel nahi, routine ka saboot hai.",
+  "Mehngi diet nahi, mustaqil routine kaam karti hai.",
+  "Kal phir mauqa milega, lekin aaj wala din wapas nahi aayega — aaj ki attendance lagayein.",
+  "Sehat sab se achi investment hai — roz thodi si mehnat, roz thoda sa khayal.",
+  "Perfect plan ki talaash mein waqt zaya na karein — acha plan wahi hai jo roz chale.",
+  "Paani, neend aur walk — teen muft cheezen, sab se bara asar.",
+  "Har expert kabhi beginner tha — farq sirf itna hai ke us ne rukna nahi seekha.",
+  "Weight aik din mein nahi barha tha, aik din mein kam bhi nahi hoga — sabr aur routine rakhein.",
+  "Apne aap se muqabla karein, doosron se nahi — kal wale aap se aaj behtar banein.",
+  "Ghar ka sasta khana sehat bhi deta hai aur jeb par bhi halka parta hai.",
+  "Jo aaj mushkil lag raha hai, aik din wahi aap ki taaqat hoga."
+];
+function dpQuote(){
+  var now = new Date();
+  var start = new Date(now.getFullYear(), 0, 0);
+  var doy = Math.floor((now - start) / 86400000);
+  return DP_QUOTES[doy % DP_QUOTES.length];
+}
+var DP_DESI_KIDS = ["biryani","daalrice","alooparatha","cheeseparatha","tikkabites","pakora","chanachaat","sweetlassi","gulabjamun","mangolassi"];
+function dpCuisineMatch(r, pref){
+  if(!pref || pref==="mix") return true;
+  var cat = r.cat||"", t = ((r.title||"")+" "+cat).toLowerCase();
+  if(pref==="desi") return cat==="Desi" || DP_DESI_KIDS.indexOf(r.id)>-1 || /biryani|karahi|daal|paratha|tikka|pakora|chaat|lassi|halwa|nihari|haleem|pulao|kebab|handi|jalfrezi|gosht/.test(t);
+  if(pref==="chinese") return cat==="Chinese" || cat==="Ramen & Noodles" || /noodle|ramen|hakka|chow mein|fried rice|manchurian|kung pao|wonton|dan dan|pad thai|schezwan/.test(t);
+  if(pref==="continental") return cat==="Continental" || /pasta|steak|lasagna|alfredo|stroganoff|tuscan|sandwich|pancake|waffle|french toast|quesadilla|soup/.test(t);
+  if(pref==="fastfood") return !!r.fast || /burger|pizza|wrap|shawarma|hot dog|nuggets/.test(t);
+  return true;
+}
+function dpCuisineLabel(pref){
+  return {mix:"Mix — sab kuch", desi:"Desi", chinese:"Chinese", continental:"Continental", fastfood:"Fast Food"}[pref] || "Mix — sab kuch";
+}
+function dpMealPool(slot, isKid){
+  var src = isKid ? RECIPES.slice() : allRecipes();
+  var seen = {}, out = [];
+  src.forEach(function(r){
+    if(!r || seen[r.id]) return; seen[r.id] = 1;
+    var meal = r.meal || r.cat;
+    if(slot==="Breakfast"){ if(r.cat==="Breakfast" || meal==="Breakfast") out.push(r); }
+    else { if(r.cat==="Lunch & Dinner" || meal==="Lunch & Dinner" || r.fast) out.push(r); }
+  });
+  return out;
+}
+function dpRandFactory(seed){
+  var s = (seed*2654435761) % 2147483647; if(s<=0) s += 2147483646;
+  return function(){ s = (s*48271) % 2147483647; return s/2147483647; };
+}
+function dpCalcTargets(p){
+  var hM = p.heightCm/100;
+  var bmi = p.weightKg/(hM*hM);
+  var bmiCat, calories;
+  var actF = {sedentary:1.2, light:1.375, moderate:1.55, active:1.725}[p.activity] || 1.375;
+  if(p.age < 13){
+    bmiCat = "Kids — doctor se check";
+    var base = p.age<=3 ? 1100 : p.age<=5 ? 1300 : p.age<=8 ? 1500 : 1750;
+    var kidAct = {sedentary:1.0, light:1.1, moderate:1.2, active:1.3}[p.activity] || 1.1;
+    calories = base*kidAct;
+    if(p.goal==="gain") calories += 100;
+  } else {
+    bmiCat = bmi<18.5 ? "Underweight" : bmi<25 ? "Healthy" : bmi<30 ? "Overweight" : "Obese";
+    var bmr;
+    if(p.gender==="male") bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age + 5;
+    else if(p.gender==="female") bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age - 161;
+    else bmr = 10*p.weightKg + 6.25*p.heightCm - 5*p.age - 78;
+    calories = bmr*actF;
+    if(p.goal==="lose") calories = Math.max(1200, calories-400);
+    if(p.goal==="gain") calories += 300;
+  }
+  var waterMl = Math.round((p.weightKg*35)/50)*50;
+  waterMl = Math.max(1200, Math.min(4000, waterMl));
+  var pFactor = p.age<13 ? 1.1 : (p.goal==="lose" ? 1.6 : p.goal==="gain" ? 1.5 : 1.2);
+  return {
+    bmi: Math.round(bmi*10)/10, bmiCat: bmiCat,
+    calories: Math.round(calories/10)*10,
+    waterMl: waterMl, protein: Math.round(p.weightKg*pFactor)
+  };
+}
+function dpBuildPlan(p, seed){
+  var isKid = p.age < 13;
+  var pools = { Breakfast: dpMealPool("Breakfast", isKid), Lunch: dpMealPool("Lunch", isKid), Dinner: dpMealPool("Dinner", isKid) };
+  var rand = dpRandFactory(seed + (p.age*7) + Math.round(p.weightKg) + (p.cuisine ? p.cuisine.length*13 : 0) + 31);
+  var used = {}, days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  var slotShare = { Breakfast:0.25, Lunch:0.35, Dinner:0.40 };
+  return days.map(function(day){
+    var total = 0, dcost = 0;
+    var rows = ["Breakfast","Lunch","Dinner"].map(function(slot){
+      var pool = pools[slot].slice();
+      if(!pool.length) pool = dpMealPool("Lunch", isKid);
+      var target = p.calories*slotShare[slot];
+      var best = null, bestScore = Infinity;
+      pool.forEach(function(r){
+        var kcal = dpRecipeKcal(r);
+        var rcost = dpRecipeCost(r);
+        var score = Math.abs(kcal-target) + rand()*45;
+        score += (rcost-150)*0.45;          /* budget: sasti recipe ko tarjeeh */
+        if(rcost >= 380) score += 240;      /* mehngi cheezon se parhez */
+        if(p.goal==="lose") score += Math.max(0, kcal-target)*0.6;
+        if(p.goal==="gain") score += Math.max(0, target-kcal)*0.6;
+        if(p.cuisine && p.cuisine!=="mix") score += dpCuisineMatch(r, p.cuisine) ? -160 : 60;
+        if(used[r.id]) score += 260;
+        if(score < bestScore){ bestScore = score; best = r; }
+      });
+      used[best.id] = 1;
+      var k = dpRecipeKcal(best); total += k;
+      var c = dpRecipeCost(best); dcost += c;
+      return { slot: slot, recipe: best, kcal: k, cost: c };
+    });
+    return { day: day, rows: rows, total: total, cost: dcost };
+  });
+}
+function dpTips(p){
+  var tips = [];
+  var litres = (p.waterMl/1000);
+  var litresTxt = (litres % 1 === 0) ? String(litres) : litres.toFixed(1);
+  tips.push("Paani: roz taqreeban " + litresTxt + " litre (" + Math.round(p.waterMl/250) + " glass) paani piyen — khane se pehle ek glass bhook control mein madad karta hai.");
+  tips.push("Protein: roz taqreeban " + p.protein + "g protein rakhein — anda, chicken, daal, dahi aur doodh achay halal sources hain.");
+  if(p.goal==="lose"){
+    tips.push("Weight lose: sabzi aur salad plate ka aadha hissa rakhein, meethay drinks ki jagah paani ya unsweetened chai lein.");
+    tips.push("Khana aahista khayein aur TV/mobile ke baghair — pait bharne ka signal aanay mein taqreeban 20 minute lagte hain.");
+  } else if(p.goal==="gain"){
+    tips.push("Weight gain: teen khanon ke saath ek healthy snack (doodh, banana, khajoor ya nuts) add karein.");
+    tips.push("Har khane mein thodi si extra healthy energy — jaise ek chamach olive oil ya ek extra roti — aahista aahista farq laati hai.");
+  } else {
+    tips.push("Weight maintain: yehi routine barqarar rakhein — roz ki attendance aur haftay mein 4–5 din halki walk ya khel.");
+  }
+  if(p.bmiCat==="Overweight" || p.bmiCat==="Obese") tips.push("BMI zyada hai: plan general guidance hai — personal medical mashware ke liye doctor ya dietitian se zaroor milein.");
+  if(p.bmiCat==="Underweight") tips.push("BMI kam hai: bhook na lagay to chotay, zyada frequent khane lein, aur doctor se bhi check karwayein.");
+  tips.push("Neend: 7–9 ghantay ki neend bhook ke hormones ko balance rakhti hai — diet ke saath neend bhi zaroori hai.");
+  var exTip = {
+    sedentary: "Exercise: roz 20–30 minute tez walk se shuru karein — qareebi kaam paidal karein, lift ki jagah seedhiyan lein. Ye bilkul muft hai aur diet ka asar double karti hai.",
+    light: "Exercise: roz 30 minute tez walk (taqreeban 7,000 steps) rakhein, aur haftay mein 2 din ghar par halki bodyweight exercise — squats aur deewar wale push-ups, 15 minute kaafi hain.",
+    moderate: "Exercise: apni routine barqarar rakhein — haftay mein 4–5 din exercise aur roz 30 minute walk; haftay mein 1 din poora rest zaroor lein.",
+    active: "Exercise: aap pehle se active hain — bas haftay mein 1–2 din rest aur neend ka khayal rakhein taake body recover ho."
+  }[p.activity];
+  if(exTip) tips.push(exTip);
+  if(p.goal==="lose") tips.push("Khane ke foran baad 10 minute ki halki walk hazme aur weight dono mein madad karti hai.");
+  tips.push("Budget: ye plan jaan boojh kar sasti ghar ki cheezon (daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi, doodh) par bana hai — mehngi cheezen aur roz ka bahar ka khana is mein nahi rakha gaya.");
+  tips.push("Har roz yahan aakar 'Aaj ki attendance' lagayein — streak hi aap ko routine par rakhegi.");
+  return tips;
+}
+
+/* ---- rendering ---- */
+function dpEls(){
+  return {
+    login: document.getElementById("dpLoginCard"), main: document.getElementById("dpMain"),
+    profile: document.getElementById("dpProfileCard"), summary: document.getElementById("dpSummaryCard"),
+    attend: document.getElementById("dpAttendCard"), plan: document.getElementById("dpPlanWrap"),
+    track: document.getElementById("dpTrackCard")
+  };
+}
+function dpRender(){
+  var e = dpEls(); if(!e.login) return;
+  var qw = document.getElementById("dpQuoteWrap");
+  if(!dpUser){
+    e.login.hidden = false; e.main.hidden = true;
+    if(qw) qw.hidden = true;
+    return;
+  }
+  e.login.hidden = true; e.main.hidden = false;
+  if(qw){ qw.hidden = false; document.getElementById("dpQuote").textContent = "\u201C" + dpQuote() + "\u201D"; }
+  document.getElementById("dpWhoName").textContent = dpUser.name;
+  document.getElementById("dpWhoEmail").textContent = dpUser.email;
+  var p = dpUser.profile;
+  if(!p){
+    e.profile.hidden = false; e.summary.hidden = true; e.attend.hidden = true; e.plan.hidden = true; e.track.hidden = true;
+    return;
+  }
+  e.profile.hidden = true; e.summary.hidden = false; e.attend.hidden = false; e.plan.hidden = false; e.track.hidden = false;
+  /* summary */
+  document.getElementById("dpSumBMI").textContent = p.bmi;
+  document.getElementById("dpSumBMICat").textContent = p.bmiCat;
+  document.getElementById("dpSumCalories").textContent = p.calories;
+  var litres = p.waterMl/1000;
+  document.getElementById("dpSumWater").textContent = ((litres % 1 === 0) ? litres : litres.toFixed(1)) + " L";
+  document.getElementById("dpSumProtein").textContent = p.protein + "g";
+  document.getElementById("dpSumPlanType").textContent = p.age<13 ? "Kids recipes" : "Family + Adult";
+  var goalTxt = {maintain:"weight maintain karna", lose:"weight lose karna", gain:"weight gain karna"}[p.goal] || "weight maintain karna";
+  var note = (p.age<13 && p.goal==="lose") ? " Bachon ke liye hum calorie deficit nahi lagate — plan maintain level par hai; bachay ke weight ke liye doctor se mashwara karein." : "";
+  document.getElementById("dpSummaryLine").textContent =
+    "Age "+p.age+" · "+p.weightKg+" kg · "+Math.round(p.heightCm)+" cm · Goal: "+goalTxt+
+    " · Food: "+dpCuisineLabel(p.cuisine)+" — aap ka 7-day diet plan neeche ready hai, saari recipes 100% halal hain."+note;
+  /* plan */
+  var plan = dpBuildPlan(p, dpUser.seed || 1);
+  document.getElementById("dpPlanGrid").innerHTML = plan.map(function(d){
+    var rows = d.rows.map(function(m){
+      var r = m.recipe;
+      return '<div class="meal-row"><span class="meal-label">'+esc(m.slot)+'</span>'+
+        '<button type="button" class="meal-link" data-open="'+r.id+'">'+esc(r.title)+
+        '<small>&#9719; '+esc(r.time)+' &middot; &asymp;'+m.kcal+' kcal &middot; &asymp;Rs '+m.cost+'</small></button></div>';
+    }).join("");
+    return '<div class="plan-day"><h3>'+esc(d.day)+'</h3>'+rows+
+      '<span class="day-total">Day total &asymp; '+d.total+' kcal &middot; target '+p.calories+' kcal</span>'+
+      '<span class="day-cost">Andaza kharcha &asymp; Rs '+d.cost+' / din</span></div>';
+  }).join("");
+  /* budget: kharcha summary, tips aur shopping list */
+  var weekCost = plan.reduce(function(s,d){ return s + d.cost; }, 0);
+  document.getElementById("dpSumCost").textContent = "\u2248 Rs " + Math.round(weekCost/7);
+  document.getElementById("dpBudgetLine").textContent =
+    "Is plan ka andaza kharcha taqreeban Rs " + Math.round(weekCost/7) + " rozana hai — poora hafta taqreeban Rs " + weekCost +
+    ". Ye aam bahar ke khane se kaafi sasta hai, kyun ke plan daal, chana, anda, aloo, seasonal sabzi, roti/chawal, dahi aur doodh jaisi ghar ki cheezon par bana hai aur mehngi cheezon se parhez karta hai.";
+  document.getElementById("dpBudgetTips").innerHTML = DP_BUDGET_TIPS.map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("");
+  document.getElementById("dpShopList").innerHTML = DP_SHOP_LIST.map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("");
+  dpRenderTrack(plan);
+  /* water + tips */
+  document.getElementById("dpWaterLine").textContent =
+    "Roz ka paani target: taqreeban " + ((litres % 1 === 0) ? litres : litres.toFixed(1)) + " litre (" + Math.round(p.waterMl/250) + " glass). Garmi ya exercise walay din thoda zyada piyen.";
+  document.getElementById("dpTips").innerHTML = dpTips(p).map(function(t){ return "<li>"+esc(t)+"</li>"; }).join("");
+  dpRenderAttendance();
+}
+function dpRenderAttendance(){
+  if(!dpUser) return;
+  var att = dpUser.attendance || {};
+  var info = dpStreakInfo(att);
+  var flame = info.current > 0 ? "\uD83D\uDD25 " : "";
+  document.getElementById("dpStreakNow").textContent = flame + info.current;
+  document.getElementById("dpStreakBest").textContent = info.best;
+  document.getElementById("dpAttendTotal").textContent = info.total;
+  var now = new Date(), mk = now.getFullYear()+"-"+dpPad(now.getMonth()+1)+"-";
+  var monthCount = Object.keys(att).filter(function(k){ return att[k] && k.indexOf(mk)===0; }).length;
+  document.getElementById("dpAttendMonth").textContent = monthCount;
+  var todayK = dpTodayKey(), doneToday = !!att[todayK];
+  var msg = document.getElementById("dpStreakMsg");
+  if(doneToday){
+    msg.textContent = info.current >= 2
+      ? "Shabash! Aaj ki attendance lag gayi — aap ki streak " + info.current + " din ki ho gayi hai. Kal phir aayein, streak barhti jayegi."
+      : "Aaj ki attendance lag gayi — nayi streak ka pehla din! Kal phir aayein.";
+  } else if(info.total === 0){
+    msg.textContent = "Abhi tak koi attendance nahi lagi. Aaj pehli check-in lagayein aur apni streak shuru karein!";
+  } else if(info.daysSince >= 2){
+    msg.textContent = "Aap ki streak reset ho gayi hai — last attendance " + info.daysSince + " din pehle lagi thi (2 ya zyada din ke gap par streak 0 ho jati hai). Koi baat nahi — aaj ki attendance lagayein aur nayi streak shuru karein!";
+  } else {
+    msg.textContent = "Aap ki streak " + info.current + " din ki hai aur abhi zinda hai — aaj ki attendance lagayein taake ye aagay barhay. Kal miss ho gaya to streak toot jayegi.";
+  }
+  var btn = document.getElementById("dpAttendBtn");
+  if(doneToday){ btn.disabled = true; btn.textContent = "\u2713 Aaj ki attendance ho gayi"; }
+  else { btn.disabled = false; btn.textContent = "Aaj ki attendance"; }
+  /* month calendar */
+  var monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("dpCalTitle").textContent = monthNames[now.getMonth()] + " " + now.getFullYear();
+  var first = new Date(now.getFullYear(), now.getMonth(), 1);
+  var startDow = first.getDay();
+  var daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+  var dows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var html = dows.map(function(d){ return '<div class="dp-cal-dow">'+d+'</div>'; }).join("");
+  for(var b=0;b<startDow;b++) html += '<div class="dp-day empty"></div>';
+  for(var dnum=1; dnum<=daysInMonth; dnum++){
+    var key = now.getFullYear()+"-"+dpPad(now.getMonth()+1)+"-"+dpPad(dnum);
+    var cls = "dp-day";
+    if(att[key]) cls += " done";
+    if(key === todayK) cls += " today";
+    if(key > todayK) cls += " future";
+    html += '<div class="'+cls+'">'+dnum+'<span class="dot" aria-hidden="true"></span></div>';
+  }
+  document.getElementById("dpCalGrid").innerHTML = html;
+  /* streak badges: 7 / 14 / 30 din ki best streak par milte hain */
+  var bestAll = Math.max(info.best, dpUser.best || 0);
+  var badgeDefs = [
+    { n:7,  name:"\u2605 7-Day Starter",   desc:"7 din ki streak" },
+    { n:14, name:"\u2605 14-Day Strong",   desc:"14 din ki streak" },
+    { n:30, name:"\u2605 30-Day Champion", desc:"30 din ki streak" }
+  ];
+  document.getElementById("dpBadges").innerHTML = badgeDefs.map(function(b){
+    var got = bestAll >= b.n;
+    return '<div class="dp-badge'+(got ? " earned" : "")+'"><b>'+b.name+'</b><span>'+
+      (got ? "Mubarak! Ye badge aap ki best streak ("+bestAll+" din) se mil gaya hai."
+           : "Locked — "+b.desc+" par khulega. Abhi best streak: "+bestAll+" din.")+
+      '</span></div>';
+  }).join("");
+}
+
+/* ---- trackers: water, weight log + graph, weekly progress ---- */
+function dpRenderWeights(){
+  var list = document.getElementById("dpWeightList");
+  var empty = document.getElementById("dpWeightEmpty");
+  var wrap = document.getElementById("dpChartWrap");
+  var ws = (dpUser.weights || []).slice().sort(function(a,b){ return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); });
+  dpUser.weights = ws;
+  if(!ws.length){ list.innerHTML = ""; empty.hidden = false; wrap.hidden = true; return; }
+  empty.hidden = true;
+  var monthShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  list.innerHTML = ws.slice().reverse().slice(0,6).map(function(w){
+    var idx = ws.indexOf(w);
+    var chg;
+    if(idx > 0){
+      var d = Math.round((w.kg - ws[idx-1].kg)*10)/10;
+      if(d === 0) chg = '<span class="chg">&plusmn;0 kg</span>';
+      else chg = '<span class="chg '+(d < 0 ? "down" : "up")+'">'+(d > 0 ? "+" : "")+d+' kg</span>';
+    } else chg = '<span class="chg">pehli entry</span>';
+    var dt = dpParseKey(w.d);
+    return '<li><span class="wd">'+dt.getDate()+' '+monthShort[dt.getMonth()]+'</span><span>'+w.kg+' kg</span>'+chg+
+      '<button type="button" class="dp-wdel" data-wdel="'+w.d+'" aria-label="Is entry ko delete karein">&times;</button></li>';
+  }).join("");
+  if(ws.length < 2){ wrap.hidden = true; return; }
+  wrap.hidden = false;
+  var data = ws.slice(-30);
+  var lo = Math.min.apply(null, data.map(function(w){ return w.kg; }));
+  var hi = Math.max.apply(null, data.map(function(w){ return w.kg; }));
+  if(hi - lo < 2){ var mid = (lo + hi)/2; lo = mid - 1; hi = mid + 1; }
+  var W = 300, H = 130, pl = 8, pr = 8, pt = 16, pb = 18, iw = W - pl - pr, ih = H - pt - pb;
+  var pts = data.map(function(w, i){
+    var x = pl + (data.length === 1 ? iw/2 : iw*i/(data.length - 1));
+    var y = pt + ih - ((w.kg - lo)/(hi - lo))*ih;
+    return [Math.round(x*10)/10, Math.round(y*10)/10];
+  });
+  var line = pts.map(function(pt){ return pt[0]+","+pt[1]; }).join(" ");
+  var circles = pts.map(function(pt){ return '<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="3" fill="#f6c453"/>'; }).join("");
+  var first = data[0], last = data[data.length - 1];
+  document.getElementById("dpChart").innerHTML =
+    '<polyline points="'+line+'" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+circles+
+    '<text x="'+pl+'" y="11" fill="#cdb887" font-size="10" font-weight="700">'+first.kg+' kg</text>'+
+    '<text x="'+(W - pr)+'" y="11" fill="#f6c453" font-size="10" font-weight="700" text-anchor="end">ab: '+last.kg+' kg</text>'+
+    '<text x="'+pl+'" y="'+(H - 4)+'" fill="#8f8672" font-size="9">'+first.d+'</text>'+
+    '<text x="'+(W - pr)+'" y="'+(H - 4)+'" fill="#8f8672" font-size="9" text-anchor="end">'+last.d+'</text>';
+}
+function dpRenderTrack(planArg){
+  if(!dpUser || !dpUser.profile) return;
+  var p = dpUser.profile;
+  var plan = planArg || dpBuildPlan(p, dpUser.seed || 1);
+  /* water tracker */
+  var target = Math.max(1, Math.round(p.waterMl/250));
+  var tk = dpTodayKey();
+  var drank = (dpUser.water && dpUser.water[tk]) || 0;
+  var litres = p.waterMl/1000;
+  document.getElementById("dpWaterLine2").textContent =
+    "Aaj ka target: " + target + " glass (taqreeban " + ((litres % 1 === 0) ? litres : litres.toFixed(1)) + " litre). Jo glass piyen, neeche wala button dabayein.";
+  document.getElementById("dpWaterCount").textContent = drank + " / " + target + " glass" + (drank >= target ? " — target poora, shabash!" : "");
+  document.getElementById("dpWaterFill").style.width = Math.min(100, Math.round(drank/target*100)) + "%";
+  /* weight log + graph */
+  dpRenderWeights();
+  /* weekly progress (hafta Monday se shuru) */
+  var now = new Date();
+  var dow = (now.getDay() + 6) % 7; /* Monday = 0 */
+  var mondayKey = dpDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow));
+  var att = dpUser.attendance || {};
+  var wk = Object.keys(att).filter(function(k){ return att[k] && k >= mondayKey && k <= tk; }).length;
+  document.getElementById("dpWeekAttend").textContent = wk + " / " + (dow + 1) + " din";
+  var ws = (dpUser.weights || []).filter(function(w){ return w.d >= mondayKey; });
+  var wEl = document.getElementById("dpWeekWeight");
+  if(ws.length >= 2){
+    var diff = Math.round((ws[ws.length - 1].kg - ws[0].kg)*10)/10;
+    wEl.textContent = (diff > 0 ? "+" : "") + diff + " kg";
+  } else if(ws.length === 1) wEl.textContent = "1 entry";
+  else wEl.textContent = "\u2013";
+  var weekCost = plan.reduce(function(s, d){ return s + d.cost; }, 0);
+  document.getElementById("dpWeekCost").textContent = weekCost ? ("\u2248 Rs " + weekCost) : "\u2013";
+  var goalLine = p.goal === "lose"
+    ? "Is haftay ka goal: attendance poori rakhein aur roz 30 minute walk — weight aahista aahista kam hoga."
+    : p.goal === "gain"
+    ? "Is haftay ka goal: har khane ke saath thoda extra (doodh, kela ya khajoor) aur attendance poori rakhein."
+    : "Is haftay ka goal: routine barqarar rakhein — attendance, paani aur neend, teeno par nazar.";
+  document.getElementById("dpWeekNote").textContent =
+    "Hafta Monday se shuru hota hai. Ab tak is haftay " + wk + " din attendance lagi hai. " + goalLine;
+}
+
+/* ---- view handling ---- */
+var DP_OTHER_VIEWS = ["catview","grownview","reviewview","fastview","winterview","blogview","kidsview","cinematicview","collectionsview","mealplanview"];
+function dpClearNav(){
+  ["kidsNavBtn","grownNavBtn","fastNavBtn","winterNavBtn","blogNavBtn","collectionsNavBtn","mealplanNavBtn"].forEach(function(id){
+    var b = document.getElementById(id); if(b) b.classList.remove("on");
+  });
+}
+function hideDietView(){
+  document.body.classList.remove("dietplanview");
+  var b = document.getElementById("dietplanNavBtn"); if(b) b.classList.remove("on");
+}
+function showDietPlan(fromHash){
+  DP_OTHER_VIEWS.forEach(function(c){ document.body.classList.remove(c); });
+  if(typeof exitCinematic === "function") exitCinematic();
+  dpClearNav();
+  document.body.classList.add("dietplanview");
+  var nb = document.getElementById("dietplanNavBtn"); if(nb) nb.classList.add("on");
+  document.title = "My Diet Plan — Personal Plan & Daily Attendance — Little Bites Kids";
+  if(!fromHash && location.hash !== "#dietplan"){ try{ history.pushState(null,"","#dietplan"); }catch(e){} }
+  dpRender();
+  document.getElementById("dietplan").scrollIntoView({behavior:"smooth"});
+}
+window.showDietPlan = showDietPlan;
+window.hideDietView = hideDietView;
+
+document.getElementById("dietplanNavBtn").addEventListener("click", function(){ showDietPlan(false); });
+document.getElementById("dietBack").addEventListener("click", function(){ hideDietView(); if(typeof showHome === "function") showHome(false); });
+document.addEventListener("click", function(e){
+  if(!document.body.classList.contains("dietplanview")) return;
+  if(e.target.closest("#dietplan") || e.target.closest("#dietplanNavBtn")) return;
+  if(e.target.closest("#kidsNavBtn,#grownNavBtn,#fastNavBtn,#winterNavBtn,#blogNavBtn,#collectionsNavBtn,#mealplanNavBtn,#homeNavBtn,#searchJump,.brand,.reviews-nav-link,.contact-link,[data-cine-link],[data-home-link],[data-grown-link],[data-fast-link],[data-winter-link],[data-blog-link],[data-reviews-link]")){
+    hideDietView();
+  }
+});
+if("MutationObserver" in window){
+  new MutationObserver(function(){
+    if(!document.body.classList.contains("dietplanview")) return;
+    for(var i=0;i<DP_OTHER_VIEWS.length;i++){
+      if(document.body.classList.contains(DP_OTHER_VIEWS[i])){ hideDietView(); return; }
+    }
+  }).observe(document.body, {attributes:true, attributeFilter:["class"]});
+}
+function dpHashSync(){
+  var h = location.hash.replace("#","");
+  if(h==="dietplan") showDietPlan(true);
+  else hideDietView();
+}
+window.addEventListener("hashchange", dpHashSync);
+window.addEventListener("popstate", dpHashSync);
+
+/* ---- login / logout ---- */
+document.getElementById("dpLoginForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var err = document.getElementById("dpLoginError");
+  var name = document.getElementById("dpName").value.trim();
+  var email = document.getElementById("dpEmail").value.trim().toLowerCase();
+  function fail(m){ err.textContent = m; err.hidden = false; }
+  err.hidden = true;
+  if(name.length < 2){ fail("Apna naam sahi likhein (kam az kam 2 haroof)."); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ fail("Email sahi likhein — e.g. naam@example.com"); return; }
+  var existing = dpLoad(email);
+  dpUser = existing || { name:name, email:email, profile:null, seed:1, attendance:{}, water:{}, weights:[] };
+  if(existing) dpUser.name = name;
+  dpSave();
+  dpSetCurrent(email);
+  dpRender();
+  document.getElementById("dietplan").scrollIntoView({behavior:"smooth"});
+});
+function dpLogout(){
+  dpUser = null;
+  dpSetCurrent(null);
+  document.getElementById("dpName").value = "";
+  document.getElementById("dpEmail").value = "";
+  dpRender();
+  document.getElementById("dietplan").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("dpLogout").addEventListener("click", dpLogout);
+document.getElementById("dpSwitch").addEventListener("click", function(){
+  dpLogout();
+  var em = document.getElementById("dpEmail"); if(em) em.focus();
+});
+
+/* ---- profile form ---- */
+var dpUnit = document.getElementById("dpHeightUnit");
+dpUnit.addEventListener("change", function(){
+  var ft = dpUnit.value==="ft";
+  document.getElementById("dpHeightCmWrap").hidden = ft;
+  document.getElementById("dpHeightFtWrap").hidden = !ft;
+});
+function dpFillForm(p){
+  document.getElementById("dpAge").value = p.age;
+  document.getElementById("dpWeight").value = p.weightKg;
+  dpUnit.value = "cm";
+  document.getElementById("dpHeightCm").value = Math.round(p.heightCm);
+  document.getElementById("dpHeightCmWrap").hidden = false;
+  document.getElementById("dpHeightFtWrap").hidden = true;
+  document.getElementById("dpGender").value = p.gender || "";
+  document.getElementById("dpActivity").value = p.activity || "light";
+  document.getElementById("dpGoal").value = p.goal || "maintain";
+  document.getElementById("dpCuisine").value = p.cuisine || "mix";
+}
+document.getElementById("dpProfileForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!dpUser) return;
+  var err = document.getElementById("dpError");
+  function fail(m){ err.textContent = m; err.hidden = false; }
+  err.hidden = true;
+  var age = parseFloat(document.getElementById("dpAge").value);
+  var weight = parseFloat(document.getElementById("dpWeight").value);
+  var heightCm;
+  if(dpUnit.value==="ft"){
+    var ftv = parseFloat(document.getElementById("dpHeightFt").value);
+    var inv = parseFloat(document.getElementById("dpHeightIn").value) || 0;
+    if(!(ftv>=2 && ftv<=8) || inv<0 || inv>=12){ fail("Height sahi likhein — feet 2–8 aur inches 0–11 ke darmiyan hon."); return; }
+    heightCm = (ftv*12 + inv)*2.54;
+  } else {
+    heightCm = parseFloat(document.getElementById("dpHeightCm").value);
+  }
+  if(!(age>=2 && age<=100)){ fail("Age sahi likhein — 2 se 100 saal ke darmiyan."); return; }
+  if(!(weight>=5 && weight<=300)){ fail("Weight sahi likhein — 5 se 300 kg ke darmiyan."); return; }
+  if(!(heightCm>=60 && heightCm<=250)){ fail("Height sahi likhein — 60 se 250 cm ke darmiyan."); return; }
+  var p = {
+    age: Math.round(age), weightKg: weight, heightCm: Math.round(heightCm*10)/10,
+    gender: document.getElementById("dpGender").value,
+    activity: document.getElementById("dpActivity").value,
+    goal: document.getElementById("dpGoal").value,
+    cuisine: document.getElementById("dpCuisine").value
+  };
+  var t = dpCalcTargets(p);
+  p.bmi = t.bmi; p.bmiCat = t.bmiCat; p.calories = t.calories; p.waterMl = t.waterMl; p.protein = t.protein;
+  dpUser.profile = p; dpUser.seed = 1;
+  dpSave();
+  dpRender();
+  document.getElementById("dietplan").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("dpRegen").addEventListener("click", function(){
+  if(!dpUser) return;
+  dpUser.seed = (dpUser.seed || 1) + 1;
+  dpSave(); dpRender();
+});
+document.getElementById("dpChange").addEventListener("click", function(){
+  if(!dpUser || !dpUser.profile) return;
+  dpFillForm(dpUser.profile);
+  var e = dpEls();
+  e.profile.hidden = false; e.summary.hidden = true; e.attend.hidden = true; e.plan.hidden = true; e.track.hidden = true;
+  document.getElementById("dietplan").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---- attendance check-in ---- */
+document.getElementById("dpAttendBtn").addEventListener("click", function(){
+  if(!dpUser) return;
+  if(!dpUser.attendance) dpUser.attendance = {};
+  var k = dpTodayKey();
+  if(dpUser.attendance[k]) return;
+  dpUser.attendance[k] = true;
+  var info = dpStreakInfo(dpUser.attendance);
+  if(info.best > (dpUser.best || 0)) dpUser.best = info.best;
+  dpSave();
+  dpRenderAttendance();
+  if(typeof toast === "function") toast("Attendance lag gayi! Streak: " + info.current + " din");
+});
+
+/* ---- water tracker buttons ---- */
+document.getElementById("dpWaterAdd").addEventListener("click", function(){
+  if(!dpUser) return;
+  if(!dpUser.water) dpUser.water = {};
+  var k = dpTodayKey();
+  dpUser.water[k] = (dpUser.water[k] || 0) + 1;
+  dpSave(); dpRenderTrack(null);
+});
+document.getElementById("dpWaterMinus").addEventListener("click", function(){
+  if(!dpUser) return;
+  if(!dpUser.water) dpUser.water = {};
+  var k = dpTodayKey();
+  dpUser.water[k] = Math.max(0, (dpUser.water[k] || 0) - 1);
+  dpSave(); dpRenderTrack(null);
+});
+
+/* ---- weight log: save (aaj ki date par, dobara save = update) + delete ---- */
+document.getElementById("dpWeightForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if(!dpUser) return;
+  var err = document.getElementById("dpWeightError");
+  var v = parseFloat(document.getElementById("dpWeightInput").value);
+  if(!(v >= 5 && v <= 300)){ err.textContent = "Weight sahi likhein — 5 se 300 kg ke darmiyan."; err.hidden = false; return; }
+  err.hidden = true;
+  if(!dpUser.weights) dpUser.weights = [];
+  var k = dpTodayKey(), kg = Math.round(v*10)/10, found = false;
+  dpUser.weights = dpUser.weights.map(function(w){
+    if(w.d === k){ found = true; return { d:k, kg:kg }; }
+    return w;
+  });
+  if(!found) dpUser.weights.push({ d:k, kg:kg });
+  document.getElementById("dpWeightInput").value = "";
+  dpSave(); dpRenderTrack(null);
+  if(typeof toast === "function") toast("Weight save ho gaya: " + kg + " kg");
+});
+document.getElementById("dpWeightList").addEventListener("click", function(e){
+  var b = e.target.closest("[data-wdel]");
+  if(!b || !dpUser) return;
+  var d = b.getAttribute("data-wdel");
+  dpUser.weights = (dpUser.weights || []).filter(function(w){ return w.d !== d; });
+  dpSave(); dpRenderTrack(null);
+});
+
+/* plan meals open their recipes */
+document.getElementById("dpPlanWrap").addEventListener("click", function(e){
+  var b = e.target.closest("[data-open]");
+  if(b && typeof openRecipe === "function") openRecipe(b.getAttribute("data-open"));
+});
+
+/* ---- init ---- */
+dpRestore();
+dpRender();
+if(location.hash.replace("#","") === "dietplan") showDietPlan(true);
 })();
 </script>
 
