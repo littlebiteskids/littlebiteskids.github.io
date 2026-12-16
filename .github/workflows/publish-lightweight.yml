@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - lightweight-publish.zip
+      - .github/workflows/publish-lightweight.yml
 permissions:
   contents: write
 jobs:
@@ -12,11 +13,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract lightweight publish
         run: |
-          set -eu
+          set -eux
           test -f CNAME
           test -f robots.txt
           test -f sitemap.xml
-          test -d assets/lang
+          ls assets/lang-*.js
           test -d recipes
           rm -rf /tmp/lightweight
           mkdir -p /tmp/lightweight
@@ -37,7 +38,7 @@ jobs:
           test -f CNAME
           test -f robots.txt
           test -f sitemap.xml
-          test -d assets/lang
+          ls assets/lang-*.js
           test -d recipes
           rm -f lightweight-publish.zip
           rm -f .github/workflows/publish-lightweight.yml
