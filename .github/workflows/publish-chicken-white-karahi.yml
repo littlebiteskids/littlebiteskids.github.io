@@ -1,0 +1,56 @@
+name: Publish Chicken White Karahi
+on:
+  push:
+    paths:
+      - chicken-white-karahi-publish.zip
+      - .github/workflows/publish-chicken-white-karahi.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Chicken White Karahi publish
+        run: |
+          set -eux
+          test -f chicken-white-karahi-publish.zip
+          test -f CNAME
+          test -f robots.txt
+          test -f README.md
+          ls assets/lang-*.js
+          test -d recipes
+          test -f recipes/kari-chawal.html
+          rm -rf /tmp/chicken-white-karahi
+          mkdir -p /tmp/chicken-white-karahi
+          unzip -q chicken-white-karahi-publish.zip -d /tmp/chicken-white-karahi
+          find /tmp/chicken-white-karahi -type f | sort
+          total=$(find /tmp/chicken-white-karahi -type f | wc -l)
+          echo "Total extracted files: $total"
+          if [ "$total" -ne 6 ]; then echo "Expected 6 files, got total=$total"; exit 1; fi
+          test -f /tmp/chicken-white-karahi/index.html
+          test -f /tmp/chicken-white-karahi/assets/img/chicken-white-karahi.webp
+          test -f /tmp/chicken-white-karahi/sitemap.xml
+          test -f /tmp/chicken-white-karahi/recipes/index.html
+          test -f /tmp/chicken-white-karahi/recipes/chicken-white-karahi.html
+          test -f /tmp/chicken-white-karahi/recipes/img/chicken-white-karahi.webp
+          mkdir -p assets/img recipes/img
+          cp /tmp/chicken-white-karahi/index.html index.html
+          cp /tmp/chicken-white-karahi/assets/img/chicken-white-karahi.webp assets/img/chicken-white-karahi.webp
+          cp /tmp/chicken-white-karahi/sitemap.xml sitemap.xml
+          cp /tmp/chicken-white-karahi/recipes/index.html recipes/index.html
+          cp /tmp/chicken-white-karahi/recipes/chicken-white-karahi.html recipes/chicken-white-karahi.html
+          cp /tmp/chicken-white-karahi/recipes/img/chicken-white-karahi.webp recipes/img/chicken-white-karahi.webp
+          test -f CNAME
+          test -f robots.txt
+          test -f README.md
+          ls assets/lang-*.js
+          test -f recipes/kari-chawal.html
+          rm -f chicken-white-karahi-publish.zip
+          rm -f .github/workflows/publish-chicken-white-karahi.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html assets/img/chicken-white-karahi.webp sitemap.xml recipes/index.html recipes/chicken-white-karahi.html recipes/img/chicken-white-karahi.webp chicken-white-karahi-publish.zip .github/workflows/publish-chicken-white-karahi.yml
+          git status --short
+          git commit -m "Publish Chicken White Karahi recipe"
+          git push
