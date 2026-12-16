@@ -2042,48 +2042,13 @@ footer h4{font-family:"Cinzel",Georgia,serif;color:var(--gold-hi);letter-spacing
 }
 
 /* ============================================================
-   GOLD OUTLINE — whole site (final layer)
-   One fixed gold frame follows the whole page (border +
-   offset outline, no shadow paint), and every section,
-   card and panel carries a matching gold outline in the
-   same Heritage tokens (antique gold #c9a227 / #ecd27c
-   on deep emerald). Outlines only — no layout change.
-   ============================================================ */
-:root{--ol-gold:rgba(236,210,124,.92);--ol-gold-soft:rgba(201,162,39,.45)}
-/* one fixed gold frame around the entire site: a plain border plus an
-   offset outline reads as the double frame — no shadow paint at all */
-body::before{content:"";position:fixed;inset:6px;z-index:9990;pointer-events:none;
-  border:2px solid var(--ol-gold);border-radius:14px;
-  outline:1px solid var(--ol-gold-soft);outline-offset:3px}
-/* every section & the footer get a soft gold outline on their edge */
-main section,section.wrap,footer{outline:1px solid rgba(201,162,39,.32);outline-offset:-1px}
-/* cards, panels & framed blocks: clear gold outline just outside the border */
-.card,.blog-card,.coll-card,.summary-card,.review-card,.contact-card,.plan-card,.plan-day,
-.winter-pair,.winter-ver,.dp-userbar,.profile-card,.ad-inpage,.req-card,.cat-head,.grown-head,
-.kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,.review-form,.contact-form,.cine-inner{
-  outline:1.5px solid rgba(236,210,124,.55);outline-offset:2px}
-.card:hover,.blog-card:hover,.coll-card:hover,.req-card:hover{outline-color:var(--gold-bright)}
-dialog{outline:2px solid var(--ol-gold);outline-offset:3px}
-@media (max-width:640px){
-  body::before{inset:4px;border-radius:10px;outline-offset:2px}
-  .card,.blog-card,.coll-card,.summary-card,.review-card,.contact-card,.plan-card,.plan-day,
-  .winter-pair,.winter-ver,.dp-userbar,.profile-card,.ad-inpage,.req-card,.cat-head,.grown-head,
-  .kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,.review-form,.contact-form,.cine-inner{
-    outline-offset:1px}
-}
-@media print{
-  body::before{display:none!important}
-  main section,section.wrap,footer,.card,.blog-card,dialog{outline:none!important}
-}
-
-/* ============================================================
    SMART HEADER — hides on scroll down, returns on scroll up
    The Heritage header stays sticky; a .nav-hidden class (toggled
    by the small script before </body>) slides it up smoothly.
    It always shows at the top of the page, while the mobile
    category menu is open, and while focus is inside the header.
    ============================================================ */
-header.navbar.heritage{outline:2px solid var(--ol-gold);outline-offset:-2px;
+header.navbar.heritage{
   transition:transform .38s cubic-bezier(.4,0,.2,1),box-shadow .38s ease}
 header.navbar.heritage.nav-hidden{transform:translateY(-112%);box-shadow:none}
 @media (prefers-reduced-motion:reduce){
@@ -2237,6 +2202,35 @@ footer{background-color:#03130c}
     border:1px solid rgba(236,210,124,.55);border-radius:999px;
     padding:8px 34px 8px 16px}
 }
+
+/* NO GOLD FRAMING (Muhammad 2026-12-16: site se outline remove kar de) —
+   decorative gold frame borders recoloured to emerald line, inset gold
+   shadows and ornate corner brackets removed. Gold headings/buttons/
+   badges stay. Functional focus outlines untouched. */
+.navbar.heritage .wrap,.cine-inner,.cat-head,.grown-head,.kids-head,.fast-head,
+.winter-head,.blog-head,.reviews-head,.review-form,.contact-form,.winter-pair,
+.plan-card,.dp-userbar,.profile-card,.card,.blog-card,.summary-card,.review-card,
+.contact-card,.coll-card,.plan-day,.winter-ver,.req-card,.ad-inpage,dialog,
+.grown-promo,.fast-promo,.winter-promo,.blog-promo,.reviews-promo,.cine-promo,
+.spices,footer,.copyright{border-color:#1d4632}
+.cat-head,.grown-head,.kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,
+.review-form,.contact-form,.winter-pair,.plan-card,.dp-userbar,.profile-card,
+.cine-inner,.summary-card,.review-card,.contact-card,.coll-card,.plan-day,
+.winter-ver,.req-card,.ad-inpage,.grown-promo,.fast-promo,.winter-promo,
+.blog-promo,.reviews-promo,.cine-promo,.spices,footer,.profile-card .inner,
+.card .thumb,.blog-card .b-thumb{box-shadow:none}
+.card:hover,.blog-card:hover{border-color:#2a5c42;box-shadow:0 16px 38px rgba(0,0,0,.65)}
+.coll-card:hover,.req-card:hover{border-color:#2a5c42}
+dialog{box-shadow:0 30px 90px rgba(0,0,0,.95)}
+.h-corner{display:none!important}
+.cat-head::before,.grown-head::before,.kids-head::before,.fast-head::before,
+.winter-head::before,.blog-head::before,.reviews-head::before,.review-form::before,
+.contact-form::before,.winter-pair::before,.plan-card::before,.dp-userbar::before,
+.profile-card::before,.cine-inner::before,.card::before,.blog-card::before,
+.cat-head::after,.grown-head::after,.kids-head::after,.fast-head::after,
+.winter-head::after,.blog-head::after,.reviews-head::after,.review-form::after,
+.contact-form::after,.winter-pair::after,.plan-card::after,.dp-userbar::after,
+.profile-card::after,.cine-inner::after,.card::after,.blog-card::after{display:none!important}
 </style>
 </head>
 <body>
