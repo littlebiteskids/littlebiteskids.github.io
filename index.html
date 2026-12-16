@@ -4231,9 +4231,192 @@ function timeMins(r){
 }
 function isQuick(r){ var t = timeMins(r); return t>0 && t<=30; }
 function ingText(r){ return r.ingredients.map(function(i){ return i[1]; }).join(" "); }
+/* ===== Smart search: synonyms + word-order-insensitive matching =====
+   One dish often has 2-3 names (kari chawal = chawal kari = kari rice =
+   kadhi pakora). Search therefore works on canonical word tokens:
+   every query word is normalised (plurals trimmed), mapped through the
+   synonym table below (Roman Urdu <-> English, both ways), and a recipe
+   matches when ALL meaningful query words appear somewhere in its
+   title / category / intro / ingredients / alias names, in any order.
+   Place & style words (karachi, lahori, sindhi...) are optional: they
+   never block a match, so "karachi biryani" still finds the biryani.
+   Filler words (recipe, easy, how to make...) are ignored. Per-recipe
+   alias names for well-known alternate dish names live in
+   RECIPE_ALIASES. Everything is precomputed once per recipe and cached,
+   so typing stays instant — no libraries, no extra weight. */
+var SEARCH_SYNONYMS = [
+["rice","chawal","chaval"],["kari","kadhi","karhi","kadi"],["pakora","pakoda","pakode"],
+["daal","dal","dhal","lentil"],["aloo","alu","potato"],["gajar","gajjar","carrot"],
+["machli","machhli","fish"],["anda","anday","egg"],["doodh","dudh","milk"],
+["cheeni","chini","sugar"],["atta","aata","flour"],["roti","chapati","chapatti","phulka"],
+["paratha","parata","parantha"],["kebab","kabab"],["biryani","biriyani","briyani"],
+["pulao","pilaf","pilau"],["chai","tea"],["nimbu","nimboo","lemon"],
+["mirchi","mirch","chilli","chili","chilly"],["pyaaz","pyaz","piyaz","onion"],
+["tamatar","timatar","tomato"],["adrak","adarak","ginger"],["lehsun","lehsan","lahsun","garlic"],
+["dhania","dhaniya","coriander","cilantro"],["pudina","podina","mint"],["kela","banana"],
+["aam","mango"],["seb","saib","apple"],["angoor","angur","grape"],
+["khajoor","khajur","date"],["badam","baadam","almond"],["kaju","cashew"],
+["gosht","meat"],["chicken","murghi","murgh","murgha","murgi"],["mutton","bakra","goat"],
+["beef","gaaye","gaay"],["prawn","shrimp","jhinga","jheenga"],
+["dahi","yogurt","yoghurt","curd"],["matar","mattar","pea"],["gobi","gobhi","cauliflower"],
+["palak","spinach"],["chana","chanay","channa","chickpea","cholay","chole","choley"],
+["suji","sooji","semolina","rava"],["halwa","halva"],["samosa","samosay"],
+["keema","qeema","kheema","mince"],["tikka","tika"],["karahi","karhai","kadhai","kadai"],
+["nihari","nehari"],["haleem","halim"],["naan","nan"],["paneer","panir"],
+["besan"],["elaichi","ilaichi","cardamom"],["zeera","jeera","cumin"],["haldi","turmeric"],
+["ajwain","carom"],["sonf","saunf","fennel"],["methi","fenugreek"],["sarson","mustard"],
+["makhan","makkhan","butter"],["malai","cream"],["namak","salt"],["ghee","ghi"],
+["shehed","shahad","honey"],["imli","tamarind"],["chutney","chatni"],["raita","rayta"],
+["vegetable","veggie","sabzi","sabji","veg"],["fruit","phal"],["soup","shorba"],
+["guava","amrood","amrud"],["watermelon","tarbooz"],["cucumber","kheera"],
+["corn","sweetcorn","makai","makki"],["oat","jai"],["wheat","gehun","gehu"],
+["khoya","mawa","khowa"],["rabri","rabdi"],["sharbat","sherbet"],["soy","soya"],
+["vinegar","sirka"],["raisin","kishmish"],["pistachio","pista"],["walnut","akhrot"],
+["peanut","moongphali"],["sesame","til"],["coconut","nariyal"],["saffron","kesar","zaafran"],
+["rose","gulab"],["kulfa","kulfi"],["firni","phirni"],["capsicum","shimla"],
+["coffee","kafi"],["biscuit","cookie"],["noodle"],["fry","fried","frying"],
+["grill","grilled"],["okra","bhindi"],["brinjal","eggplant","baingan"]
+];
+var SYN_CANON = {};
+SEARCH_SYNONYMS.forEach(function(group){
+  var canon = group[0];
+  group.forEach(function(w){ SYN_CANON[w] = canon; });
+});
+var SEARCH_STOP = {"recipe":1,"recipes":1,"easy":1,"homemade":1,"home":1,"made":1,"make":1,"how":1,"to":1,"the":1,"a":1,"an":1,"and":1,"with":1,"for":1,"of":1,"in":1,"on":1,"wala":1,"wali":1,"ki":1,"ka":1,"ke":1,"se":1,"aur":1,"style":1,"special":1,"best":1,"dish":1,"dishes":1,"food":1,"khana":1,"please":1,"my":1,"me":1};
+var SEARCH_OPTIONAL = {"karachi":1,"lahore":1,"lahori":1,"sindh":1,"sindhi":1,"punjab":1,"punjabi":1,"kashmir":1,"kashmiri":1,"hyderabad":1,"hyderabadi":1,"bombay":1,"mumbai":1,"delhi":1,"peshawar":1,"peshawari":1,"multan":1,"multani":1,"dhaba":1};
+function stemToken(w){
+  if(w.length>4 && w.slice(-3)==="ies") return w.slice(0,-3)+"y";
+  if(w.length>4 && /(oes|ches|shes|sses|xes|zes)$/.test(w)) return w.slice(0,-2);
+  if(w.length>3 && w.slice(-1)==="s" && w.slice(-2)!=="ss") return w.slice(0,-1);
+  return w;
+}
+function canonToken(w){
+  var s = stemToken(w);
+  return SYN_CANON[s] || SYN_CANON[w] || s;
+}
+function tokenizeSearch(text){
+  var parts = String(text||"").toLowerCase().split(/[^a-z0-9]+/);
+  var out = [];
+  for(var i=0;i<parts.length;i++){ if(parts[i]) out.push(canonToken(parts[i])); }
+  return out;
+}
+function queryTokens(q){
+  var raw = tokenizeSearch(q), kept = [], seen = {};
+  raw.forEach(function(t){ if(!SEARCH_STOP[t] && !seen[t]){ seen[t]=1; kept.push(t); } });
+  if(!kept.length){ raw.forEach(function(t){ if(!seen[t]){ seen[t]=1; kept.push(t); } }); }
+  return kept;
+}
+/* Alternate names for specific dishes, where the alternate name is not
+   already covered by the synonym table. Style aliases are only used
+   where the recipe genuinely matches that style (e.g. the Sindhi
+   biryani — potatoes + aloo bukhara + full chilli heat — IS the
+   Karachi-style biryani). "curry" is added only to true curry dishes. */
+var RECIPE_ALIASES = {
+"g-karichawal":"kari chawal chawal kari kari rice rice kari kadhi chawal kadhi rice kari pakora kadhi pakora pakora kadhi kadhi curry punjabi kadhi",
+"g-sindhi":"karachi biryani aloo biryani aloo bukhara biryani spicy biryani chicken biryani",
+"biryani":"chicken biryani mild biryani kids biryani",
+"g-pulao":"yakhni pulao mutton rice gosht chawal yakhni chawal",
+"w-matar-kids":"matar pulao matar chawal peas pulao peas rice",
+"w-matar-adult":"matar keema keema matar peas mince dhaba keema",
+"daalrice":"dal chawal daal chawal dal rice lentil rice masoor dal",
+"pakora":"pakoda vegetable pakoda onion pakora aloo pakora veg pakora",
+"g-butterchicken":"murgh makhani chicken makhani chicken curry makhani curry",
+"g-karahi":"chicken karahi chicken curry kadhai chicken",
+"g-muttonkarahi":"mutton karahi gosht karahi mutton curry bakra karahi",
+"g-handi":"chicken handi chicken curry handi curry",
+"g-jalfrezi":"chicken jalfrezi chicken curry",
+"g-aloogosht":"aloo gosht aloo curry gosht curry beef curry mutton curry potato curry",
+"g-nihari":"beef nihari gosht nihari beef curry nehari",
+"g-roganjosh":"mutton rogan josh mutton curry gosht curry kashmiri curry",
+"g-haleem":"chicken haleem chicken curry",
+"g-seekh":"seekh kabab beef kabab gosht kebab",
+"g-chapli":"chapli kabab beef kabab peshawari kabab",
+"g-zarda":"zarda rice meethay chawal zarda chawal sweet rice",
+"sweetlassi":"meethi lassi dahi lassi",
+"mangolassi":"aam lassi mango lassi",
+"g-doodhpatti":"doodh patti chai milk tea doodh chai",
+"g-masalachai":"masala chai masala tea spiced tea doodh chai",
+"g-pinkchai":"pink chai noon chai kashmiri chai gulabi chai",
+"g-sardai":"badam sardai almond sharbat almond drink thandai",
+"alooparatha":"aloo paratha potato paratha",
+"g-masalaomelette":"masala omelette masala anda anda paratha egg paratha",
+"g-halwapuri":"halwa puri halwa poori cholay nashta chana puri",
+"chanachaat":"chana chaat chickpea chaat cholay chaat",
+"g-samosachaat":"samosa chaat samosay chaat",
+"fruitchaat":"fruit chaat phal chaat fruit salad",
+"w-guava-adult":"amrood chaat guava chaat",
+"w-gajar-kids":"gajar ka halwa gajar halwa carrot halwa gajrela",
+"w-gajar-adult":"gajar ka halwa gajar halwa carrot halwa gajrela",
+"w-saag-adult":"sarson ka saag sarson saag makki roti saag",
+"w-palak-kids":"palak paneer spinach paneer",
+"w-gobi-adult":"gobi 65 gobi fry cauliflower fry",
+"fishfingers":"fish fingers machli fingers fish sticks",
+"g-congee":"jook chicken jook rice porridge chicken porridge",
+"g-baozi":"baozi chicken buns steamed buns bao",
+"g-scallionpancakes":"cong you bing scallion pancakes spring onion pancakes",
+"g-sesameballs":"jian dui sesame balls til balls",
+"tikkabites":"chicken tikka murgh tikka tikka bites",
+"g-chargha":"lahori chargha chicken chargha charga",
+"muttonyakhni":"mutton yakhni mutton soup gosht soup yakhni shorba",
+"keemarolls":"keema paratha qeema rolls mutton keema mince rolls",
+"g-wings":"buffalo wings chicken wings",
+"f-zinger":"zinger burger crispy chicken burger",
+"f-shawarma":"chicken shawarma shawarma wrap",
+"g-mojito":"mint mojito virgin mojito pudina drink",
+"sliders":"mini chicken burgers chicken burgers",
+"g-burger":"smash burger beef burger double burger",
+"friedrice":"chicken fried rice egg fried rice chicken chawal",
+"g-schezwan":"schezwan fried rice schezwan rice",
+"g-manchurian":"chicken manchurian manchurian rice",
+"g-chowmein":"beef chow mein beef noodles hakka noodles",
+"g-hakka":"hakka noodles chicken noodles chow mein",
+"gulabjamun":"gulab jamun rose jamun",
+"g-rasmalai":"ras malai",
+"g-kulfa":"matka kulfi kulfi",
+"g-firni":"kesar phirni saffron firni phirni",
+"g-shahitukray":"shahi tukray shahi tukda double ka meetha",
+"g-breadpudding":"bread pudding bread butter pudding",
+"maccups":"mac cheese macaroni cheese mac and cheese",
+"tomatosoup":"tamatar soup tomato soup",
+"g-hotsour":"hot sour soup hot and sour soup",
+"g-wonton":"wonton soup chicken wonton",
+"sunshinejuice":"gajar juice carrot orange juice",
+"w-orange-adult":"orange chicken chilli orange chicken",
+"g-prawns":"garlic prawns garlic shrimp jhinga",
+"g-prawnnoodles":"prawn noodles shrimp noodles jhinga noodles",
+"cornfritters":"corn fritters makai fritters sweetcorn fritters",
+"g-nachos":"loaded nachos cheese nachos",
+"f-loadedfries":"loaded fries cheese fries cheese chips",
+"g-perifries":"peri peri fries masala fries masala chips",
+"potato":"potato smiles aloo smiles smiley fries",
+"sweetpotatowedges":"sweet potato wedges shakarkandi wedges",
+"mangochia":"mango chia pudding aam pudding",
+"nicecream":"banana ice cream kela ice cream",
+"watermelonlemonade":"tarbooz lemonade watermelon drink",
+"milkshake":"strawberry shake strawberry milkshake"
+};
+function recipeTokenSet(r){
+  if(r._searchSet) return r._searchSet;
+  var set = {};
+  tokenizeSearch(r.title+" "+r.cat+" "+(r.meal||"")+" "+r.intro+" "+ingText(r)+" "+(RECIPE_ALIASES[r.id]||"")).forEach(function(t){ set[t]=1; });
+  r._searchSet = set;
+  var titleSet = {};
+  tokenizeSearch(r.title+" "+(RECIPE_ALIASES[r.id]||"")).forEach(function(t){ titleSet[t]=1; });
+  r._titleSet = titleSet;
+  return set;
+}
 function matchQ(r, q, extra){
   if(!q) return true;
-  return (r.title+" "+r.cat+" "+(extra||"")+" "+r.intro+" "+ingText(r)).toLowerCase().indexOf(q) !== -1;
+  var qt = queryTokens(q);
+  if(!qt.length) return true;
+  var set = recipeTokenSet(r);
+  var extraSet = null;
+  if(extra){ extraSet = {}; tokenizeSearch(extra).forEach(function(t){ extraSet[t]=1; }); }
+  function has(t){ return !!(set[t] || (extraSet && extraSet[t])); }
+  var required = qt.filter(function(t){ return !SEARCH_OPTIONAL[t]; });
+  var use = required.length ? required : qt;
+  for(var i=0;i<use.length;i++){ if(!has(use[i])) return false; }
+  return true;
 }
 function kidsAgeOk(r){
   if(kidsAgeGroup==="All") return true;
@@ -4285,12 +4468,11 @@ function heartSVG(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d=
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 /* ===== Recipe request: shown when a search finds no recipe ===== */
 function similarRecipes(term, pool, n){
-  var words = String(term||"").toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length>2; });
+  var words = queryTokens(term);
   var scored = [];
   pool.forEach(function(r){
-    var hay = (r.title+" "+r.cat+" "+(r.meal||"")+" "+r.intro+" "+ingText(r)).toLowerCase();
-    var title = r.title.toLowerCase(), score = 0;
-    words.forEach(function(w){ if(title.indexOf(w)!==-1) score+=3; else if(hay.indexOf(w)!==-1) score+=1; });
+    var set = recipeTokenSet(r), titleSet = r._titleSet || {}, score = 0;
+    words.forEach(function(w){ if(titleSet[w]) score+=3; else if(set[w]) score+=1; });
     if(score>0) scored.push({r:r, score:score});
   });
   scored.sort(function(a,b){ return b.score-a.score; });
