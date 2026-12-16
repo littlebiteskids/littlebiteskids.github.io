@@ -1211,6 +1211,12 @@ body.grownview #fastfood,body.reviewview #fastfood,body.catview #fastfood{displa
 .fast-head p{margin:0;color:#c4d6bd;line-height:1.6;font-size:16px;max-width:700px}
 .fast-head .back-btn{border-color:var(--gold);color:var(--gold-bright)}
 .fast-badge{position:absolute;top:9px;right:9px;background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px}
+/* section label on global (home) search result cards */
+.sec-badge{position:absolute;top:9px;right:9px;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:5px 10px;border-radius:999px;background:#0d3d2a;color:#f7efdb;border:1px solid rgba(212,175,55,.55)}
+.sec-badge.adult{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#04120d;border-color:transparent}
+.sec-badge.fast{background:#04120d;color:var(--gold-hi);border:1px solid var(--gold)}
+.sec-badge.winter{background:#e9f2ec;color:#0d3d2a;border:1px solid #b9d2c0}
+html[dir="rtl"] .sec-badge{right:auto;left:9px}
 @media (max-width:640px){ .fast-promo .go{margin-left:0;width:100%} .fast-nav-btn{padding:9px 12px;font-size:13.5px} }
 
 
@@ -2536,7 +2542,7 @@ footer{background-color:#03130c}
   <div class="recipes-head">
     <h2>Little Bites Kids <em>Recipes</em></h2>
     <div class="searchbox">
-      <input id="search" type="search" placeholder="Search recipes…" aria-label="Search recipes" autocomplete="off">
+      <input id="search" type="search" placeholder="Search all recipes — kids, adult, fast food…" aria-label="Search all recipes on the whole site" autocomplete="off">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </div>
   </div>
@@ -4207,6 +4213,26 @@ var FAST_IDS = ["g-burger","f-zinger","sliders","g-pizza","g-pizza-tikka","g-piz
 function fastRecipes(){ return FAST_IDS.map(function(id){ return findRecipe(id); }).filter(Boolean); }
 function allRecipes(){ return RECIPES.concat(GROWN_RECIPES, FAST_RECIPES); }
 function findRecipe(id){ return allRecipes().filter(function(x){return x.id===id;})[0]; }
+/* ===== Global (home) search helpers =====
+   The home search box looks through the WHOLE site — Kids, Adult,
+   Fast Food and Winter — not just the kids list it sits above. Each
+   recipe's home section drives the label shown on its result card. */
+var FAST_ID_SET = {};
+FAST_IDS.forEach(function(id){ FAST_ID_SET[id] = 1; });
+function sectionOf(r){
+  if(r.id.indexOf("w-")===0) return "Winter";
+  if(r.fast) return "Fast Food";
+  if(r.grown) return "Adult";
+  return "Kids";
+}
+function searchExtra(r){
+  var sec = sectionOf(r);
+  var extra = sec;
+  if(FAST_ID_SET[r.id]) extra += " fast food " + (FAST_SUBCAT[r.id]||"");
+  if(r.grown) extra += " adult grown-ups grown ups";
+  if(sec==="Winter") extra += " winter collection";
+  return extra;
+}
 
 var state = { cat:"All", query:"", page:1, favs:{} };
 var grid = document.getElementById("grid");
@@ -4541,10 +4567,22 @@ function favCount(){return Object.keys(state.favs).length;}
 
 function filtered(){
   var q = state.query.trim().toLowerCase();
+  if(q){
+    /* Home search is site-wide: with a query typed it looks through Kids,
+       Adult, Fast Food and Winter recipes (same alias + word-order
+       matching as everywhere else). The kids category chips below only
+       filter while browsing with an empty search box; Favourites still
+       narrows a search to the reader's saved recipes. */
+    return allRecipes().filter(function(r){
+      if(state.cat==="Favourites" && !state.favs[r.id]) return false;
+      if(!matchQ(r,q,searchExtra(r))) return false;
+      if(xQuick.main && !isQuick(r)) return false;
+      return true;
+    });
+  }
   return RECIPES.filter(function(r){
     if(state.cat==="Favourites" && !state.favs[r.id]) return false;
     if(state.cat!=="All" && state.cat!=="Favourites" && r.cat!==state.cat) return false;
-    if(!matchQ(r,q)) return false;
     if(xQuick.main && !isQuick(r)) return false;
     return true;
   });
@@ -4578,12 +4616,13 @@ function render(){
   document.getElementById("statFavs").textContent = favCount();
   var list = filtered();
   var filtering = state.cat!=="All" || state.query.trim()!=="";
+  var searching = state.query.trim()!=="";
   var pg = pageSlice(state, list, PAGE_SIZE);
   var visible = pg.list;
 
   if(!list.length){
     if(state.query.trim()){
-      grid.innerHTML = noResultsHTML(state.query, RECIPES);
+      grid.innerHTML = noResultsHTML(state.query, allRecipes());
     } else {
       grid.innerHTML = '<div class="empty"><h3>'+(state.cat==="Favourites" ? "No favourites yet" : "No recipes found")+'</h3>'+
         '<p>'+(state.cat==="Favourites" ? "Tap the heart on any recipe and it will wait for you here." : "Try a different word — like “pancakes”, “mango” or “chocolate”.")+'</p>'+
@@ -4593,6 +4632,22 @@ function render(){
   } else {
     grid.innerHTML = visible.map(function(r){
       var fav = !!state.favs[r.id];
+      if(searching){
+        /* Global search result: label the section the recipe lives in and
+           use heat instead of age for Adult / Fast Food dishes. */
+        var sec = sectionOf(r);
+        var secCls = sec==="Adult" ? "adult" : sec==="Fast Food" ? "fast" : sec==="Winter" ? "winter" : "kids";
+        var secShort = sec==="Kids" ? "kids" : sec==="Adult" ? "Adult" : sec==="Fast Food" ? "Fast" : "Winter";
+        var catLabel = r.fast ? (FAST_SUBCAT[r.id]||r.cat) : r.cat;
+        var ageHeat = (r.grown||r.fast) ? '<span class="spice">Heat: '+esc(r.spice||"Medium")+'</span>' : '<span>Age '+esc(r.age)+'</span>';
+        return '<article class="card" data-open="'+r.id+'" tabindex="0" role="button" aria-label="Open recipe: '+esc(r.title)+' ('+sec+')">'+
+          '<div class="thumb"><img src="'+r.img+'" alt="'+esc(r.alt)+'" loading="lazy" decoding="async" width="600" height="450">'+
+          '<span class="badge" aria-hidden="true">LB<br>'+secShort+'</span>'+
+          '<span class="sec-badge '+secCls+'">'+sec+'</span>'+
+          '<button type="button" class="fav'+(fav?" on":"")+'" data-fav="'+r.id+'" aria-label="'+(fav?"Remove":"Add")+' '+esc(r.title)+' '+(fav?"from":"to")+' favourites" aria-pressed="'+fav+'">'+heartSVG()+'</button></div>'+
+          '<div class="body"><h3>'+esc(r.title)+'</h3>'+
+          '<div class="meta"><span class="cat">'+esc(catLabel)+'</span><span>◷ '+esc(r.time)+'</span><span>'+esc(r.level)+'</span>'+(isQuick(r)?'<span class="qtag">Quick</span>':'')+ageHeat+'</div></div></article>';
+      }
       return '<article class="card" data-open="'+r.id+'" tabindex="0" role="button" aria-label="Open recipe: '+esc(r.title)+'">'+
         '<div class="thumb"><img src="'+r.img+'" alt="'+esc(r.alt)+'" loading="lazy" decoding="async" width="600" height="450">'+
         '<span class="badge" aria-hidden="true">LB<br>kids</span>'+
@@ -4602,7 +4657,7 @@ function render(){
     }).join("");
   }
 
-  countEl.textContent = list.length ? ("Showing "+(pg.start+1)+"\u2013"+(pg.start+visible.length)+" of "+list.length+" recipe"+(list.length===1?"":"s")+(state.cat!=="All"?" in "+state.cat:"")) : "";
+  countEl.textContent = list.length ? ("Showing "+(pg.start+1)+"\u2013"+(pg.start+visible.length)+" of "+list.length+" recipe"+(list.length===1?"":"s")+(searching?" across the whole site":(state.cat!=="All"?" in "+state.cat:""))) : "";
   if(pagerEl) pagerEl.innerHTML = pagerHTML(state.page, state._pages);
 }
 
