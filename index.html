@@ -2437,6 +2437,76 @@ dialog::backdrop{background:rgba(20,40,30,.45)}
   .faq{padding:36px 14px}
 }
 
+/* --- contrast fix 2026-12-20: old emerald heritage layer was winning on
+   the header inner wrap + section intro panels (dark gradient under the
+   new dark text). Force those surfaces light, text dark. --- */
+header.navbar.heritage{background:#fff!important;background-image:none!important;
+  border-bottom:1px solid #e7e2d9!important;box-shadow:0 2px 14px rgba(20,60,40,.06)!important}
+header.navbar.heritage .wrap{background:#fff!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;color:#232323!important}
+header.navbar.heritage .brand-name{color:#173d2a!important;text-shadow:none!important}
+header.navbar.heritage .brand-name small{color:#8a8f98!important}
+header.navbar.heritage .logo-ring{background:#eef6f1!important;background-image:none!important;
+  border:3px solid #1e7a4f!important;box-shadow:none!important}
+header.navbar.heritage .logo-ring::before{color:#b45309!important;text-shadow:none!important}
+header.navbar.heritage .logo-ring b,header.navbar.heritage .logo-ring span{color:#173d2a!important}
+header.navbar.heritage .burger,header.navbar.heritage .search-icon{color:#2b2b2b!important}
+header.navbar.heritage .burger:hover,header.navbar.heritage .search-icon:hover{
+  background:#eef6f1!important;color:#145c3a!important}
+header.navbar.heritage .heritage-nav-main a,header.navbar.heritage .heritage-nav-main button{
+  color:#2b2b2b!important;background:none!important;border-bottom:2px solid transparent!important}
+header.navbar.heritage .heritage-nav-main a:hover,header.navbar.heritage .heritage-nav-main button:hover{
+  color:#145c3a!important;background:#eef6f1!important}
+header.navbar.heritage .heritage-nav-main a.on,header.navbar.heritage .heritage-nav-main button.on{
+  color:#fff!important;background:#1e7a4f!important;border-bottom-color:#b45309!important}
+header.navbar.heritage .ig-link,header.navbar.heritage .contact-link{color:#5b6470!important}
+header.navbar.heritage .ig-link svg{color:#b45309!important}
+header.navbar.heritage .ig-link:hover,header.navbar.heritage .contact-link:hover{color:#145c3a!important}
+header.navbar.heritage .lang-switcher select{background:#fff!important;color:#2b2b2b!important;
+  border:1px solid #d8d2c6!important;border-radius:999px!important}
+header.navbar.heritage .navlinks{background:#fff!important;border:1px solid #e7e2d9!important;
+  box-shadow:0 16px 30px rgba(0,0,0,.12)!important}
+header.navbar.heritage .navlinks button{color:#2b2b2b!important}
+
+/* hero + section intro panels: light surface, dark readable text */
+.cine-inner{background:#fdfbf7!important;background-image:none!important;
+  border:1px solid #e7e2d9!important;box-shadow:0 10px 30px rgba(20,60,40,.07)!important;color:#232323!important}
+.cat-head,.grown-head,.kids-head,.fast-head,.winter-head,.blog-head,.reviews-head,.coll-head{
+  background:#fdfbf7!important;background-image:none!important;color:#232323!important;
+  border:1px solid #e7e2d9!important;border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(20,60,40,.06)!important}
+.cat-head h2,.grown-head h2,.kids-head h2,.fast-head h2,.winter-head h2,.blog-head h2,
+.reviews-head h2,.coll-head h2{color:#1c2b22!important}
+.cat-head p,.grown-head p,.kids-head p,.fast-head p,.winter-head p,.blog-head p,
+.reviews-head p,.coll-head p{color:#4b5563!important}
+.cat-head .back-btn,.grown-head .back-btn,.kids-head .back-btn,.fast-head .back-btn,
+.winter-head .back-btn,.blog-head .back-btn,.coll-head .back-btn{
+  background:#fff!important;color:#145c3a!important;border:1.5px solid #cfe5d6!important;box-shadow:none!important}
+.cat-head .back-btn:hover,.grown-head .back-btn:hover,.kids-head .back-btn:hover,
+.fast-head .back-btn:hover,.winter-head .back-btn:hover,.blog-head .back-btn:hover,
+.coll-head .back-btn:hover{background:#eef6f1!important;color:#145c3a!important}
+.recipes-head h2::before,.cat-head h2::before,.grown-head h2::before,.kids-head h2::before,
+.fast-head h2::before,.winter-head h2::before,.blog-head h2::before,.reviews-head h2::before,
+.coll-head h2::before,.featured-head h2::before,.contact-head h2::before,.about h2::before,
+.spices h2::before{color:#b45309!important;text-shadow:none!important}
+.recipes-head h2::after,.cat-head h2::after,.grown-head h2::after,.kids-head h2::after,
+.fast-head h2::after,.winter-head h2::after,.blog-head h2::after,.reviews-head h2::after,
+.coll-head h2::after,.featured-head h2::after,.contact-head h2::after,.about h2::after,
+.spices h2::after{background:linear-gradient(90deg,transparent,#d8c9a3,transparent)!important}
+
+/* Diet Plan login card + plan panels: dark text on the white card */
+#dpLoginCard,.plan-card{background:#fff!important;background-image:none!important;color:#232323!important;
+  border:1px solid #e7e2d9!important;box-shadow:0 8px 24px rgba(20,60,40,.06)!important}
+#dpLoginCard h3,.plan-card h3{color:#173d2a!important}
+#dpLoginCard .sub,.plan-card .sub{color:#4b5563!important}
+#dpLoginCard .sub strong,.plan-card .sub strong{color:#173d2a!important}
+.plan-card p,.plan-card li{color:#374151!important}
+.dp-userbar{background:#fdfbf7!important;background-image:none!important;
+  border:1px solid #e7e2d9!important;box-shadow:0 8px 24px rgba(20,60,40,.06)!important;color:#232323!important}
+.dp-userbar .dp-who b{color:#173d2a!important}
+.dp-userbar .dp-who span,.dp-device-note{color:#5b6470!important}
+.coll-head{padding:26px;margin-bottom:24px}
+
 </style>
 </head>
 <body>
