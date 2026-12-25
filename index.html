@@ -3348,6 +3348,27 @@ section:has(>.hero-carousel:not(#heroCarousel)).lbk-route-in{
   .hero-carousel:not(#heroCarousel) .hero-plate,
   .hero-carousel:not(#heroCarousel) .hero-title .lbk-word{transition:none!important;animation:none!important}
 }
+/* FIX 2026-12-25 r3: stats pill must never shrink/clip its labels.
+   .cine-stats is a flex item of .cine-inner (column); default flex-shrink
+   let the green pill compress below content height in a 100svh hero, so
+   numbers sat at the pill edge and labels overflowed onto cream. */
+.cine-stats{flex:none!important;height:auto!important;min-height:0!important;
+  overflow:visible!important;align-self:stretch;width:100%;box-sizing:border-box;
+  padding:22px 28px!important;align-items:flex-start;position:relative;z-index:1}
+.cine-stats li{flex:1 1 110px;min-width:0;display:flex;flex-direction:column;
+  align-items:center;gap:4px;text-align:center;line-height:1.35;
+  color:#FFF3D6!important}
+.cine-stats b{display:block;margin:0!important;line-height:1.05}
+html.lbk-anim .cine-stats li.lbk-in{opacity:1;transform:none}
+.cine-stats.lbk-s-in b{animation-fill-mode:both}
+.lbk-marquee{position:relative;z-index:0;margin-top:28px}
+.stats span{display:inline-flex;align-items:center;gap:6px;line-height:1.25}
+@media (max-width:640px){
+  .cine-stats{display:grid!important;grid-template-columns:1fr 1fr;
+    gap:16px 12px!important;padding:20px 18px!important;border-radius:26px}
+  .cine-stats li:last-child{grid-column:1/-1}
+  .cine-stats b{font-size:24px}
+}
 </style>
 </head>
 <body>
