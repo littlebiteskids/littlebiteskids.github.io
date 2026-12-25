@@ -2508,6 +2508,134 @@ header.navbar.heritage .navlinks button{color:#2b2b2b!important}
 .coll-head{padding:26px;margin-bottom:24px}
 
 </style>
+<style id="lbk-scroll-anim">
+/* Little Bites Kids — scroll animation layer (2026-12-25).
+   Inspired by AnimMaster / Aceternity UI / Skiper UI effects, recreated
+   from scratch in vanilla CSS+JS. No copied code, no external libraries.
+   Bright theme stays; green+gold accents. Content is only hidden after
+   JS tags it (html.lbk-anim), so no-JS / reduced-motion = fully visible. */
+html.lbk-anim body{overflow-x:clip}
+::selection{background:#1e7a4f;color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#f3efe4}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#1e7a4f,#b45309);border-radius:8px;border:2px solid #f3efe4}
+
+/* 1. scroll progress bar */
+#lbkProgress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,#1e7a4f,#58b368 45%,#e8b04b 80%,#b45309);
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+
+/* dotted playful backdrop on hero + light sections */
+#cinematic{background-image:radial-gradient(rgba(30,122,79,.10) 1.5px,transparent 1.6px);
+  background-size:22px 22px}
+.faq{background-image:radial-gradient(rgba(180,83,9,.07) 1.5px,transparent 1.6px);
+  background-size:24px 24px}
+
+/* floating soft orbs (CSS shapes only) */
+.lbk-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:3;
+  filter:blur(2px);opacity:.5;animation:lbkFloat 7s ease-in-out infinite}
+.lbk-orb.o1{width:120px;height:120px;left:-40px;top:12%;
+  background:radial-gradient(circle at 35% 35%,rgba(232,176,75,.55),rgba(232,176,75,0) 70%)}
+.lbk-orb.o2{width:160px;height:160px;right:-60px;top:55%;animation-delay:-2.5s;
+  background:radial-gradient(circle at 35% 35%,rgba(88,179,104,.5),rgba(88,179,104,0) 70%)}
+.lbk-orb.o3{width:70px;height:70px;right:12%;top:8%;animation-delay:-4.5s;
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%)}
+@keyframes lbkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.lbk-orbs-paused .lbk-orb{animation-play-state:paused}
+
+/* headline word reveal */
+.lbk-word{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(6px)}
+html:not(.lbk-anim) .lbk-word{opacity:1;transform:none;filter:none}
+.hero-slide.is-active .hero-title .lbk-word,
+#cineTitle .lbk-word{animation:lbkWordIn .8s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:calc(var(--wi,0)*90ms)}
+@keyframes lbkWordIn{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+/* 3. container-scroll 3D tilt (transform set by JS scroll handler) */
+.hero-carousel{transform-origin:50% 0;will-change:transform}
+.lbk-tilt{transform:perspective(1100px) rotateX(10deg) scale(.97);opacity:.35;
+  transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.lbk-tilt.lbk-in{transform:perspective(1100px) rotateX(0) scale(1);opacity:1}
+
+/* 4. scroll reveal system */
+html.lbk-anim .lbk-reveal{opacity:0;transform:translateY(34px);
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0ms)}
+html.lbk-anim .lbk-reveal.lbk-from-left{transform:translateX(-40px)}
+html.lbk-anim .lbk-reveal.lbk-from-right{transform:translateX(40px)}
+html.lbk-anim .lbk-reveal.lbk-pop{transform:translateY(16px) scale(.92)}
+html.lbk-anim .lbk-reveal.lbk-in{opacity:1;transform:none}
+html.lbk-anim .lbk-reveal.lbk-done{transition-delay:0s}
+html.lbk-anim .card.lbk-reveal .thumb img{transform:scale(1.14);
+  transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+html.lbk-anim .card.lbk-reveal.lbk-in .thumb img{transform:scale(1)}
+
+/* 5. marquee strip */
+.lbk-marquee{overflow:hidden;background:linear-gradient(90deg,#145c3a,#1e7a4f 55%,#145c3a);
+  padding:11px 0;position:relative}
+.lbk-marquee-track{display:flex;width:max-content;animation:lbkMarquee 26s linear infinite}
+.lbk-marquee:hover .lbk-marquee-track{animation-play-state:paused}
+.lbk-marquee-track span{white-space:nowrap;color:#fdf6e3;font-weight:800;
+  letter-spacing:.14em;font-size:13px;text-transform:uppercase;padding-right:14px}
+.lbk-marquee-track b{color:#e8b04b;font-weight:800}
+@keyframes lbkMarquee{to{transform:translateX(-50%)}}
+
+/* 7. card hover: lift + gold sheen (desktop only, no layout shift) */
+@media (hover:hover){
+  html.lbk-anim .card.lbk-in{transition:opacity .7s ease,transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+  html.lbk-anim .card.lbk-in:hover{transform:translateY(-7px);
+    border-color:rgba(232,176,75,.85);
+    box-shadow:0 18px 38px rgba(20,92,58,.16),0 0 0 1px rgba(232,176,75,.45)}
+  html.lbk-anim .card.lbk-in:hover .thumb img{transform:scale(1.07)}
+  .blog-card,.coll-card,.contact-card,.review-card{transition:transform .35s ease,box-shadow .35s ease}
+  .blog-card:hover,.coll-card:hover,.contact-card:hover,.review-card:hover{
+    transform:translateY(-5px);box-shadow:0 16px 34px rgba(20,92,58,.14)}
+}
+#featured .card{border-color:rgba(232,176,75,.55);
+  box-shadow:0 6px 20px rgba(180,83,9,.08)}
+
+/* 8. header shadow on scroll + back to top */
+header.navbar{transition:box-shadow .3s ease}
+header.navbar.lbk-scrolled{box-shadow:0 10px 30px rgba(20,60,40,.16)!important}
+#lbkTop{position:fixed;right:16px;bottom:18px;width:48px;height:48px;border-radius:50%;
+  border:2px solid #e8b04b;background:linear-gradient(160deg,#1e7a4f,#145c3a);color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;z-index:9998;opacity:0;pointer-events:none;
+  transform:translateY(14px) scale(.9);transition:opacity .35s ease,transform .35s ease;
+  box-shadow:0 10px 24px rgba(20,92,58,.35)}
+#lbkTop.lbk-show{opacity:1;pointer-events:auto;transform:none}
+#lbkTop:active{transform:scale(.94)}
+
+/* 9. heading accent line grows on reveal */
+html.lbk-anim .featured-head h2,html.lbk-anim .faq h2,html.lbk-anim .spices h2,
+html.lbk-anim .about h2,html.lbk-anim .contact-head h2{
+  padding-bottom:12px;background-repeat:no-repeat;background-position:50% 100%;
+  background-image:linear-gradient(90deg,#1e7a4f,#e8b04b);
+  background-size:0 3px;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .15s,
+  opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.lbk-anim .featured-head h2.lbk-in,html.lbk-anim .faq h2.lbk-in,
+html.lbk-anim .spices h2.lbk-in,html.lbk-anim .about h2.lbk-in,
+html.lbk-anim .contact-head h2.lbk-in{background-size:88px 3px}
+
+/* 10. tracing beam along FAQ */
+.faq{position:relative}
+.lbk-beam{position:absolute;top:0;bottom:0;width:3px;border-radius:3px;
+  left:max(10px,calc(50% - 452px));background:rgba(30,122,79,.14);overflow:hidden}
+.lbk-beam i{display:block;width:100%;height:100%;transform-origin:50% 0;
+  transform:scaleY(0);background:linear-gradient(180deg,#1e7a4f,#58b368,#e8b04b)}
+@media (max-width:720px){.lbk-beam{left:6px}}
+
+/* alternating soft cream wash (full-bleed sections only, safe) */
+.spices,.why{background-image:linear-gradient(180deg,#fff,#fdf8ee 55%,#fff)}
+
+@media (prefers-reduced-motion:reduce){
+  .lbk-marquee-track,.lbk-orb{animation:none!important}
+  .lbk-word{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  html.lbk-anim .lbk-reveal,html.lbk-anim .lbk-tilt{opacity:1!important;transform:none!important;transition:none!important}
+  html.lbk-anim .card.lbk-reveal .thumb img{transform:none!important;transition:none!important}
+  .hero-carousel{transform:none!important}
+  #lbkTop{transition:none}
+}
+</style>
 </head>
 <body>
 
@@ -7922,5 +8050,234 @@ if(location.hash.replace("#","") === "dietplan") showDietPlan(true);
 })();
 </script>
 
+<script id="lbk-scroll-anim-js">
+/* Little Bites Kids scroll animations — vanilla, no libraries (2026-12-25).
+   Effects recreated from scratch (AnimMaster/Aceternity/Skiper inspired).
+   Safety: content is hidden only after this script tags it; anything in
+   view reveals immediately; a failsafe reveals in-view items at 2.5s. */
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var doc = document, root = doc.documentElement;
+root.classList.add("lbk-anim");
+function $(s,c){return (c||doc).querySelector(s)}
+function $$(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s))}
+
+/* --- progress bar, back-to-top, marquee, orbs, beam (created, not in HTML) --- */
+var bar = doc.createElement("div"); bar.id = "lbkProgress"; bar.setAttribute("aria-hidden","true");
+doc.body.appendChild(bar);
+var topBtn = doc.createElement("button"); topBtn.id = "lbkTop"; topBtn.type = "button";
+topBtn.setAttribute("aria-label","Back to top"); topBtn.textContent = "↑";
+topBtn.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+});
+doc.body.appendChild(topBtn);
+
+var hero = $("#heroCarousel");
+if(hero){
+  var mq = doc.createElement("div"); mq.className = "lbk-marquee"; mq.setAttribute("aria-hidden","true");
+  var line = "150+ Halal Recipes <b>•</b> Kids <b>•</b> Adult <b>•</b> Fast Food <b>•</b> Winter <b>•</b> Blog <b>•</b> New Recipes Every Day <b>•</b> ";
+  mq.innerHTML = '<div class="lbk-marquee-track"><span>'+line+line+'</span><span>'+line+line+'</span></div>';
+  hero.parentNode.insertBefore(mq, hero.nextSibling);
+  ["o1","o2","o3"].forEach(function(c){
+    var o = doc.createElement("span"); o.className = "lbk-orb "+c; o.setAttribute("aria-hidden","true");
+    hero.appendChild(o);
+  });
+}
+var faq = $("#faq"), beamFill = null;
+if(faq){
+  var beam = doc.createElement("div"); beam.className = "lbk-beam"; beam.setAttribute("aria-hidden","true");
+  beam.innerHTML = "<i></i>"; faq.appendChild(beam); beamFill = beam.firstChild;
+}
+
+/* --- headline word split (preserves <em> etc.) --- */
+function splitWords(el){
+  if(!el || el.dataset.lbkSplit) return; el.dataset.lbkSplit = "1";
+  var wi = 0;
+  Array.prototype.slice.call(el.childNodes).forEach(function(node){
+    if(node.nodeType === 3){
+      var frag = doc.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ frag.appendChild(doc.createTextNode(" ")); return; }
+        var s = doc.createElement("span"); s.className = "lbk-word";
+        s.style.setProperty("--wi", wi++); s.textContent = part; frag.appendChild(s);
+      });
+      el.replaceChild(frag, node);
+    } else if(node.nodeType === 1){
+      Array.prototype.slice.call(node.childNodes).forEach(function(sub){
+        if(sub.nodeType !== 3) return;
+        var frag = doc.createDocumentFragment();
+        sub.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(doc.createTextNode(" ")); return; }
+          var s = doc.createElement("span"); s.className = "lbk-word";
+          s.style.setProperty("--wi", wi++); s.textContent = part; frag.appendChild(s);
+        });
+        node.replaceChild(frag, sub);
+      });
+    }
+  });
+}
+if(!reduced){ $$(".hero-title").forEach(splitWords); splitWords($("#cineTitle")); }
+
+/* --- reveal system --- */
+var SEL = ".card,.blog-card,.coll-card,.review-card,.contact-card,.faq details,"+
+  ".spice-list li,.chips button,.cine-stats li,.featured-head h2,.faq h2,.spices h2,"+
+  ".about h2,.contact-head h2,.kids-head,.grown-head,.fast-head,.winter-head,.blog-head,"+
+  ".coll-head,.reviews-head,.recipes-head,.profile-card,.why .wrap > *";
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ reveal(en.target); io.unobserve(en.target); }
+  });
+},{threshold:0.08,rootMargin:"0px 0px -4% 0px"}) : null;
+
+function reveal(el){
+  if(el.classList.contains("lbk-in")) return;
+  el.classList.add("lbk-in");
+  setTimeout(function(){ el.classList.add("lbk-done"); }, 1100);
+}
+function inView(el){
+  var r = el.getBoundingClientRect();
+  return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight * 0.96;
+}
+function tag(el){
+  if(el.dataset.lbkTagged) return; el.dataset.lbkTagged = "1";
+  el.classList.add("lbk-reveal");
+  if(el.matches(".chips button,.spice-list li,.cine-stats li")) el.classList.add("lbk-pop");
+  var parent = el.parentElement, idx = 0;
+  if(parent){
+    var sibs = Array.prototype.filter.call(parent.children,function(c){
+      return c.classList && (c.classList.contains("lbk-reveal") || c.matches(SEL));
+    });
+    idx = Math.min(sibs.indexOf(el), 8); if(idx < 0) idx = 0;
+  }
+  el.style.setProperty("--d", (idx * 65) + "ms");
+  if(reduced || !io || inView(el)){ reveal(el); }
+  else io.observe(el);
+}
+function scan(scope){
+  var els = $$(SEL, scope || doc);
+  if(scope && scope.nodeType === 1 && scope.matches && scope.matches(SEL)) els.unshift(scope);
+  els.forEach(function(el){
+    if(el.closest("dialog,.hero-slide")) return;
+    tag(el);
+  });
+  /* container-scroll tilt targets */
+  $$("#featured .featured-grid,#collections .coll-cards", scope || doc).forEach(function(el){
+    if(el.dataset.lbkTagged) return; el.dataset.lbkTagged = "1";
+    el.classList.add("lbk-tilt");
+    if(reduced || !io || inView(el)) reveal(el); else io.observe(el);
+  });
+}
+scan(doc);
+
+/* dynamically rendered cards (pagination / filters / search) */
+var scanTimer = null;
+if("MutationObserver" in window){
+  new MutationObserver(function(muts){
+    var added = false;
+    muts.forEach(function(m){ if(m.addedNodes.length) added = true; });
+    if(!added) return;
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(function(){ scan(doc); }, 60);
+  }).observe(doc.body,{childList:true,subtree:true});
+}
+window.addEventListener("hashchange",function(){
+  setTimeout(function(){
+    scan(doc);
+    $$(".lbk-reveal:not(.lbk-in),.lbk-tilt:not(.lbk-in)").forEach(function(el){
+      if(inView(el)) reveal(el);
+    });
+  },350);
+});
+/* failsafe: never leave in-view content hidden */
+setTimeout(function(){
+  $$(".lbk-reveal:not(.lbk-in),.lbk-tilt:not(.lbk-in)").forEach(function(el){
+    if(inView(el)) reveal(el);
+  });
+},2500);
+
+/* --- animated counters (existing cine stats only, values unchanged) --- */
+var counted = false;
+function countUp(){
+  if(counted) return; counted = true;
+  $$(".cine-stats b").forEach(function(b){
+    var m = b.textContent.trim().match(/^(\d+)(\+?)$/); if(!m) return;
+    var target = parseInt(m[1],10), suffix = m[2];
+    if(reduced){ b.textContent = target + suffix; return; }
+    var t0 = null;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0) / 1200, 1);
+      b.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+var statsEl = $(".cine-stats");
+if(statsEl && io){
+  var so = new IntersectionObserver(function(en){
+    if(en[0].isIntersecting){ countUp(); so.disconnect(); }
+  },{threshold:0.3});
+  so.observe(statsEl);
+} else countUp();
+
+/* --- scroll handler: progress, header, top button, tilt, parallax, beam --- */
+var header = $("header.navbar");
+var carousels = $$(".hero-carousel");
+var ticking = false;
+function onScroll(){
+  ticking = false;
+  var y = window.scrollY || 0;
+  var max = doc.documentElement.scrollHeight - window.innerHeight;
+  bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+  if(header) header.classList.toggle("lbk-scrolled", y > 40);
+  topBtn.classList.toggle("lbk-show", y > 600);
+  if(reduced) return;
+  var vh = window.innerHeight;
+  carousels.forEach(function(c){
+    var r = c.getBoundingClientRect();
+    if(r.bottom < -80 || r.top > vh + 80){ c.classList.add("lbk-orbs-paused"); return; }
+    c.classList.remove("lbk-orbs-paused");
+    /* container-scroll: flatten 3D tilt as it enters */
+    var p = Math.max(0, Math.min((vh - r.top) / (vh * 0.9), 1));
+    var rot = (1 - p) * 12, sc = 0.96 + p * 0.04;
+    c.style.transform = (rot > 0.05)
+      ? "perspective(1200px) rotateX(" + rot.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")"
+      : "";
+    /* hero parallax while scrolling away */
+    if(c === hero && r.top < 0 && r.bottom > 0){
+      var q = Math.min(-r.top / Math.max(r.height,1), 1);
+      var stage = $(".hero-slide.is-active .hero-stage", c);
+      var copy  = $(".hero-slide.is-active .hero-copy", c);
+      if(stage) stage.style.transform = "translateY(" + (q * 42).toFixed(1) + "px)";
+      if(copy){
+        copy.style.transform = "translateY(" + (q * -18).toFixed(1) + "px)";
+        copy.style.opacity = String(1 - q * 0.4);
+      }
+    } else if(c === hero){
+      var st = $(".hero-slide.is-active .hero-stage", c);
+      var cp = $(".hero-slide.is-active .hero-copy", c);
+      if(st) st.style.transform = "";
+      if(cp){ cp.style.transform = ""; cp.style.opacity = ""; }
+    }
+  });
+  if(faq && beamFill){
+    var fr = faq.getBoundingClientRect();
+    var fp = Math.max(0, Math.min((vh * 0.75 - fr.top) / Math.max(fr.height,1), 1));
+    beamFill.style.transform = "scaleY(" + fp.toFixed(3) + ")";
+  }
+}
+window.addEventListener("scroll",function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+},{passive:true});
+window.addEventListener("resize",function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+},{passive:true});
+onScroll();
+})();
+</script>
 </body>
 </html>
